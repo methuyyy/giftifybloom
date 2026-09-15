@@ -472,4 +472,4 @@
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\product-detail.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\product-detail.blade.php ENDPATH**/ ?>

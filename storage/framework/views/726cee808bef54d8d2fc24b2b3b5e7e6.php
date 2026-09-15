@@ -217,4 +217,4 @@
         </script>
     </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\register.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\register.blade.php ENDPATH**/ ?>

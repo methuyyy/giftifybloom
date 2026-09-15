@@ -655,4 +655,4 @@ Jawa Timur 65123</textarea>
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\account.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\account.blade.php ENDPATH**/ ?>

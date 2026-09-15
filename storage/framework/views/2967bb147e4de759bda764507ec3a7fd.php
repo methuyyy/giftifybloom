@@ -260,4 +260,4 @@
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\pick-message.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\pick-message.blade.php ENDPATH**/ ?>

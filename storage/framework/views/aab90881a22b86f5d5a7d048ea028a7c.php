@@ -564,4 +564,4 @@
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\checkout.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\checkout.blade.php ENDPATH**/ ?>

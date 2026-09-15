@@ -1,5 +1,5 @@
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<nav class="w-full px-4 sm:px-8 lg:px-16 pt-3 sm:pt-4 pb-1 " x-data="{ mobileOpen: false }">
+<nav class="w-full px-4 sm:px-8 lg:px-16 pt-3 sm:pt-4 pb-1 sticky top-0 z-40" x-data="{ mobileOpen: false }">
     <div class="w-full max-w-7xl mx-auto">
         <div class="w-full bg-white rounded-full shadow-lg border border-gray-100 px-6 sm:px-10 lg:px-16 py-1 sm:py-1.5 flex items-center justify-between gap-6">
 

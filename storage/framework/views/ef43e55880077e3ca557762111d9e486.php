@@ -365,4 +365,4 @@
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\about.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\about.blade.php ENDPATH**/ ?>

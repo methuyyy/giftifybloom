@@ -208,4 +208,4 @@
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\pick-flowers.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\pick-flowers.blade.php ENDPATH**/ ?>

@@ -70,14 +70,10 @@
             <div id="flower-grid"
                  class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-12 sm:mb-14 lg:mb-16 max-w-6xl mx-auto">
                 <?php $__currentLoopData = [
-                    ['key' => 'Classic Dream',     'label' => 'Classic Dream',     'img' => 'card1.png'],
-                    ['key' => 'Vintage',     'label' => 'Vintage',     'img' => 'card1.png'],
-                    ['key' => 'Modern',    'label' => 'Modern',    'img' => 'card1.png'],
-                    ['key' => 'Simple', 'label' => 'Simple', 'img' => 'card1.png'],
-                    ['key' => 'Classic Dream',     'label' => 'Classic Dream',     'img' => 'card1.png'],
-                    ['key' => 'Vintage',     'label' => 'Vintage',     'img' => 'card1.png'],
-                    ['key' => 'Modern',    'label' => 'Modern',    'img' => 'card1.png'],
-                    ['key' => 'Simple', 'label' => 'Simple', 'img' => 'card1.png'],
+                    ['key' => 'leafy',     'label' => 'Leafy',     'img' => 'leafy.png'],
+                    ['key' => 'ferm',     'label' => 'Fermata',     'img' => 'ferm.png'],
+                    ['key' => 'eucalyptus',    'label' => 'Eucalyptus',    'img' => 'eucalyptus.png'],
+                    ['key' => 'willow', 'label' => 'Willow', 'img' => 'willow.png'],
                 ]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $f): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div
                         class="flower-card group relative w-full aspect-[4/3] sm:aspect-[5/4] rounded-2xl border-2 border-[#f5f0c0] bg-white cursor-pointer
@@ -99,7 +95,7 @@
 
                         <div class="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 mb-3 sm:mb-4 flex items-center justify-center">
                             <img
-                                src="<?php echo e(asset('images/customecard/' . $f['img'])); ?>"
+                                src="<?php echo e(asset('images/grocery/' . $f['img'])); ?>"
                                 alt="<?php echo e($f['label']); ?>"
                                 class="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
                             />
@@ -114,6 +110,16 @@
             </div>
 
             <div class="w-full flex justify-center">
+                <button
+                    id="btn-back"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-2 px-10 sm:px-12 py-3 sm:py-[14px] rounded-full
+                           text-sm sm:text-base font-semibold text-[#6d2857]
+                           bg-white border-2 border-[#8b5cf6] hover:bg-[#ede9fe]
+                           shadow-md hover:shadow-xl transition-all duration-200 tracking-wide"
+                >
+                    Back
+                </button>
                 <button
                     id="btn-next"
                     type="button"
@@ -154,7 +160,10 @@
         document.addEventListener('DOMContentLoaded', function () {
             const cards = document.querySelectorAll('.flower-card');
             const btnNext = document.getElementById('btn-next');
+            const btnBack = document.getElementById('btn-back');
             const selected = new Set();
+            const nextUrl = "<?php echo e(route('pick.card')); ?>";
+            const backUrl = "<?php echo e(route('pick.flowers')); ?>";
 
             function applySelection(card, isSelected) {
                 const badge = card.querySelector('.check-badge');
@@ -200,11 +209,11 @@
                     alert('Please pick at least 1 greenery!');
                     return;
                 }
-                alert('Selected: ' + Array.from(selected).join(', '));
+                window.location.href = nextUrl;
             });
         });
     </script>
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\pick-card.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\pick-grocery.blade.php ENDPATH**/ ?>

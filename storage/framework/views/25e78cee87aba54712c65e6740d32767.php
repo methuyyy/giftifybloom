@@ -166,4 +166,4 @@
         </script>
     </body>
 </html>
-<?php /**PATH C:\laragon\www\giftifybloom\resources\views\login.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\login.blade.php ENDPATH**/ ?>
