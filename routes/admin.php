@@ -23,4 +23,9 @@ Route::prefix('admin')
         Route::get('/categories', [DashboardController::class, 'categories'])->name('categories');
         Route::get('/reports',    [DashboardController::class, 'reports'])->name('reports');
         Route::get('/settings',   [DashboardController::class, 'settings'])->name('settings');
+        Route::get('/reviews',    [DashboardController::class, 'reviews'])->name('reviews');
+        Route::get('/promotions', [DashboardController::class, 'promotions'])->name('promotions');
+        Route::get('/messages',   [DashboardController::class, 'messages'])->name('messages');
+        Route::get('/payments',   [DashboardController::class, 'payments'])->name('payments');
+        Route::get('/delivery',   [DashboardController::class, 'delivery'])->name('delivery');
     });

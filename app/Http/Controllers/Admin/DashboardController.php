@@ -42,4 +42,10 @@ class DashboardController extends Controller
     {
         return view('admin.settings.index');
     }
+
+    public function reviews()    { return view('admin.reviews.index'); }
+    public function promotions() { return view('admin.promotions.index'); }
+    public function messages()   { return view('admin.messages.index'); }
+    public function payments()   { return view('admin.payments.index'); }
+    public function delivery()   { return view('admin.delivery.index'); }
 }

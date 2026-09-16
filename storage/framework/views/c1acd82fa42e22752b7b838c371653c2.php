@@ -5,14 +5,37 @@
               shadow-[4px_0_24px_rgba(109,40,87,0.06)] transition-transform duration-300 lg:translate-x-0">
 
     
-    <div class="flex items-center gap-2.5 px-5 py-5 border-b border-[#f0e8ff]">
-        <img src="<?php echo e(asset('images/logo.png')); ?>" alt="Logo" class="h-9 w-9 object-contain"/>
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-[#f0e8ff]">
+        
+        <svg width="38" height="38" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            
+            <path d="M40 38 C30 28, 14 26, 16 14 C18 4, 32 8, 40 22 Z" fill="#7c3aed" opacity="0.85"/>
+            
+            <path d="M40 38 C50 28, 66 26, 64 14 C62 4, 48 8, 40 22 Z" fill="#7c3aed" opacity="0.85"/>
+            
+            <path d="M40 40 C28 34, 12 38, 12 26 C12 16, 28 20, 38 32 Z" fill="#a78bfa" opacity="0.80"/>
+            
+            <path d="M40 40 C52 34, 68 38, 68 26 C68 16, 52 20, 42 32 Z" fill="#a78bfa" opacity="0.80"/>
+            
+            <path d="M40 42 C30 52, 18 62, 12 56 C6 50, 18 40, 34 44 Z" fill="#d97706" opacity="0.90"/>
+            
+            <path d="M40 42 C50 52, 62 62, 68 56 C74 50, 62 40, 46 44 Z" fill="#d97706" opacity="0.90"/>
+            
+            <circle cx="40" cy="40" r="6" fill="#7c3aed"/>
+            <circle cx="40" cy="40" r="3" fill="#fbbf24"/>
+            
+            <path d="M36 35 Q28 22 24 18" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <circle cx="23" cy="17" r="2.5" fill="#a78bfa"/>
+            
+            <path d="M44 35 Q52 22 56 18" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <circle cx="57" cy="17" r="2.5" fill="#a78bfa"/>
+        </svg>
         <div>
-            <p class="font-bold text-[#6d2857] leading-tight"
-               style="font-family:'Brush Script MT',cursive; font-style:italic; font-size:18px;">
-                Giftify Bloom
+            <p class="leading-tight" style="font-family:'Georgia',serif; font-style:italic; font-size:17px; line-height:1.2;">
+                <span style="color:#7c3aed; font-weight:700;">Giftify</span>
+                <span style="color:#d97706; font-weight:700;"> Bloom</span>
             </p>
-            <p class="text-[10px] text-[#b3a7c2]">Hadiah untuk setiap cerita</p>
+            <p class="text-[10px] text-[#b3a7c2] leading-tight mt-0.5">Hadiah untuk setiap cerita</p>
         </div>
     </div>
 
@@ -69,14 +92,18 @@
 
         <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-5 mb-1">Transaksi</p>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.payments')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.payments') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
             </svg>
             Pembayaran
         </a>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.delivery')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.delivery') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
             </svg>
@@ -85,14 +112,18 @@
 
         <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-5 mb-1">Interaksi</p>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.reviews')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.reviews') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
             </svg>
             Ulasan
         </a>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.promotions')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.promotions') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/>
@@ -100,7 +131,9 @@
             Promosi
         </a>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.messages')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.messages') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/>
             </svg>
