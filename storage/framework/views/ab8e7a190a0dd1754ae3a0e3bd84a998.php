@@ -249,10 +249,14 @@
     <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-1.5">
-                <span class="text-sm">🏆</span>
+                <div class="w-6 h-6 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                    <svg class="h-3.5 w-3.5 text-[#d97706]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 003-3h-15a3 3 0 003 3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-6.75A1.125 1.125 0 007.5 15.375V18.75m9 0h1.875A2.625 2.625 0 0021 16.125V9.75a2.625 2.625 0 00-2.625-2.625H5.625A2.625 2.625 0 003 9.75v6.375a2.625 2.625 0 002.625 2.625H7.5"/>
+                    </svg>
+                </div>
                 <h3 class="text-sm font-bold text-gray-800">Produk Terlaris</h3>
             </div>
-            <a href="<?php echo e(route('admin.products')); ?>" class="text-[10px] text-[#8b5cf6] hover:underline shrink-0">
+            <a href="<?php echo e(route('admin.products.index')); ?>" class="text-[10px] text-[#8b5cf6] hover:underline shrink-0">
                 Lihat Semua ›
             </a>
         </div>
@@ -284,9 +288,9 @@
         
         <div class="relative rounded-2xl overflow-hidden p-5 shrink-0"
              style="background:linear-gradient(135deg,#7c3aed 0%,#9f7aea 55%,#c084fc 100%);">
-            <div class="absolute top-2 right-3 text-xl pointer-events-none opacity-80">🌷</div>
-            <div class="absolute bottom-2 right-8 text-base pointer-events-none opacity-70">🌸</div>
-            <div class="absolute top-7 right-12 text-sm pointer-events-none opacity-60">🌼</div>
+            
+            <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-white/10 pointer-events-none"></div>
+            <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
             <p class="text-[9px] font-bold text-white/70 uppercase tracking-widest mb-1">Penawaran spesial</p>
             <h3 class="font-extrabold text-white mb-1 leading-tight"
                 style="font-family:'Brush Script MT',cursive;font-style:italic;font-size:20px;">
@@ -306,10 +310,14 @@
         <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-4 flex-1">
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-1.5">
-                    <span class="text-sm">🏅</span>
+                    <div class="w-6 h-6 rounded-lg bg-[#ede9fe] flex items-center justify-center shrink-0">
+                        <svg class="h-3.5 w-3.5 text-[#7c3aed]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                        </svg>
+                    </div>
                     <h3 class="text-sm font-bold text-gray-800">Pelanggan Terbaik</h3>
                 </div>
-                <a href="<?php echo e(route('admin.users')); ?>" class="text-[10px] text-[#8b5cf6] hover:underline">
+                <a href="<?php echo e(route('admin.customers.index')); ?>" class="text-[10px] text-[#8b5cf6] hover:underline">
                     Lihat Semua ›
                 </a>
             </div>

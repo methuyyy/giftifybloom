@@ -5,31 +5,10 @@
               shadow-[4px_0_24px_rgba(109,40,87,0.06)] transition-transform duration-300 lg:translate-x-0">
 
     {{-- Brand --}}
-    <div class="flex items-center gap-3 px-5 py-5 border-b border-[#f0e8ff]">
-        {{-- SVG Logo: bunga kupu-kupu ungu + amber --}}
-        <svg width="38" height="38" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {{-- Kelopak atas-kiri --}}
-            <path d="M40 38 C30 28, 14 26, 16 14 C18 4, 32 8, 40 22 Z" fill="#7c3aed" opacity="0.85"/>
-            {{-- Kelopak atas-kanan --}}
-            <path d="M40 38 C50 28, 66 26, 64 14 C62 4, 48 8, 40 22 Z" fill="#7c3aed" opacity="0.85"/>
-            {{-- Kelopak kiri --}}
-            <path d="M40 40 C28 34, 12 38, 12 26 C12 16, 28 20, 38 32 Z" fill="#a78bfa" opacity="0.80"/>
-            {{-- Kelopak kanan --}}
-            <path d="M40 40 C52 34, 68 38, 68 26 C68 16, 52 20, 42 32 Z" fill="#a78bfa" opacity="0.80"/>
-            {{-- Kelopak bawah-kiri --}}
-            <path d="M40 42 C30 52, 18 62, 12 56 C6 50, 18 40, 34 44 Z" fill="#d97706" opacity="0.90"/>
-            {{-- Kelopak bawah-kanan --}}
-            <path d="M40 42 C50 52, 62 62, 68 56 C74 50, 62 40, 46 44 Z" fill="#d97706" opacity="0.90"/>
-            {{-- Pusat bunga --}}
-            <circle cx="40" cy="40" r="6" fill="#7c3aed"/>
-            <circle cx="40" cy="40" r="3" fill="#fbbf24"/>
-            {{-- Antena kiri --}}
-            <path d="M36 35 Q28 22 24 18" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <circle cx="23" cy="17" r="2.5" fill="#a78bfa"/>
-            {{-- Antena kanan --}}
-            <path d="M44 35 Q52 22 56 18" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <circle cx="57" cy="17" r="2.5" fill="#a78bfa"/>
-        </svg>
+    <div class="flex items-center gap-5 px-5 py-5 border-b border-[#f0e8ff]">
+        <img src="{{ asset('images/admin/sidebar/logo-bunga.png') }}"
+             alt="Giftify Bloom Logo"
+             class="h-10 w-9 object-contain shrink-0"/>
         <div>
             <p class="leading-tight" style="font-family:'Georgia',serif; font-style:italic; font-size:17px; line-height:1.2;">
                 <span style="color:#7c3aed; font-weight:700;">Giftify</span>
@@ -54,18 +33,18 @@
             Dashboard
         </a>
 
-        <a href="{{ route('admin.products') }}"
+        <a href="{{ route('admin.products.index') }}"
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-                  {{ request()->routeIs('admin.products') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
+                  {{ request()->routeIs('admin.products.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
             </svg>
             Produk
         </a>
 
-        <a href="{{ route('admin.categories') }}"
+        <a href="{{ route('admin.categories.index') }}"
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-                  {{ request()->routeIs('admin.categories') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
+                  {{ request()->routeIs('admin.categories.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
             </svg>
@@ -81,9 +60,9 @@
             Pesanan
         </a>
 
-        <a href="{{ route('admin.users') }}"
+        <a href="{{ route('admin.customers.index') }}"
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-                  {{ request()->routeIs('admin.users') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
+                  {{ request()->routeIs('admin.customers.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>

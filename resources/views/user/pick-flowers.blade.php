@@ -14,6 +14,9 @@
 
     <x-navbar />
 
+    <div class="mt-40">
+</div>
+
     <x-step-indicator :current="1" />
 
     <section class="relative w-full py-6 sm:py-8 lg:py-10">
@@ -140,9 +143,14 @@
 
             btnNext.addEventListener('click', function () {
                 if (selected.size < 3) {
-                    alert('Please pick at least 3 flowers!');
+                    document.getElementById('flower-grid').classList.add('ring-2', 'ring-red-300', 'rounded-2xl');
+                    setTimeout(function () {
+                        document.getElementById('flower-grid').classList.remove('ring-2', 'ring-red-300', 'rounded-2xl');
+                    }, 1500);
                     return;
                 }
+                // Simpan pilihan bunga pertama ke sessionStorage
+                sessionStorage.setItem('gb_flower', Array.from(selected)[0]);
                 window.location.href = nextUrl;
             });
         });

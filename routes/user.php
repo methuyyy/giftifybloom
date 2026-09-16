@@ -3,6 +3,7 @@
 use App\Http\Controllers\User\LoginController;
 use App\Http\Controllers\User\RegisterController;
 use App\Http\Controllers\User\CartController;
+use App\Http\Controllers\User\ContactController;
 use Illuminate\Support\Facades\Route;
 
 // ── Language switcher ────────────────────────────────
@@ -26,6 +27,7 @@ Route::post('/register', [RegisterController::class, 'register'])->name('registe
 Route::get('/',            fn () => view('user.welcome'))->name('home');
 Route::get('/shop',        fn () => view('user.shop'))->name('shop');
 Route::get('/about',       fn () => view('user.about'))->name('about');
+Route::post('/contact',    [ContactController::class, 'send'])->name('contact.send');
 Route::get('/cart',        fn () => view('user.cart'))->name('cart');
 Route::get('/checkout',    fn () => view('user.checkout'))->name('checkout');
 Route::get('/pick-flowers',fn () => view('user.pick-flowers'))->name('pick.flowers');
@@ -33,6 +35,7 @@ Route::get('/pick-grocery',fn () => view('user.pick-grocery'))->name('pick.groce
 Route::get('/pick-card',   fn () => view('user.pick-card'))->name('pick.card');
 Route::get('/pick-message',fn () => view('user.pick-message'))->name('pick.message');
 Route::get('/pick-theme',  fn () => view('user.pick-theme'))->name('pick.theme');
+Route::get('/bouquet/preview', fn () => view('user.bouquet-preview'))->name('bouquet.preview');
 
 // ── Auth required ─────────────────────────────────────
 Route::middleware('auth')->group(function () {

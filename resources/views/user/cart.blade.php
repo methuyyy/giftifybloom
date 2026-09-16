@@ -24,6 +24,9 @@
     </svg>
     <x-navbar />
 
+    <div class="mt-40">
+</div>
+
     <section class="w-full relative py-8 sm:py-10 lg:py-14 z-10">
         <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 

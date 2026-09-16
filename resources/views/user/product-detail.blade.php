@@ -22,6 +22,9 @@
 
     <x-navbar />
 
+   <div class="mt-40">
+</div>
+
     {{-- Breadcrumb --}}
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-3">
         <nav class="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500">

@@ -13,6 +13,8 @@
 <body class="bg-gradient-to-b from-[#f5eefc] via-[#f8f4ef] to-[#f5eefc] antialiased min-h-screen w-full overflow-x-hidden">
 
     <x-navbar />
+     <div class="mt-40">
+</div>
 
     <x-step-indicator :current="2" />
 
@@ -25,21 +27,21 @@
                     Pick Your Greenery
                 </h2>
                 <p class="text-sm sm:text-base lg:text-lg text-[#6d2857] font-medium">
-                    Select the greenery for your bouquet (pick at least 1)
+                    Select the greenery for your bouquet (pick 1)
                 </p>
             </div>
 
             <div id="flower-grid"
                  class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-12 sm:mb-14 lg:mb-16 max-w-6xl mx-auto">
                 @foreach ([
-                    ['key' => 'Classic Dream',     'label' => 'Classic Dream',     'img' => 'card1.png'],
-                    ['key' => 'Vintage',     'label' => 'Vintage',     'img' => 'card1.png'],
+                    ['key' => 'Classic Dream',    'label' => 'Classic Dream',    'img' => 'card1.png'],
+                    ['key' => 'Vintage',    'label' => 'Vintage',    'img' => 'card1.png'],
                     ['key' => 'Modern',    'label' => 'Modern',    'img' => 'card1.png'],
                     ['key' => 'Simple', 'label' => 'Simple', 'img' => 'card1.png'],
-                    ['key' => 'Classic Dream',     'label' => 'Classic Dream',     'img' => 'card1.png'],
-                    ['key' => 'Vintage',     'label' => 'Vintage',     'img' => 'card1.png'],
-                    ['key' => 'Modern',    'label' => 'Modern',    'img' => 'card1.png'],
-                    ['key' => 'Simple', 'label' => 'Simple', 'img' => 'card1.png'],
+                    ['key' => 'Classic Dream 2',    'label' => 'Classic Dream 2',    'img' => 'card1.png'],
+                    ['key' => 'Vintage 2',    'label' => 'Vintage 2',    'img' => 'card1.png'],
+                    ['key' => 'Modern 2',    'label' => 'Modern 2',    'img' => 'card1.png'],
+                    ['key' => 'Simple 2', 'label' => 'Simple 2', 'img' => 'card1.png'],
                 ] as $f)
                     <div
                         class="flower-card group relative w-full aspect-[4/3] sm:aspect-[5/4] rounded-2xl border-2 border-[#f5f0c0] bg-white cursor-pointer
@@ -96,7 +98,7 @@
         document.addEventListener('DOMContentLoaded', function () {
             const cards = document.querySelectorAll('.flower-card');
             const btnNext = document.getElementById('btn-next');
-            const selected = new Set();
+            let selectedKey = null; // Menyimpan satu key yang dipilih
 
             function applySelection(card, isSelected) {
                 const badge = card.querySelector('.check-badge');
@@ -113,16 +115,25 @@
                 }
             }
 
-            function toggleCard(card) {
-                const key = card.getAttribute('data-greenery');
-                if (selected.has(key)) {
-                    selected.delete(key);
-                    applySelection(card, false);
+            function toggleCard(clickedCard) {
+                const key = clickedCard.getAttribute('data-greenery');
+
+                // Kalau card yang diklik ternyata sudah dipilih sebelumnya, batalkan pilihannya (jadi kosong)
+                if (selectedKey === key) {
+                    selectedKey = null;
+                    applySelection(clickedCard, false);
                 } else {
-                    selected.add(key);
-                    applySelection(card, true);
+                    // Reset/hilangkan centang dari semua card terlebih dahulu
+                    cards.forEach(function (c) {
+                        applySelection(c, false);
+                    });
+
+                    // Pilih card yang baru diklik
+                    selectedKey = key;
+                    applySelection(clickedCard, true);
                 }
-                console.log('Selected greenery:', Array.from(selected));
+
+                console.log('Selected greenery:', selectedKey);
             }
 
             cards.forEach(function (card) {
@@ -138,11 +149,15 @@
             });
 
             btnNext.addEventListener('click', function () {
-                if (selected.size < 1) {
-                    alert('Please pick at least 1 greenery!');
+                if (!selectedKey) {
+                    // Highlight grid kalau belum milih
+                    document.getElementById('flower-grid').classList.add('ring-2', 'ring-red-300', 'rounded-2xl');
+                    setTimeout(function () {
+                        document.getElementById('flower-grid').classList.remove('ring-2', 'ring-red-300', 'rounded-2xl');
+                    }, 1500);
                     return;
                 }
-                alert('Selected: ' + Array.from(selected).join(', '));
+                window.location.href = '{{ route("pick.message") }}';
             });
         });
     </script>

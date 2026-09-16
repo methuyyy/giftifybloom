@@ -1,3 +1,10 @@
+<head>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+/>
+</head>
+
 @extends('admin.layouts.app')
 @section('title', 'Pelanggan')
 
@@ -20,14 +27,61 @@
 </div>
 
 {{-- Top customers header cards --}}
+@php
+    $userStats = [
+        [
+            'label' => 'Total Pelanggan',
+            'value' => '932',
+            'bg'    => 'bg-[#ede9fe]',
+            'ic'    => 'text-[#7c3aed]',
+            'icon'  => 'groups',
+        ],
+        [
+            'label' => 'Pelanggan Baru',
+            'value' => '45',
+            'bg'    => 'bg-[#dbeafe]',
+            'ic'    => 'text-[#2563eb]',
+            'icon'  => 'person_add',
+        ],
+        [
+            'label' => 'Pelanggan Aktif',
+            'value' => '712',
+            'bg'    => 'bg-[#dcfce7]',
+            'ic'    => 'text-[#16a34a]',
+            'icon'  => 'verified',
+        ],
+        [
+            'label' => 'Total Spending',
+            'value' => 'Rp 48,7 jt',
+            'bg'    => 'bg-[#fef3c7]',
+            'ic'    => 'text-[#d97706]',
+            'icon'  => 'attach_money',
+        ],
+    ];
+@endphp
+
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
-    @foreach ([['Total Pelanggan','932','👥'],['Pelanggan Baru','45','🆕'],['Pelanggan Aktif','712','✅'],['Total Spending','Rp 48,7 jt','💰']] as $s)
+    @foreach ($userStats as $s)
         <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-4 flex items-center gap-3">
-            <span class="text-2xl">{{ $s[2] }}</span>
-            <div>
-                <p class="text-xs text-[#a18bb5]">{{ $s[0] }}</p>
-                <p class="text-sm font-extrabold text-gray-800">{{ $s[1] }}</p>
+
+            {{-- Icon --}}
+            <div class="w-10 h-10 rounded-xl {{ $s['bg'] }} flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined {{ $s['ic'] }} text-[22px] leading-none">
+                    {{ $s['icon'] }}
+                </span>
             </div>
+
+            {{-- Text --}}
+            <div>
+                <p class="text-xs text-[#a18bb5]">
+                    {{ $s['label'] }}
+                </p>
+
+                <p class="text-sm font-extrabold text-gray-800">
+                    {{ $s['value'] }}
+                </p>
+            </div>
+
         </div>
     @endforeach
 </div>

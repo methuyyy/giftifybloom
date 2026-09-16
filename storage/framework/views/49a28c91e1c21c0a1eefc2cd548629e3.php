@@ -5,31 +5,10 @@
               shadow-[4px_0_24px_rgba(109,40,87,0.06)] transition-transform duration-300 lg:translate-x-0">
 
     
-    <div class="flex items-center gap-3 px-5 py-5 border-b border-[#f0e8ff]">
-        
-        <svg width="38" height="38" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            
-            <path d="M40 38 C30 28, 14 26, 16 14 C18 4, 32 8, 40 22 Z" fill="#7c3aed" opacity="0.85"/>
-            
-            <path d="M40 38 C50 28, 66 26, 64 14 C62 4, 48 8, 40 22 Z" fill="#7c3aed" opacity="0.85"/>
-            
-            <path d="M40 40 C28 34, 12 38, 12 26 C12 16, 28 20, 38 32 Z" fill="#a78bfa" opacity="0.80"/>
-            
-            <path d="M40 40 C52 34, 68 38, 68 26 C68 16, 52 20, 42 32 Z" fill="#a78bfa" opacity="0.80"/>
-            
-            <path d="M40 42 C30 52, 18 62, 12 56 C6 50, 18 40, 34 44 Z" fill="#d97706" opacity="0.90"/>
-            
-            <path d="M40 42 C50 52, 62 62, 68 56 C74 50, 62 40, 46 44 Z" fill="#d97706" opacity="0.90"/>
-            
-            <circle cx="40" cy="40" r="6" fill="#7c3aed"/>
-            <circle cx="40" cy="40" r="3" fill="#fbbf24"/>
-            
-            <path d="M36 35 Q28 22 24 18" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <circle cx="23" cy="17" r="2.5" fill="#a78bfa"/>
-            
-            <path d="M44 35 Q52 22 56 18" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <circle cx="57" cy="17" r="2.5" fill="#a78bfa"/>
-        </svg>
+    <div class="flex items-center gap-5 px-5 py-5 border-b border-[#f0e8ff]">
+        <img src="<?php echo e(asset('images/admin/sidebar/logo-bunga.png')); ?>"
+             alt="Giftify Bloom Logo"
+             class="h-10 w-9 object-contain shrink-0"/>
         <div>
             <p class="leading-tight" style="font-family:'Georgia',serif; font-style:italic; font-size:17px; line-height:1.2;">
                 <span style="color:#7c3aed; font-weight:700;">Giftify</span>
@@ -92,14 +71,18 @@
 
         <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-5 mb-1">Transaksi</p>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.payments')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.payments') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
             </svg>
             Pembayaran
         </a>
 
-        <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857] transition-all">
+        <a href="<?php echo e(route('admin.delivery')); ?>"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  <?php echo e(request()->routeIs('admin.delivery') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]'); ?>">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
             </svg>

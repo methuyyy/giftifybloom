@@ -14,7 +14,7 @@
     $darkWidthClass   = 'w-[' . $darkPercent . '%]';
 @endphp
 
-<section class="relative w-full py-8 sm:py-10 lg:py-12 overflow-hidden bg-gradient-to-br from-[#f5eefc] via-[#f8f4ef] to-[#f5eefc]">
+<section class="relative w-full py-8 sm:py-10 lg:py-12 overflow-hidden bg-gradient-to-b from-[#f5eefc] via-[#f8f4ef] to-[#f5eefc]">
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
         <div class="relative w-full">
 

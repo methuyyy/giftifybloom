@@ -13,6 +13,8 @@
 <body class="bg-gradient-to-b from-[#f5eefc] via-[#f8f4ef] to-[#f5eefc] antialiased min-h-screen w-full overflow-x-hidden">
 
     <x-navbar />
+     <div class="mt-40">
+</div>
 
     <x-step-indicator :current="2" />
 

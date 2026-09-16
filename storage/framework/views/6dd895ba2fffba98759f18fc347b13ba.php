@@ -33,6 +33,9 @@
 <?php unset($__componentOriginala591787d01fe92c5706972626cdf7231); ?>
 <?php endif; ?>
 
+    <div class="mt-40">
+</div>
+
     <?php if (isset($component)) { $__componentOriginal0ad9e9fabd478bb72d410d6a9b21b8bd = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal0ad9e9fabd478bb72d410d6a9b21b8bd = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.step-indicator','data' => ['current' => 1]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -198,9 +201,14 @@
 
             btnNext.addEventListener('click', function () {
                 if (selected.size < 3) {
-                    alert('Please pick at least 3 flowers!');
+                    document.getElementById('flower-grid').classList.add('ring-2', 'ring-red-300', 'rounded-2xl');
+                    setTimeout(function () {
+                        document.getElementById('flower-grid').classList.remove('ring-2', 'ring-red-300', 'rounded-2xl');
+                    }, 1500);
                     return;
                 }
+                // Simpan pilihan bunga pertama ke sessionStorage
+                sessionStorage.setItem('gb_flower', Array.from(selected)[0]);
                 window.location.href = nextUrl;
             });
         });

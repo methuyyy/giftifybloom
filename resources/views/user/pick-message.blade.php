@@ -10,9 +10,11 @@
         <script src="https://cdn.tailwindcss.com"></script>
     @endif
 </head>
-<body class="bg-gradient-to-b from-[#f0e6ff] via-[#f6f0fb] to-[#f0e6ff] antialiased min-h-screen w-full overflow-x-hidden">
+<body class="bg-gradient-to-b from-[#f5eefc] via-[#f6f0fb] to-[#f0e6ff] antialiased min-h-screen w-full overflow-x-hidden">
 
     <x-navbar />
+     <div class="mt-40">
+</div>
 
     <x-step-indicator :current="4" />
 
@@ -31,47 +33,46 @@
 
             <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-10 lg:gap-16 items-start">
 
+                <!-- CARD PREVIEW DIKUNCI UKURANNYA SUPAYA TIDAK BERUBAH-UBAH -->
                 <div class="w-full flex justify-center lg:justify-start lg:sticky lg:top-6">
                     <div
                         id="card-preview"
-                        class="w-full max-w-[320px] sm:max-w-[360px] aspect-[3/4] rounded-2xl border-[6px] border-[#f5f0c0]
-                               bg-white shadow-[0_20px_50px_rgba(109,40,87,0.18)] relative overflow-hidden"
+                        class="w-[320px] sm:w-[360px] h-[480px] rounded-2xl border-[6px] border-[#f5f0c0]
+                               bg-white shadow-[0_20px_50px_rgba(109,40,87,0.18)] relative overflow-hidden flex flex-col p-6 sm:p-8 justify-between shrink-0"
                     >
-                        <div class="w-full h-full flex flex-col p-6 sm:p-8">
+                        <!-- To Section -->
+                        <div class="flex flex-col items-start justify-start">
+                            <span
+                                class="text-[#6d2857] text-xl sm:text-2xl italic"
+                                style="font-family: 'Brush Script MT', 'Segoe Script', cursive;"
+                            >
+                                To
+                            </span>
+                            <p
+                                id="preview-to"
+                                class="mt-1 text-lg sm:text-xl font-semibold text-[#6d2857] truncate w-full"
+                            >&nbsp;</p>
+                        </div>
 
-                            <div class="flex flex-col items-start justify-start mb-4">
-                                <span
-                                    class="text-[#6d2857] text-xl sm:text-2xl italic"
-                                    style="font-family: 'Brush Script MT', 'Segoe Script', cursive;"
-                                >
-                                    To
-                                </span>
-                                <p
-                                    id="preview-to"
-                                    class="mt-1 text-lg sm:text-xl font-semibold text-[#6d2857] break-words
-                                           w-full min-h-[28px]"
-                                >&nbsp;</p>
-                            </div>
+                        <!-- Message Section (Dikasih overflow-hidden & flex-1 supaya teks panjang tetap di dalam tanpa dorong card) -->
+                        <div class="flex-1 flex items-center justify-center w-full my-2 overflow-hidden px-2">
+                            <p
+                                id="preview-message"
+                                class="w-full text-center text-base sm:text-lg text-gray-400 italic leading-relaxed break-words line-clamp-6"
+                            >
+                                Your Message...
+                            </p>
+                        </div>
 
-                            <div class="flex-1 flex items-center justify-center w-full">
-                                <p
-                                    id="preview-message"
-                                    class="w-full text-center text-base sm:text-lg text-gray-400 italic leading-relaxed break-words whitespace-pre-wrap"
-                                >
-                                    Your Message...
-                                </p>
-                            </div>
-
-                            <div class="flex flex-col items-end justify-end mt-4">
-                                <p
-                                    id="preview-from"
-                                    class="text-[#c08565] text-xl sm:text-2xl italic min-h-[32px]"
-                                    style="font-family: 'Brush Script MT', 'Segoe Script', cursive;"
-                                >
-                                    My Love
-                                </p>
-                            </div>
-
+                        <!-- From Section -->
+                        <div class="flex flex-col items-end justify-end">
+                            <p
+                                id="preview-from"
+                                class="text-[#c08565] text-xl sm:text-2xl italic truncate w-full text-right"
+                                style="font-family: 'Brush Script MT', 'Segoe Script', cursive;"
+                            >
+                                My Love
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -100,7 +101,7 @@
                         <textarea
                             id="message"
                             rows="5"
-                            maxlength="500"
+                            maxlength="300"
                             placeholder="Write Something sweet.."
                             class="w-full px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl border-2 border-[#6d2857] text-[#2d1532]
                                    placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/60
@@ -196,6 +197,10 @@
             const nextUrl = "{{ route('pick.theme') }}";
 
             btnNext.addEventListener('click', function () {
+                // Simpan data ke sessionStorage supaya bisa ditampilkan di bouquet-preview
+                sessionStorage.setItem('gb_recipient', recipientInput.value.trim() || 'Someone');
+                sessionStorage.setItem('gb_message',   messageInput.value.trim()   || '');
+                sessionStorage.setItem('gb_sender',    senderInput.value.trim()    || 'My Love');
                 window.location.href = nextUrl;
             });
         });

@@ -126,5 +126,5 @@
             <button class="w-7 h-7 rounded-lg text-xs font-bold bg-[#f5f0ff] text-[#8b7aa0] hover:bg-[#ede9fe] transition-colors">›</button>
         </div>
     </div>
-</div>
+</div>  
 @endsection

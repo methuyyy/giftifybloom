@@ -1,7 +1,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 <nav
-    class="w-full px-4 sm:px-8 lg:px-16 pt-3 sm:pt-4 pb-1
+    class="mb-10  w-full px-4 sm:px-8 lg:px-16 pt-3 sm:pt-4 pb-1
            fixed left-0 right-0 z-[9999]
            bg-transparent transition-all duration-300"
     x-data="{

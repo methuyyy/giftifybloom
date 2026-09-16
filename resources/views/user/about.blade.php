@@ -16,6 +16,9 @@
 
     <x-navbar />
 
+    <div class="mt-40">
+</div>
+
     <section class="w-full pt-6 sm:pt-8 pb-12 sm:pb-16 lg:pb-20">
         <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
 
@@ -179,13 +182,36 @@
 
                 <div class="w-full flex flex-col gap-4 sm:gap-5">
 
+                    {{-- Success / error flash --}}
+                    @if (session('success'))
+                        <div class="w-full px-5 py-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-700 font-medium flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                            </svg>
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="w-full px-5 py-3.5 rounded-2xl bg-red-50 border border-red-200 text-sm text-red-600 font-medium">
+                            @foreach ($errors->all() as $error)
+                                <p>{{ $error }}</p>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('contact.send') }}" class="flex flex-col gap-4 sm:gap-5">
+                        @csrf
+
                     <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
 
                         <div class="w-full flex flex-col gap-1.5">
                             <label for="contact-name" class="sr-only">Your Name</label>
                             <input
                                 id="contact-name"
+                                name="name"
                                 type="text"
+                                value="{{ old('name') }}"
                                 placeholder="Your Name"
                                 maxlength="80"
                                 class="w-full px-5 sm:px-6 py-3.5 sm:py-4 rounded-full bg-white text-[#2d1532] text-xs sm:text-sm
@@ -198,7 +224,9 @@
                             <label for="contact-email" class="sr-only">Your Email</label>
                             <input
                                 id="contact-email"
+                                name="email"
                                 type="email"
+                                value="{{ old('email') }}"
                                 placeholder="Your email"
                                 maxlength="120"
                                 class="w-full px-5 sm:px-6 py-3.5 sm:py-4 rounded-full bg-white text-[#2d1532] text-xs sm:text-sm
@@ -210,52 +238,54 @@
                     </div>
 
                     <div class="w-full">
+                        <label for="contact-subject" class="sr-only">Subject</label>
+                        <input
+                            id="contact-subject"
+                            name="subject"
+                            type="text"
+                            value="{{ old('subject') }}"
+                            placeholder="Subject (optional)"
+                            maxlength="200"
+                            class="w-full px-5 sm:px-6 py-3.5 sm:py-4 rounded-full bg-white text-[#2d1532] text-xs sm:text-sm
+                                   placeholder:text-[#a7a2b1] border border-[#ede3f4] focus:outline-none focus:ring-2
+                                   focus:ring-[#8b5cf6]/50 focus:border-[#8b5cf6] shadow-[0_8px_24px_rgba(109,40,87,0.06)] transition-all"
+                        />
+                    </div>
+
+                    <div class="w-full">
                         <label for="contact-message" class="sr-only">Your Message</label>
                         <textarea
                             id="contact-message"
+                            name="message"
                             rows="6"
-                            maxlength="1000"
+                            maxlength="2000"
                             placeholder="Enter Your Message"
                             class="w-full px-5 sm:px-6 py-4 sm:py-5 rounded-3xl bg-white text-[#2d1532] text-xs sm:text-sm leading-relaxed
                                    placeholder:text-[#a7a2b1] border border-[#ede3f4] focus:outline-none focus:ring-2
                                    focus:ring-[#8b5cf6]/50 focus:border-[#8b5cf6] shadow-[0_8px_24px_rgba(109,40,87,0.06)] resize-y transition-all"
-                        ></textarea>
+                        >{{ old('message') }}</textarea>
                     </div>
 
                     <div class="w-full flex items-center justify-between gap-4 pt-2">
                         <button
-                            id="btn-submit"
-                            type="button"
+                            type="submit"
                             class="inline-flex items-center justify-center px-8 sm:px-10 py-3.5 sm:py-[15px] rounded-full
                                    text-xs sm:text-sm font-semibold text-white tracking-wide
                                    bg-gradient-to-r from-[#8b5cf6] to-[#6d2857] hover:from-[#7c3aed] hover:to-[#5c1f49]
                                    shadow-[0_12px_28px_rgba(109,40,87,0.28)] hover:shadow-[0_16px_34px_rgba(109,40,87,0.35)]
-                                   transition-all duration-200"
+                                   hover:-translate-y-0.5 transition-all duration-200"
                         >
                             Submit Message
                         </button>
 
                         <div class="hidden sm:flex items-center justify-end gap-2" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#c8b9f0]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 .587l3.526 7.22 7.978 1.137-5.832 5.62 1.41 7.99L12 18.896l-7.082 3.658 1.41-7.99L.496 8.944l7.978-1.137L12 .587z" />
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#8b5cf6]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 .587l3.526 7.22 7.978 1.137-5.832 5.62 1.41 7.99L12 18.896l-7.082 3.658 1.41-7.99L.496 8.944l7.978-1.137L12 .587z" />
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#6d2857]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 1.5l2.39 5.08 5.61.79-4.14 3.95 1.04 5.68L12 14.77l-4.9 2.23 1.04-5.68L3.99 7.37l5.61-.79L12 1.5z"/>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#8b5cf6]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 1.5l2.39 5.08 5.61.79-4.14 3.95 1.04 5.68L12 14.77l-4.9 2.23 1.04-5.68L3.99 7.37l5.61-.79L12 1.5z"/>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#c8b9f0]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 1.5l2.39 5.08 5.61.79-4.14 3.95 1.04 5.68L12 14.77l-4.9 2.23 1.04-5.68L3.99 7.37l5.61-.79L12 1.5z"/>
-                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#c8b9f0]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.526 7.22 7.978 1.137-5.832 5.62 1.41 7.99L12 18.896l-7.082 3.658 1.41-7.99L.496 8.944l7.978-1.137L12 .587z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#8b5cf6]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.526 7.22 7.978 1.137-5.832 5.62 1.41 7.99L12 18.896l-7.082 3.658 1.41-7.99L.496 8.944l7.978-1.137L12 .587z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#6d2857]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.39 5.08 5.61.79-4.14 3.95 1.04 5.68L12 14.77l-4.9 2.23 1.04-5.68L3.99 7.37l5.61-.79L12 1.5z"/></svg>
                         </div>
                     </div>
 
-                    <p id="contact-status" class="text-xs sm:text-sm font-medium text-[#6d2857] min-h-[18px] mt-1" aria-live="polite"></p>
-
+                    </form>
                 </div>
 
             </div>
