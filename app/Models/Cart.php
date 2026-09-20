@@ -9,29 +9,35 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Cart extends Model
 {
     protected $fillable = [
-        'id_user',
-        'id_product',
-        'jumlah',
-        'total_harga',
-    ];
-
-    protected $casts = [
-        'jumlah' => 'integer',
-        'total_harga' => 'decimal:2',
+        'user_id',
+        'catatan',
     ];
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class);
     }
 
-    public function product(): BelongsTo
+    public function items(): HasMany
     {
-        return $this->belongsTo(Product::class, 'id_product');
+        return $this->hasMany(CartItem::class);
     }
 
-    public function customBuckets(): HasMany
+    /** Total semua item */
+    public function total(): float
     {
-        return $this->hasMany(CustomBucket::class, 'id_cart');
+        return $this->items->sum(fn ($i) => $i->subtotal());
+    }
+
+    /** Jumlah qty keseluruhan */
+    public function totalQty(): int
+    {
+        return $this->items->sum('qty');
+    }
+
+    /** Ambil atau buat cart aktif milik user */
+    public static function forUser(int $userId): self
+    {
+        return self::firstOrCreate(['user_id' => $userId]);
     }
 }

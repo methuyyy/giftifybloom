@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Services\CartService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -10,6 +11,8 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
+    public function __construct(private CartService $cartService) {}
+
     public function showLoginForm(): View
     {
         return view('user.login');
@@ -25,7 +28,10 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            // Redirect admin to admin dashboard, user to home
+            // Merge cart session ke DB setelah login
+            $this->cartService->mergeSessionToDb(Auth::id());
+
+            // Redirect admin ke dashboard, user ke home
             if (Auth::user()->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }

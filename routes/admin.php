@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,7 +32,9 @@ Route::prefix('admin')
         // Customers CRUD (role=user)
         Route::resource('customers', CustomerController::class);
 
-        Route::get('/orders',     [DashboardController::class, 'orders'])->name('orders');
+        Route::get('/orders',          [OrderController::class, 'index'])->name('orders');
+        Route::get('/orders/{order}',  [OrderController::class, 'show'])->name('orders.show');
+        Route::post('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
         Route::get('/reports',    [DashboardController::class, 'reports'])->name('reports');
         Route::get('/settings',   [DashboardController::class, 'settings'])->name('settings');
         Route::get('/reviews',    [DashboardController::class, 'reviews'])->name('reviews');

@@ -17,7 +17,7 @@ class AdminMiddleware
         }
 
         if (Auth::user()->role !== 'admin') {
-            abort(403, 'Akses ditolak. Hanya admin yang diizinkan.');
+            return redirect()->back()->with('error', 'Kamu tidak memiliki akses ke halaman tersebut.');
         }
 
         return $next($request);

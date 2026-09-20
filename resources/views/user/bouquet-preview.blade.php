@@ -63,7 +63,6 @@
                     {{-- Message --}}
                     <p id="preview-message"
                        class="text-sm text-[#8b5cf6] leading-relaxed text-center italic min-h-[60px]">
-                        Your message will appear here...
                     </p>
 
                     {{-- From --}}
@@ -140,7 +139,7 @@
 
             // Read from sessionStorage keys set by earlier steps
             const recipient = sessionStorage.getItem('gb_recipient') || 'Someone';
-            const message   = sessionStorage.getItem('gb_message')   || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis';
+            const message   = sessionStorage.getItem('gb_message')   || '';
             const sender    = sessionStorage.getItem('gb_sender')    || 'My Love';
             const flower    = sessionStorage.getItem('gb_flower');
 

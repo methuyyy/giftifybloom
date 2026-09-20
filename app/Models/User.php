@@ -54,4 +54,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Cart::class, 'id_user');
     }
+
+    public function wishlists(): HasMany
+    {
+        return $this->hasMany(Wishlist::class);
+    }
 }

@@ -11,7 +11,7 @@
     @scroll.window="scrolled = window.scrollY > 20"
     :class="scrolled ? 'top-0' : 'top-[15px]'"
 >
-```
+
 
     <div class="w-full max-w-7xl mx-auto">
         <div class="w-full bg-white rounded-full shadow-lg border border-gray-100
@@ -168,9 +168,7 @@
 
                 {{-- Cart --}}
                 @php
-                    $cartCount = session('cart')
-                        ? array_sum(array_column(session('cart'), 'qty'))
-                        : 0;
+                    $cartCount = app(\App\Services\CartService::class)->totalQty();
                 @endphp
 
                 <a

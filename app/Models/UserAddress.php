@@ -30,6 +30,6 @@ class UserAddress extends Model
 
     public function orders(): HasMany
     {
-        return $this->hasMany(Order::class, 'id_address');
+        return $this->hasMany(Order::class, 'address_id');
     }
 }

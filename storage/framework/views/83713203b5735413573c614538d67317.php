@@ -34,125 +34,15 @@
 <?php endif; ?>
 
     <?php
-
-        $pages = [
-            1 => [
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Bunga Mawar', 'tag' => 'Anniversary', 'price' => 'Rp 150.000', 'img' => 'buket_4.png'],
-            ],
-            2 => [
-                ['title' => 'Buket Bunga Lily', 'tag' => 'Graduation', 'price' => 'Rp 175.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Bunga Lily', 'tag' => 'Graduation', 'price' => 'Rp 175.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Bunga Lily', 'tag' => 'Graduation', 'price' => 'Rp 175.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Bunga Lily', 'tag' => 'Graduation', 'price' => 'Rp 175.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Matahari', 'tag' => 'Birthday', 'price' => 'Rp 180.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Matahari', 'tag' => 'Birthday', 'price' => 'Rp 180.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Matahari', 'tag' => 'Birthday', 'price' => 'Rp 180.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Matahari', 'tag' => 'Birthday', 'price' => 'Rp 180.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Tulip', 'tag' => 'Wedding', 'price' => 'Rp 220.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Tulip', 'tag' => 'Wedding', 'price' => 'Rp 220.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Tulip', 'tag' => 'Wedding', 'price' => 'Rp 220.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Tulip', 'tag' => 'Wedding', 'price' => 'Rp 220.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Hydrangea', 'tag' => 'Baby Shower', 'price' => 'Rp 250.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Hydrangea', 'tag' => 'Baby Shower', 'price' => 'Rp 250.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Hydrangea', 'tag' => 'Baby Shower', 'price' => 'Rp 250.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Hydrangea', 'tag' => 'Baby Shower', 'price' => 'Rp 250.000', 'img' => 'buket_2.png'],
-            ],
-            3 => [
-                ['title' => 'Buket Orchid Premium', 'tag' => 'Luxury', 'price' => 'Rp 350.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Orchid Premium', 'tag' => 'Luxury', 'price' => 'Rp 350.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Orchid Premium', 'tag' => 'Luxury', 'price' => 'Rp 350.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Orchid Premium', 'tag' => 'Luxury', 'price' => 'Rp 350.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Daisy Mix', 'tag' => 'Friendship', 'price' => 'Rp 130.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Daisy Mix', 'tag' => 'Friendship', 'price' => 'Rp 130.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Daisy Mix', 'tag' => 'Friendship', 'price' => 'Rp 130.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Daisy Mix', 'tag' => 'Friendship', 'price' => 'Rp 130.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Anyelir', 'tag' => 'Mother Day', 'price' => 'Rp 160.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Anyelir', 'tag' => 'Mother Day', 'price' => 'Rp 160.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Anyelir', 'tag' => 'Mother Day', 'price' => 'Rp 160.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Anyelir', 'tag' => 'Mother Day', 'price' => 'Rp 160.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Mix Spesial', 'tag' => 'Valentine', 'price' => 'Rp 280.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Mix Spesial', 'tag' => 'Valentine', 'price' => 'Rp 280.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Mix Spesial', 'tag' => 'Valentine', 'price' => 'Rp 280.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Mix Spesial', 'tag' => 'Valentine', 'price' => 'Rp 280.000', 'img' => 'buket_6.png'],
-            ],
-            4 => [
-                ['title' => 'Buket Birthday Pink', 'tag' => 'Birthday', 'price' => 'Rp 195.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Birthday Pink', 'tag' => 'Birthday', 'price' => 'Rp 195.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Birthday Pink', 'tag' => 'Birthday', 'price' => 'Rp 195.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Birthday Pink', 'tag' => 'Birthday', 'price' => 'Rp 195.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Romantis Ungu', 'tag' => 'Anniversary', 'price' => 'Rp 235.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Romantis Ungu', 'tag' => 'Anniversary', 'price' => 'Rp 235.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Romantis Ungu', 'tag' => 'Anniversary', 'price' => 'Rp 235.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Romantis Ungu', 'tag' => 'Anniversary', 'price' => 'Rp 235.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Congratulations', 'tag' => 'Graduation', 'price' => 'Rp 210.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Congratulations', 'tag' => 'Graduation', 'price' => 'Rp 210.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Congratulations', 'tag' => 'Graduation', 'price' => 'Rp 210.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Congratulations', 'tag' => 'Graduation', 'price' => 'Rp 210.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Get Well Soon', 'tag' => 'Wellness', 'price' => 'Rp 185.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Get Well Soon', 'tag' => 'Wellness', 'price' => 'Rp 185.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Get Well Soon', 'tag' => 'Wellness', 'price' => 'Rp 185.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Get Well Soon', 'tag' => 'Wellness', 'price' => 'Rp 185.000', 'img' => 'buket_4.png'],
-            ],
-            5 => [
-                ['title' => 'Buket Premium Sunflower', 'tag' => 'Birthday', 'price' => 'Rp 265.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Premium Sunflower', 'tag' => 'Birthday', 'price' => 'Rp 265.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Premium Sunflower', 'tag' => 'Birthday', 'price' => 'Rp 265.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Premium Sunflower', 'tag' => 'Birthday', 'price' => 'Rp 265.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Bridal Shower', 'tag' => 'Wedding', 'price' => 'Rp 320.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Bridal Shower', 'tag' => 'Wedding', 'price' => 'Rp 320.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Bridal Shower', 'tag' => 'Wedding', 'price' => 'Rp 320.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Bridal Shower', 'tag' => 'Wedding', 'price' => 'Rp 320.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Housewarming', 'tag' => 'Celebration', 'price' => 'Rp 245.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Housewarming', 'tag' => 'Celebration', 'price' => 'Rp 245.000', 'img' => 'buket_2.png'],
-                ['title' => 'Buket Housewarming', 'tag' => 'Celebration', 'price' => 'Rp 245.000', 'img' => 'buket_3.png'],
-                ['title' => 'Buket Housewarming', 'tag' => 'Celebration', 'price' => 'Rp 245.000', 'img' => 'buket_4.png'],
-                ['title' => 'Buket Thank You', 'tag' => 'Appreciation', 'price' => 'Rp 170.000', 'img' => 'buket_5.png'],
-                ['title' => 'Buket Thank You', 'tag' => 'Appreciation', 'price' => 'Rp 170.000', 'img' => 'buket_6.png'],
-                ['title' => 'Buket Thank You', 'tag' => 'Appreciation', 'price' => 'Rp 170.000', 'img' => 'buket_1.png'],
-                ['title' => 'Buket Thank You', 'tag' => 'Appreciation', 'price' => 'Rp 170.000', 'img' => 'buket_2.png'],
-            ],
-        ];
-
-        $currentPage = (int) request()->query('page', 1);
-        if (!isset($pages[$currentPage])) {
-            $currentPage = 1;
-        }
-        // Assign a global sequential ID to each product across all pages
-        $globalId = 0;
-        foreach ($pages as $pageNum => &$pageItems) {
-            foreach ($pageItems as &$item) {
-                $item['id'] = ++$globalId;
-            }
-        }
-        unset($pageItems, $item);
-
-        $products = $pages[$currentPage];
-        $totalPages = count($pages);
-
         $catsBottom = [
-            ['key' => 'mawar',     'name' => 'Mawar',        'img' => 'mawar.png',     'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'lily',      'name' => 'Lily',         'img' => 'lily.png',      'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'tulip',     'name' => 'Tulip',        'img' => 'tulip.png',     'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'matahari',  'name' => 'Matahari',     'img' => 'matahari.png',  'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'anyelir',   'name' => 'Anyelir',      'img' => 'anyelir.png',   'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'hydrangea', 'name' => 'Hydragea',     'img' => 'hydrangea.png', 'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'babysbreath','name' => "Baby's Great", 'img' => 'daisy.png',     'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
-            ['key' => 'daisy',     'name' => 'Daisy',        'img' => 'daisy.png',     'desc' => "A familiar romantic cut whose meaning still depends on color, contact"],
+            ['key' => 'mawar',      'name' => 'Mawar',        'img' => 'mawar.png',     'desc' => 'Simbol cinta yang abadi dan penuh makna'],
+            ['key' => 'lily',       'name' => 'Lily',         'img' => 'lily.png',      'desc' => 'Elegan & penuh keanggunan di setiap momen'],
+            ['key' => 'tulip',      'name' => 'Tulip',        'img' => 'tulip.png',     'desc' => 'Warna-warni ceria untuk momen bahagia'],
+            ['key' => 'matahari',   'name' => 'Matahari',     'img' => 'matahari.png',  'desc' => 'Cerah, hangat, dan penuh semangat'],
+            ['key' => 'anyelir',    'name' => 'Anyelir',      'img' => 'anyelir.png',   'desc' => 'Kekaguman dan kasih sayang yang tulus'],
+            ['key' => 'hydrangea',  'name' => 'Hydrangea',    'img' => 'hydrangea.png', 'desc' => 'Pastel manis dengan sentuhan mewah'],
+            ['key' => 'babysbreath','name' => "Baby's Breath", 'img' => 'daisy.png',    'desc' => 'Kesederhanaan yang memikat hati'],
+            ['key' => 'daisy',      'name' => 'Daisy',        'img' => 'daisy.png',     'desc' => 'Keceriaan yang murni dan menyenangkan'],
         ];
     ?>
 
@@ -288,86 +178,135 @@
                 </div>
             </div>
 
+            
+            <form method="GET" action="<?php echo e(route('shop')); ?>"
+                  class="flex flex-wrap items-center gap-3 mb-8">
+                
+                <div class="relative flex-1 min-w-[200px]">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#c4b5fd]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                    <input type="text" name="search" value="<?php echo e(request('search')); ?>"
+                           placeholder="Cari produk..."
+                           class="w-full pl-9 pr-4 py-2.5 text-sm rounded-full border-2 border-[#e9d5ff] bg-white placeholder:text-[#c4b5fd] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/40 focus:border-[#8b5cf6] transition-all"/>
+                </div>
+                
+                <select name="category"
+                        class="px-4 py-2.5 text-sm rounded-full border-2 border-[#e9d5ff] bg-white text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/40 focus:border-[#8b5cf6] transition-all">
+                    <option value="">Semua Kategori</option>
+                    <?php $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $cat): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <option value="<?php echo e($cat->id); ?>" <?php echo e(request('category') == $cat->id ? 'selected' : ''); ?>>
+                            <?php echo e($cat->nama); ?>
+
+                        </option>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </select>
+                
+                <select name="sort"
+                        class="px-4 py-2.5 text-sm rounded-full border-2 border-[#e9d5ff] bg-white text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/40 focus:border-[#8b5cf6] transition-all">
+                    <option value="newest"     <?php echo e(request('sort','newest') === 'newest'     ? 'selected' : ''); ?>>Terbaru</option>
+                    <option value="price_asc"  <?php echo e(request('sort') === 'price_asc'           ? 'selected' : ''); ?>>Harga: Termurah</option>
+                    <option value="price_desc" <?php echo e(request('sort') === 'price_desc'          ? 'selected' : ''); ?>>Harga: Termahal</option>
+                </select>
+                <button type="submit"
+                        class="px-5 py-2.5 bg-[#6d2857] text-white text-sm font-semibold rounded-full hover:bg-[#5a1f46] transition-colors">
+                    Cari
+                </button>
+                <?php if(request()->hasAny(['search','category','sort'])): ?>
+                    <a href="<?php echo e(route('shop')); ?>"
+                       class="px-5 py-2.5 bg-[#f5f0ff] text-[#7c3aed] text-sm font-semibold rounded-full hover:bg-[#ede9fe] transition-colors">
+                        Reset
+                    </a>
+                <?php endif; ?>
+            </form>
+
+            
+            <p class="text-xs text-[#a18bb5] mb-5">
+                Menampilkan <?php echo e($products->firstItem() ?? 0); ?>–<?php echo e($products->lastItem() ?? 0); ?> dari <?php echo e($products->total()); ?> produk
+            </p>
+
             <div
                 id="products-grid"
                 class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-12 sm:mb-16"
             >
-                <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <a href="<?php echo e(route('product.detail', ['id' => $p['id']])); ?>"
+                <?php $__empty_1 = true; $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                    <?php
+                        $thumb = $p->images->firstWhere('urutan', 0) ?? $p->images->first();
+                    ?>
+                    <a href="<?php echo e(route('product.detail', $p->id)); ?>"
                        class="group w-full flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
-                        <!-- Radial gradient bg behind image -->
                         <div class="w-full aspect-square relative flex items-center justify-center">
-                            <!-- Gradient blob -->
                             <div class="absolute inset-0 rounded-full"
                                  style="background: radial-gradient(ellipse at center, rgba(196,168,255,0.45) 0%, rgba(232,214,255,0.25) 50%, transparent 75%);"></div>
-                            <img
-                                src="<?php echo e(asset('images/landing/' . $p['img'])); ?>"
-                                alt="<?php echo e($p['title']); ?>"
-                                class="relative z-10 w-[85%] h-[85%] object-contain drop-shadow-lg"
-                            />
+                            <?php if($thumb): ?>
+                                <img src="<?php echo e(Storage::url($thumb->url)); ?>"
+                                     alt="<?php echo e($p->nama); ?>"
+                                     class="relative z-10 w-[85%] h-[85%] object-contain drop-shadow-lg"/>
+                            <?php else: ?>
+                                <div class="relative z-10 w-[75%] h-[75%] flex items-center justify-center bg-[#f5f0ff] rounded-full">
+                                    <svg class="h-14 w-14 text-[#c4b5fd]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                    </svg>
+                                </div>
+                            <?php endif; ?>
                         </div>
                         <h3 class="mt-3 text-sm sm:text-base lg:text-[17px] font-extrabold text-[#3b1a4a] tracking-tight leading-snug">
-                            <?php echo e($p['title']); ?>
+                            <?php echo e($p->nama); ?>
 
                         </h3>
                         <p class="text-[12px] sm:text-sm text-[#8b5cf6] mt-0.5 font-medium">
-                            <?php echo e($p['tag']); ?>
+                            <?php echo e($p->category?->nama ?? ''); ?>
 
                         </p>
                         <p class="text-[12px] sm:text-sm text-[#3b1a4a] mt-0.5 font-medium">
-                            <?php echo e($p['price']); ?>
+                            Rp <?php echo e(number_format($p->harga, 0, ',', '.')); ?>
 
                         </p>
                     </a>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                    <div class="col-span-4 py-16 flex flex-col items-center text-[#a18bb5]">
+                        <svg class="h-14 w-14 mb-3 text-[#e9d5ff]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                        <p class="text-sm font-medium">Belum ada produk yang tersedia.</p>
+                    </div>
+                <?php endif; ?>
             </div>
 
-            <div class="w-full flex items-center justify-center gap-3 sm:gap-5">
-                <?php
-                    $prevPage = $currentPage > 1 ? $currentPage - 1 : null;
-                    $nextPage = $currentPage < $totalPages ? $currentPage + 1 : null;
-                    $shopBase = route('shop');
-                ?>
+            
+            <?php if($products->hasPages()): ?>
+                <div class="w-full flex items-center justify-center gap-2 sm:gap-3">
+                    
+                    <?php if($products->onFirstPage()): ?>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#e9d5ff] text-[#d4c5f0] bg-white flex items-center justify-center cursor-not-allowed" aria-disabled="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                        </span>
+                    <?php else: ?>
+                        <a href="<?php echo e($products->previousPageUrl()); ?>" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#8b5cf6] text-[#6d2857] bg-white flex items-center justify-center hover:bg-[#ede9fe] transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                        </a>
+                    <?php endif; ?>
 
-                <a
-                    href="<?php echo e($prevPage ? $shopBase . '?page=' . $prevPage : '#'); ?>"
-                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#8b5cf6] text-[#6d2857] bg-white
-                           flex items-center justify-center hover:bg-[#ede9fe] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                    aria-label="Previous page"
-                    <?php echo $prevPage ? '' : 'aria-disabled="true" tabindex="-1" style="pointer-events:none;opacity:.4;"'; ?>
+                    <?php $__currentLoopData = $products->getUrlRange(1, $products->lastPage()); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $page => $url): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if($page == $products->currentPage()): ?>
+                            <span class="w-10 h-10 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-full text-sm font-bold bg-[#6d2857] text-white shadow-lg scale-105"><?php echo e($page); ?></span>
+                        <?php else: ?>
+                            <a href="<?php echo e($url); ?>" class="w-10 h-10 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-full text-sm font-bold bg-white text-[#6d2857] hover:bg-[#ede9fe] transition-all"><?php echo e($page); ?></a>
+                        <?php endif; ?>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                    </svg>
-                </a>
-
-                <?php for($i = 1; $i <= $totalPages; $i++): ?>
-                    <?php
-                        $isActive = $i === $currentPage;
-                    ?>
-                    <a
-                        href="<?php echo e($shopBase . '?page=' . $i); ?>"
-                            class="w-10 h-10 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-full text-sm sm:text-base font-bold transition-all tracking-wide <?php echo e($isActive ? 'bg-[#6d2857] text-white shadow-lg shadow-[#6d2857]/30 scale-105' : 'bg-white text-[#6d2857] hover:bg-[#ede9fe]'); ?>"
-                    >
-                        <?php echo e($i); ?>
-
-                    </a>
-                <?php endfor; ?>
-
-                <a
-                    href="<?php echo e($nextPage ? $shopBase . '?page=' . $nextPage : '#'); ?>"
-                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#8b5cf6] text-[#6d2857] bg-white
-                           flex items-center justify-center hover:bg-[#ede9fe] transition-colors"
-                    aria-label="Next page"
-                    <?php echo $nextPage ? '' : 'aria-disabled="true" tabindex="-1" style="pointer-events:none;opacity:.4;"'; ?>
-
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                    </svg>
-                </a>
-            </div>
+                    
+                    <?php if($products->hasMorePages()): ?>
+                        <a href="<?php echo e($products->nextPageUrl()); ?>" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#8b5cf6] text-[#6d2857] bg-white flex items-center justify-center hover:bg-[#ede9fe] transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                        </a>
+                    <?php else: ?>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#e9d5ff] text-[#d4c5f0] bg-white flex items-center justify-center cursor-not-allowed" aria-disabled="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                        </span>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
 
         </div>
     </section>
@@ -390,7 +329,7 @@
         <div class="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
 
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#6d2857] mb-10 sm:mb-14 tracking-tight text-center">
-                Categories
+                Digital Flowers
             </h2>
 
             <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7 lg:gap-8">

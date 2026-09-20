@@ -138,50 +138,60 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 lg:gap-12 mb-16 sm:mb-20 lg:mb-24">
-                    <?php $__currentLoopData = [
-                        ['img' => 'buket_1.png', 'name' => 'Hand Bouquet', 'tag' => 'Best Seller'],
-                        ['img' => 'buket_2.png', 'name' => 'Money Bouquet', 'tag' => 'Hot Promo'],
-                        ['img' => 'buket_3.png', 'name' => 'Doll Bouquet', 'tag' => 'Limited'],
-                        ['img' => 'buket_4.png', 'name' => 'Snack Bouquet', 'tag' => 'New Arrival'],
-                    ]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                        <div class="group flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
+                    <?php $__empty_1 = true; $__currentLoopData = $products->take(4); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                        <?php
+                            $thumb = $product->images->firstWhere('urutan', 0) ?? $product->images->first();
+                        ?>
+                        <a href="<?php echo e(route('product.detail', $product->id)); ?>"
+                           class="group flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
                             <div class="relative w-full max-w-[224px] sm:max-w-[256px] aspect-square mx-auto flex items-center justify-center">
-                                <!-- Radial gradient blob -->
                                 <div class="absolute inset-0 rounded-full" style="background: radial-gradient(ellipse at center, rgba(196,168,255,0.55) 0%, rgba(220,200,255,0.3) 55%, transparent 75%);"></div>
-                                <img
-                                    src="<?php echo e(asset('images/landing/'.$product['img'])); ?>"
-                                    alt="<?php echo e($product['name']); ?>"
-                                    class="relative z-10 w-[85%] h-[85%] object-contain drop-shadow-lg"
-                                />
+                                <?php if($thumb): ?>
+                                    <img src="<?php echo e(Storage::url($thumb->url)); ?>"
+                                         alt="<?php echo e($product->nama); ?>"
+                                         class="relative z-10 w-[85%] h-[85%] object-contain drop-shadow-lg"/>
+                                <?php else: ?>
+                                    <div class="relative z-10 w-[85%] h-[85%] flex items-center justify-center bg-[#f5f0ff] rounded-full">
+                                        <svg class="h-16 w-16 text-[#c4b5fd]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                        </svg>
+                                    </div>
+                                <?php endif; ?>
                             </div>
-                            <h3 class="mt-4 text-base sm:text-lg font-extrabold text-[#3b1a4a] tracking-tight"><?php echo e($product['name']); ?></h3>
-                            <p class="text-sm text-[#8b5cf6] font-medium mt-0.5"><?php echo e($product['tag']); ?></p>
-                            <p class="text-sm text-[#3b1a4a] mt-0.5">Rp 150.000</p>
-                        </div>
-                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                            <h3 class="mt-4 text-base sm:text-lg font-extrabold text-[#3b1a4a] tracking-tight"><?php echo e($product->nama); ?></h3>
+                            <p class="text-sm text-[#8b5cf6] font-medium mt-0.5"><?php echo e($product->category?->nama ?? ''); ?></p>
+                            <p class="text-sm text-[#3b1a4a] mt-0.5">Rp <?php echo e(number_format($product->harga, 0, ',', '.')); ?></p>
+                        </a>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                        <p class="col-span-4 text-center text-[#a18bb5] text-sm py-8">Belum ada produk tersedia.</p>
+                    <?php endif; ?>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
-                    <?php $__currentLoopData = [
-                        ['img' => 'buket_5.png', 'name' => 'Fresh Flowers', 'tag' => 'Premium'],
-                        ['img' => 'buket_6.png', 'name' => 'Gift Box', 'tag' => 'Custom'],
-                        ['img' => 'buket_3.png', 'name' => 'Graduation', 'tag' => 'Special'],
-                        ['img' => 'buket_1.png', 'name' => 'Wedding', 'tag' => 'Packages'],
-                    ]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                        <div class="group flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
+                    <?php $__currentLoopData = $products->slice(4); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php
+                            $thumb = $product->images->firstWhere('urutan', 0) ?? $product->images->first();
+                        ?>
+                        <a href="<?php echo e(route('product.detail', $product->id)); ?>"
+                           class="group flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
                             <div class="relative w-full max-w-[224px] sm:max-w-[256px] aspect-square mx-auto flex items-center justify-center">
-                                <!-- Radial gradient blob -->
                                 <div class="absolute inset-0 rounded-full" style="background: radial-gradient(ellipse at center, rgba(196,168,255,0.55) 0%, rgba(220,200,255,0.3) 55%, transparent 75%);"></div>
-                                <img
-                                    src="<?php echo e(asset('images/landing/'.$product['img'])); ?>"
-                                    alt="<?php echo e($product['name']); ?>"
-                                    class="relative z-10 w-[85%] h-[85%] object-contain drop-shadow-lg"
-                                />
+                                <?php if($thumb): ?>
+                                    <img src="<?php echo e(Storage::url($thumb->url)); ?>"
+                                         alt="<?php echo e($product->nama); ?>"
+                                         class="relative z-10 w-[85%] h-[85%] object-contain drop-shadow-lg"/>
+                                <?php else: ?>
+                                    <div class="relative z-10 w-[85%] h-[85%] flex items-center justify-center bg-[#f5f0ff] rounded-full">
+                                        <svg class="h-16 w-16 text-[#c4b5fd]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                        </svg>
+                                    </div>
+                                <?php endif; ?>
                             </div>
-                            <h3 class="mt-4 text-base sm:text-lg font-extrabold text-[#3b1a4a] tracking-tight"><?php echo e($product['name']); ?></h3>
-                            <p class="text-sm text-[#8b5cf6] font-medium mt-0.5"><?php echo e($product['tag']); ?></p>
-                            <p class="text-sm text-[#3b1a4a] mt-0.5">Rp 150.000</p>
-                        </div>
+                            <h3 class="mt-4 text-base sm:text-lg font-extrabold text-[#3b1a4a] tracking-tight"><?php echo e($product->nama); ?></h3>
+                            <p class="text-sm text-[#8b5cf6] font-medium mt-0.5"><?php echo e($product->category?->nama ?? ''); ?></p>
+                            <p class="text-sm text-[#3b1a4a] mt-0.5">Rp <?php echo e(number_format($product->harga, 0, ',', '.')); ?></p>
+                        </a>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </div>
             </div>
@@ -244,7 +254,7 @@
                 <div class="w-full flex flex-col items-center text-center mb-12 sm:mb-16">
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#6d2857]"
                         style="font-family: 'Brush Script MT', 'Segoe Script', cursive; font-style: italic;">
-                        Categories
+                        Digital Flowers
                     </h2>
                     <p class="mt-3 text-sm sm:text-base text-gray-600 max-w-xl leading-relaxed">
                         Pilih bunga favoritmu untuk setiap momen istimewa.

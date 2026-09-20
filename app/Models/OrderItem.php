@@ -8,26 +8,28 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OrderItem extends Model
 {
     protected $fillable = [
-        'id_order',
-        'id_product',
-        'jumlah',
+        'order_id',
+        'product_id',
+        'nama_produk',
+        'qty',
         'harga',
         'subtotal',
+        'gambar',
     ];
 
     protected $casts = [
-        'jumlah' => 'integer',
-        'harga' => 'decimal:2',
+        'qty'      => 'integer',
+        'harga'    => 'decimal:2',
         'subtotal' => 'decimal:2',
     ];
 
     public function order(): BelongsTo
     {
-        return $this->belongsTo(Order::class, 'id_order');
+        return $this->belongsTo(Order::class);
     }
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class, 'id_product');
+        return $this->belongsTo(Product::class);
     }
 }

@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use App\Models\DigitalBouquet;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+
+class DigitalBouquetController extends Controller
+{
+    /**
+     * Simpan buket digital dari sessionStorage ke DB.
+     * Dipanggil via AJAX dari halaman bouquet-preview.
+     */
+    public function save(Request $request)
+    {
+        $request->validate([
+            'flower'     => 'required|string|max:50',
+            'flower_img' => 'nullable|string|max:255',
+            'greenery'   => 'nullable|string|max:50',
+            'card_style' => 'nullable|string|max:50',
+            'theme'      => 'nullable|string|max:50',
+            'recipient'  => 'nullable|string|max:100',
+            'message'    => 'nullable|string|max:500',
+            'sender'     => 'nullable|string|max:100',
+        ]);
+
+        $slug = Str::random(12);
+
+        $bouquet = DigitalBouquet::create([
+            'user_id'    => Auth::id(),   // null jika guest
+            'slug'       => $slug,
+            'flower'     => $request->flower,
+            'flower_img' => $request->flower_img ?? '',
+            'greenery'   => $request->greenery,
+            'card_style' => $request->card_style,
+            'theme'      => $request->theme,
+            'recipient'  => $request->recipient,
+            'message'    => $request->message,
+            'sender'     => $request->sender,
+            'share_url'  => url('/bouquet/' . $slug),
+        ]);
+
+        return response()->json([
+            'success'   => true,
+            'slug'      => $slug,
+            'share_url' => $bouquet->share_url,
+            'saved'     => true,
+        ]);
+    }
+
+    /**
+     * Tampilkan buket digital via share link publik.
+     */
+    public function show(string $slug)
+    {
+        $bouquet = DigitalBouquet::where('slug', $slug)->firstOrFail();
+        return view('user.bouquet-view', compact('bouquet'));
+    }
+
+    /**
+     * Hapus buket dari galeri (hanya milik user sendiri).
+     */
+    public function destroy(string $slug)
+    {
+        $bouquet = DigitalBouquet::where('slug', $slug)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $bouquet->delete();
+
+        return response()->json(['success' => true]);
+    }
+}

@@ -3,12 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Checkout — Giftify Bloom</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
         <script src="https://cdn.tailwindcss.com"></script>
     @endif
+    {{-- Midtrans Snap JS --}}
+    <script src="{{ config('midtrans.snap_url') }}"
+            data-client-key="{{ config('midtrans.client_key') }}"></script>
     <style>
         .step-done   .step-num { background:#6d2857; color:#fff; border-color:#6d2857; }
         .step-active .step-num { background:#6d2857; color:#fff; border-color:#6d2857; box-shadow:0 6px 16px rgba(109,40,87,.30); }
@@ -22,12 +26,8 @@
 </head>
 <body class="bg-[#f5efff] antialiased min-h-screen w-full overflow-x-hidden">
 
-    @php
-        $cart    = array_values(session()->get('cart', []));
-        $ongkir  = 15000;
-        $subtotal = array_sum(array_map(fn($i) => $i['price'] * $i['qty'], $cart));
-        $total    = $subtotal + $ongkir;
-    @endphp
+    {{-- Data dari controller (CartService) --}}
+    {{-- $items, $subtotal, $ongkir, $total, $catatan, $addresses tersedia --}}
 
 
     <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10">
@@ -306,19 +306,21 @@
                             </svg>
                             Kembali
                         </button>
-                        <button type="button" id="btn-to-step3"
+                        <button type="button" id="btn-pay"
                                 class="inline-flex items-center gap-2 rounded-full
                                        bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#6d2857]
                                        hover:from-[#8b5cf6] hover:via-[#7c3aed] hover:to-[#55234a]
                                        text-white font-bold text-sm sm:text-base
                                        py-3.5 px-8 shadow-[0_12px_28px_rgba(109,40,87,0.30)]
-                                       hover:-translate-y-0.5 transition-all duration-200">
-                            Konfirmasi Pesanan
+                                       hover:-translate-y-0.5 transition-all duration-200
+                                       disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0">
+                            <span id="btn-pay-text">Bayar Sekarang</span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
                             </svg>
                         </button>
                     </div>
+                    <p id="pay-error" class="text-xs text-red-500 mt-2 text-right hidden"></p>
                 </div>
 
                 {{-- -------- PANEL 3: Konfirmasi -------- --}}
@@ -368,23 +370,33 @@
                     </h2>
 
                     {{-- Cart items --}}
-                    @if (empty($cart))
+                    @if ($items->isEmpty())
                         <p class="text-sm text-gray-400 text-center py-4">Keranjang kosong</p>
                     @else
                         <div class="flex flex-col gap-3 mb-5">
-                            @foreach ($cart as $item)
+                            @foreach ($items as $item)
                                 <div class="flex items-center gap-3">
-                                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-b from-[#8c52a5] to-[#6e3787] p-1.5 shrink-0 overflow-hidden">
-                                        <img src="{{ asset('images/landing/' . $item['img']) }}" alt="{{ $item['name'] }}"
-                                             class="w-full h-full object-contain"/>
+                                    <div class="w-14 h-14 rounded-xl bg-gradient-to-b from-[#8c52a5] to-[#6e3787] p-1.5 shrink-0 overflow-hidden">
+                                        @if ($item['img'])
+                                            <img src="{{ $item['img'] }}" alt="{{ $item['name'] }}"
+                                                 class="w-full h-full object-contain"/>
+                                        @else
+                                            <div class="w-full h-full flex items-center justify-center">
+                                                <svg class="h-6 w-6 text-white/50" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                                </svg>
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="flex-1 min-w-0">
                                         <p class="text-sm font-bold text-[#3d1f48] truncate">{{ $item['name'] }}</p>
-                                        <p class="text-xs text-[#8b5cf6]">{{ $item['tag'] }}</p>
+                                        @if ($item['tag'])
+                                            <p class="text-xs text-[#8b5cf6]">{{ $item['tag'] }}</p>
+                                        @endif
                                         <p class="text-sm font-bold text-[#6d2857]">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
                                     </div>
-                                    <div class="flex items-center border border-[#d9c7ee] rounded-full overflow-hidden bg-white shrink-0">
-                                        <span class="w-7 h-7 inline-flex items-center justify-center text-xs font-bold text-[#6d2857] border-r border-[#d9c7ee]">{{ $item['qty'] }}</span>
+                                    <div class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-[#ede9fe] text-[#6d2857] text-xs font-bold shrink-0">
+                                        {{ $item['qty'] }}
                                     </div>
                                 </div>
                             @endforeach
@@ -394,7 +406,7 @@
                     {{-- Totals --}}
                     <div class="space-y-2 border-t border-[#ecdfff] pt-4 mb-4">
                         <div class="flex justify-between text-sm text-gray-600">
-                            <span>Subtotal ({{ array_sum(array_column($cart, 'qty')) }} items)</span>
+                            <span>Subtotal ({{ $items->sum('qty') }} item)</span>
                             <span class="font-bold text-[#6d2857]">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
                         </div>
                         <div class="flex justify-between text-sm text-gray-600">
@@ -473,7 +485,6 @@
 
         document.getElementById('btn-to-step2').addEventListener('click', function() { goToStep(2); });
         document.getElementById('btn-to-step1').addEventListener('click', function() { goToStep(1); });
-        document.getElementById('btn-to-step3').addEventListener('click', function() { goToStep(3); });
         document.getElementById('btn-to-step2-back').addEventListener('click', function() { goToStep(2); });
 
         // ── Shipping selection ───────────────────────────────────────
@@ -520,6 +531,92 @@
                 card.querySelector('input[type=radio]').checked = true;
             });
         });
+
+        // ── Midtrans: submit order & buka Snap ───────────────────────
+        var btnPay      = document.getElementById('btn-pay');
+        var btnPayText  = document.getElementById('btn-pay-text');
+        var payErrorEl  = document.getElementById('pay-error');
+        var finishUrl   = '{{ route("payment.finish") }}';
+        var storeUrl    = '{{ route("checkout.store") }}';
+        var csrfToken   = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        if (btnPay) {
+            btnPay.addEventListener('click', function () {
+                // Validasi isian step 1
+                var nama    = document.getElementById('inp-name').value.trim();
+                var phone   = document.getElementById('inp-phone').value.trim();
+                var alamat  = document.getElementById('inp-address').value.trim();
+                var prov    = document.getElementById('inp-provinsi').value;
+                var kota    = document.getElementById('inp-kota').value;
+
+                if (!nama || !phone || !alamat || !prov || !kota) {
+                    payErrorEl.textContent = 'Lengkapi informasi pengiriman terlebih dahulu.';
+                    payErrorEl.classList.remove('hidden');
+                    goToStep(1);
+                    return;
+                }
+
+                var shippingEl = document.querySelector('input[name="shipping"]:checked');
+                var shipping   = shippingEl ? shippingEl.value : 'delivery';
+                var kodepos    = (document.getElementById('inp-kodepos') || {}).value || '';
+
+                btnPay.disabled   = true;
+                btnPayText.textContent = 'Memproses...';
+                payErrorEl.classList.add('hidden');
+
+                // POST ke CheckoutController@store
+                fetch(storeUrl, {
+                    method : 'POST',
+                    headers: {
+                        'Content-Type'    : 'application/json',
+                        'X-CSRF-TOKEN'    : csrfToken,
+                        'Accept'          : 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: JSON.stringify({
+                        nama     : nama,
+                        no_hp    : phone,
+                        alamat   : alamat,
+                        provinsi : prov,
+                        kota     : kota,
+                        kode_pos : kodepos,
+                        shipping : shipping,
+                    }),
+                })
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+
+                    // Buka Midtrans Snap popup
+                    window.snap.pay(data.snap_token, {
+                        onSuccess: function (result) {
+                            window.location.href = finishUrl + '?order_id=' + data.kode_order;
+                        },
+                        onPending: function (result) {
+                            window.location.href = finishUrl + '?order_id=' + data.kode_order;
+                        },
+                        onError: function (result) {
+                            payErrorEl.textContent = 'Pembayaran gagal. Silakan coba lagi.';
+                            payErrorEl.classList.remove('hidden');
+                            btnPay.disabled = false;
+                            btnPayText.textContent = 'Bayar Sekarang';
+                        },
+                        onClose: function () {
+                            btnPay.disabled = false;
+                            btnPayText.textContent = 'Bayar Sekarang';
+                        },
+                    });
+                })
+                .catch(function (err) {
+                    payErrorEl.textContent = err.message || 'Terjadi kesalahan. Coba lagi.';
+                    payErrorEl.classList.remove('hidden');
+                    btnPay.disabled = false;
+                    btnPayText.textContent = 'Bayar Sekarang';
+                });
+            });
+        }
     </script>
 
 </body>
