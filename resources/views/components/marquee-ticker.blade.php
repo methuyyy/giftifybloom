@@ -1,15 +1,27 @@
-<div class="w-full bg-[#EEE3FF] text-[#6d2857] py-2 overflow-hidden">
-    <div class="flex whitespace-nowrap animate-marquee gap-16 text-xs sm:text-sm font-medium">
-        @php
-            $tickers = [
-                'Where Every Gift Blooms with Joy! 🌸',
-                'Send Joy to the Blooms of Every Heart 🌼',
-                'Who\'s a Fancy Gift Blooms with Joy! 🌷',
-                'Unwrap the Beauty of Every Bloom 🌺',
-                'Where Every Gift Blooms with Joy 🌸',
-                'It\'s a the Beauty of Place to Bloom 🌻',
-            ];
-        @endphp
+﻿﻿﻿﻿@php
+    // Teks marquee dapat dikustomisasi lewat Pengaturan Admin (satu kalimat per baris).
+    $custom = \App\Models\Setting::get('marquee_text');
+
+    $tickers = [];
+    if (filled($custom)) {
+        $tickers = array_values(array_filter(array_map('trim', explode("\n", $custom))));
+    }
+
+    if (empty($tickers)) {
+        $tickers = [
+            __('Where Every Gift Blooms with Joy! 🌸'),
+            __('Send Joy to the Blooms of Every Heart 🌼'),
+            __("Who's a Fancy Gift Blooms with Joy! 🌷"),
+            __('Unwrap the Beauty of Every Bloom 🌺'),
+            __('Where Every Gift Blooms with Joy 🌸'),
+            __("It's a the Beauty of Place to Bloom 🌻"),
+        ];
+    }
+@endphp
+
+{{-- Menempel di atas, di bawah browser address bar --}}
+<div class="fixed top-0 left-0 right-0 z-[10001] w-full overflow-hidden border-b border-[#eee9f7] bg-[#faf8ff] py-2 text-[#6d2857]">
+    <div class="flex animate-marquee gap-12 whitespace-nowrap text-xs font-medium sm:gap-16 sm:text-sm">
         @foreach ($tickers as $t)
             <span class="px-6">{{ $t }}</span>
         @endforeach

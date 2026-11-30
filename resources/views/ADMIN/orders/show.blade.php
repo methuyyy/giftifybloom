@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Detail Pesanan')
 
 @section('content')
@@ -75,7 +75,7 @@
                             <p class="text-sm font-semibold text-gray-800 truncate">{{ $item->nama_produk }}</p>
                             <p class="text-xs text-[#a18bb5]">{{ $item->qty }}× Rp {{ number_format($item->harga, 0, ',', '.') }}</p>
                         </div>
-                        <p class="text-sm font-bold text-[#6d2857] shrink-0">
+                        <p class="text-sm font-bold text-[#5b21b6] shrink-0">
                             Rp {{ number_format($item->subtotal, 0, ',', '.') }}
                         </p>
                     </div>
@@ -98,7 +98,7 @@
                         <span class="font-medium">- Rp {{ number_format($order->diskon, 0, ',', '.') }}</span>
                     </div>
                 @endif
-                <div class="flex justify-between text-base font-extrabold text-[#6d2857] pt-2 border-t border-[#f0e8ff]">
+                <div class="flex justify-between text-base font-extrabold text-[#5b21b6] pt-2 border-t border-[#f0e8ff]">
                     <span>Total</span>
                     <span>Rp {{ number_format($order->total, 0, ',', '.') }}</span>
                 </div>
@@ -194,7 +194,7 @@
         {{-- Update Status --}}
         <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
             <h2 class="text-sm font-bold text-gray-800 mb-3">Update Status</h2>
-            <form method="POST" action="{{ route('admin.orders.status', $order) }}">
+            <form method="POST" action="{{ route('admin.orders.status', $order) }}" data-ajax data-ajax-success="reload">
                 @csrf
                 <select name="status"
                         class="w-full px-3 py-2.5 text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe]
@@ -212,12 +212,87 @@
                         </option>
                     @endforeach
                 </select>
+
+                {{-- Kurir & Resi --}}
+                <div class="flex flex-col gap-2 mb-3">
+                    <input type="text" name="kurir" value="{{ $order->kurir }}"
+                           placeholder="Nama kurir (JNE, J&T, SiCepat…)"
+                           class="w-full px-3 py-2 text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe]
+                                  text-gray-700 placeholder:text-[#c4b5fd] focus:outline-none focus:ring-2
+                                  focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
+                    <input type="text" name="resi" value="{{ $order->resi }}"
+                           placeholder="Nomor resi pengiriman"
+                           class="w-full px-3 py-2 text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe]
+                                  text-gray-700 placeholder:text-[#c4b5fd] focus:outline-none focus:ring-2
+                                  focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all font-mono"/>
+                </div>
+
+                {{-- Link tracking jika sudah ada resi --}}
+                @if ($order->resi && $order->kurir)
+                    @php
+                        $trackUrl = match(strtolower($order->kurir)) {
+                            'jne'        => 'https://www.jne.co.id/id/tracking/trace?from=&to=&awbNo=' . $order->resi,
+                            'jnt', 'j&t' => 'https://www.jet.co.id/track?awb=' . $order->resi,
+                            'sicepat'    => 'https://www.sicepat.com/checkAwb?awb=' . $order->resi,
+                            'anteraja'   => 'https://anteraja.id/tracking/' . $order->resi,
+                            'pos'        => 'https://www.posindonesia.co.id/id/tracking',
+                            default      => null,
+                        };
+                    @endphp
+                    @if ($trackUrl)
+                        <a href="{{ $trackUrl }}" target="_blank" rel="noopener"
+                           class="flex items-center gap-2 text-xs font-semibold text-[#7c3aed] hover:text-[#5b21b6] mb-3 group">
+                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                            </svg>
+                            Lacak di {{ strtoupper($order->kurir) }}
+                        </a>
+                    @endif
+                @endif
+
                 <button type="submit"
                         class="w-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white text-sm font-bold py-2.5 rounded-xl transition-colors">
                     Simpan Status
                 </button>
             </form>
         </div>
+
+        {{-- Bukti Bayar --}}
+        @if ($order->payment?->bukti_bayar)
+            <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
+                <h2 class="text-sm font-bold text-gray-800 mb-3">Bukti Pembayaran</h2>
+                <a href="{{ Storage::url($order->payment->bukti_bayar) }}" target="_blank">
+                    <img src="{{ Storage::url($order->payment->bukti_bayar) }}"
+                         alt="Bukti Bayar"
+                         class="w-full rounded-xl border border-[#f0e8ff] object-cover max-h-64 hover:opacity-90 transition-opacity"/>
+                </a>
+                <p class="text-[11px] text-[#a18bb5] mt-2">
+                    Dikirim {{ $order->payment->bukti_dikirim_at?->diffForHumans() ?? '—' }}
+                </p>
+                @if ($order->payment->status === 'pending')
+                    <div class="flex gap-2 mt-3">
+                        <form method="POST" action="{{ route('admin.payments.confirm', $order->payment) }}" class="flex-1" data-ajax data-ajax-success="reload">
+                            @csrf
+                            <button type="submit"
+                                    class="w-full py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 text-sm font-bold transition-colors"
+                                    onclick="return confirm('Konfirmasi pembayaran ini?')">
+                                ✓ Konfirmasi
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ route('admin.payments.reject', $order->payment) }}" class="flex-1" data-ajax data-ajax-success="reload">
+                            @csrf
+                            <button type="submit"
+                                    class="w-full py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-500 text-sm font-bold transition-colors"
+                                    onclick="return confirm('Tolak pembayaran ini?')">
+                                ✕ Tolak
+                            </button>
+                        </form>
+                    </div>
+                @elseif ($order->payment->status === 'sukses')
+                    <p class="mt-2 text-xs font-semibold text-emerald-600">✓ Sudah dikonfirmasi</p>
+                @endif
+            </div>
+        @endif
 
     </div>
 </div>

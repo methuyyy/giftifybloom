@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿﻿@extends('admin.layouts.app')
 @section('title', 'Produk')
 
 @section('content')
@@ -27,11 +27,19 @@
         {{ session('success') }}
     </div>
 @endif
+@if (session('warning'))
+    <div class="mb-4 flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-800 text-sm font-medium px-4 py-3 rounded-xl" role="status">
+        <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3h.008v.008H12v-.008zM10.29 3.86L1.82 18a1.5 1.5 0 001.28 2.25h17.8a1.5 1.5 0 001.28-2.25L13.71 3.86a2 2 0 00-3.42 0z"/>
+        </svg>
+        {{ session('warning') }}
+    </div>
+@endif
 
 <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
 
     {{-- Filter toolbar --}}
-    <form method="GET" action="{{ route('admin.products.index') }}" class="flex flex-wrap items-center gap-3 mb-5">
+    <form method="GET" action="{{ route('admin.products.index') }}" data-live-search data-live-target="#products-results" class="flex flex-wrap items-center gap-3 mb-5">
         <div class="relative flex-1 min-w-[200px]">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#c4b5fd]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
@@ -42,7 +50,7 @@
         </div>
 
         <select name="category"
-                class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
+                class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option value="">Semua Kategori</option>
             @foreach ($categories as $cat)
                 <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
@@ -52,10 +60,12 @@
         </select>
 
         <select name="status"
-                class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
+                class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option value="">Semua Status</option>
             <option value="aktif"  {{ request('status') === 'aktif'  ? 'selected' : '' }}>Aktif</option>
+            <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
             <option value="habis"  {{ request('status') === 'habis'  ? 'selected' : '' }}>Habis</option>
+            <option value="nonaktif" {{ request('status') === 'nonaktif' ? 'selected' : '' }}>Diarsipkan</option>
         </select>
 
         <button type="submit"
@@ -70,6 +80,7 @@
         @endif
     </form>
 
+    <div id="products-results">
     {{-- Table --}}
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
@@ -120,11 +131,24 @@
                         </td>
                         <td class="py-3 pr-4 text-gray-600">{{ $product->stok }}</td>
                         <td class="py-3 pr-4">
-                            @if ($product->stok > 0)
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Aktif</span>
-                            @else
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-600">Habis</span>
-                            @endif
+                            @php
+                                $statusStyles = [
+                                    'aktif' => 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                                    'pending' => 'bg-amber-100 text-amber-700 border-amber-200',
+                                    'nonaktif' => 'bg-slate-100 text-slate-600 border-slate-200',
+                                    'habis' => 'bg-red-100 text-red-600 border-red-200',
+                                ];
+                            @endphp
+                            <form method="POST" action="{{ route('admin.products.status', $product) }}" data-ajax>
+                                @csrf
+                                <select name="status"
+                                        onchange="this.form.requestSubmit()"
+                                        class="text-[11px] font-bold rounded-lg px-2.5 py-1 border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-colors {{ $statusStyles[$product->status] ?? 'bg-slate-100 text-slate-600 border-slate-200' }}">
+                                    <option value="aktif" {{ $product->status === 'aktif' ? 'selected' : '' }}>Aktif</option>
+                                    <option value="pending" {{ $product->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                    <option value="nonaktif" {{ $product->status === 'nonaktif' ? 'selected' : '' }}>Diarsipkan</option>
+                                </select>
+                            </form>
                         </td>
                         <td class="py-3">
                             <div class="flex items-center gap-2">
@@ -138,7 +162,9 @@
 
                                 <form method="POST"
                                       action="{{ route('admin.products.destroy', $product) }}"
-                                      onsubmit="return confirm('Hapus produk \'{{ addslashes($product->nama) }}\'? Semua foto akan ikut terhapus.')">
+                                      data-ajax
+                                      data-confirm="Produk dengan riwayat pesanan atau ulasan akan diarsipkan. Produk lainnya dihapus beserta fotonya. Lanjutkan?"
+                                      data-ajax-remove="tr">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
@@ -205,6 +231,7 @@
             <p class="text-xs text-[#b3a7c2]">Menampilkan {{ $products->total() }} produk</p>
         </div>
     @endif
+    </div>
 
 </div>
 @endsection

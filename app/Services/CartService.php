@@ -5,8 +5,10 @@ namespace App\Services;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * CartService
@@ -51,6 +53,7 @@ class CartService
     {
         if ($qty < 1) {
             $this->remove($productId);
+
             return;
         }
 
@@ -111,7 +114,7 @@ class CartService
      * Setiap item:
      *   ['id', 'name', 'tag', 'price', 'img', 'qty']
      */
-    public function items(): \Illuminate\Support\Collection
+    public function items(): Collection
     {
         if (Auth::check()) {
             return $this->dbItems();
@@ -138,6 +141,7 @@ class CartService
         if (Auth::check()) {
             return Cart::forUser(Auth::id())->catatan ?? '';
         }
+
         return Session::get('cart_catatan', '');
     }
 
@@ -155,7 +159,7 @@ class CartService
         $cart = Cart::forUser($userId);
 
         foreach ($sessionCart as $productId => $item) {
-            $qty   = (int) ($item['qty'] ?? 1);
+            $qty = (int) ($item['qty'] ?? 1);
             $harga = (float) ($item['price'] ?? 0);
 
             $existing = CartItem::where('cart_id', $cart->id)
@@ -166,9 +170,9 @@ class CartService
                 $existing->increment('qty', $qty);
             } else {
                 CartItem::create([
-                    'cart_id'           => $cart->id,
-                    'product_id'        => $productId,
-                    'qty'               => $qty,
+                    'cart_id' => $cart->id,
+                    'product_id' => $productId,
+                    'qty' => $qty,
                     'harga_saat_tambah' => $harga,
                 ]);
             }
@@ -184,7 +188,7 @@ class CartService
 
     private function dbAdd(Product $product, int $qty): void
     {
-        $cart  = Cart::forUser(Auth::id());
+        $cart = Cart::forUser(Auth::id());
         $harga = (float) $product->harga;
 
         $existing = CartItem::where('cart_id', $cart->id)
@@ -195,9 +199,9 @@ class CartService
             $existing->increment('qty', $qty);
         } else {
             CartItem::create([
-                'cart_id'           => $cart->id,
-                'product_id'        => $product->id,
-                'qty'               => $qty,
+                'cart_id' => $cart->id,
+                'product_id' => $product->id,
+                'qty' => $qty,
                 'harga_saat_tambah' => $harga,
             ]);
         }
@@ -206,28 +210,28 @@ class CartService
     private function sessionAdd(Product $product, int $qty): void
     {
         $cart = Session::get('cart', []);
-        $id   = $product->id;
+        $id = $product->id;
 
         $thumb = $product->images->firstWhere('urutan', 0) ?? $product->images->first();
-        $img   = $thumb ? \Illuminate\Support\Facades\Storage::url($thumb->url) : '';
+        $img = $thumb ? Storage::url($thumb->url) : '';
 
         if (isset($cart[$id])) {
             $cart[$id]['qty'] += $qty;
         } else {
             $cart[$id] = [
-                'id'    => $id,
-                'name'  => $product->nama,
-                'tag'   => $product->category?->nama ?? '',
+                'id' => $id,
+                'name' => $product->nama,
+                'tag' => $product->category?->nama ?? '',
                 'price' => (int) $product->harga,
-                'img'   => $img,
-                'qty'   => $qty,
+                'img' => $img,
+                'qty' => $qty,
             ];
         }
 
         Session::put('cart', $cart);
     }
 
-    private function dbItems(): \Illuminate\Support\Collection
+    private function dbItems(): Collection
     {
         $cart = Cart::forUser(Auth::id());
 
@@ -236,18 +240,18 @@ class CartService
             ->get()
             ->map(function (CartItem $item) {
                 $product = $item->product;
-                $thumb   = $product?->images->firstWhere('urutan', 0)
+                $thumb = $product?->images->firstWhere('urutan', 0)
                          ?? $product?->images->first();
-                $img     = $thumb ? \Illuminate\Support\Facades\Storage::url($thumb->url) : '';
+                $img = $thumb ? Storage::url($thumb->url) : '';
 
                 return [
-                    'id'         => $item->product_id,
+                    'id' => $item->product_id,
                     'cart_item_id' => $item->id,
-                    'name'       => $product?->nama ?? '(Produk Dihapus)',
-                    'tag'        => $product?->category?->nama ?? '',
-                    'price'      => (int) $item->harga_saat_tambah,
-                    'img'        => $img,
-                    'qty'        => $item->qty,
+                    'name' => $product?->nama ?? '(Produk Dihapus)',
+                    'tag' => $product?->category?->nama ?? '',
+                    'price' => (int) $item->harga_saat_tambah,
+                    'img' => $img,
+                    'qty' => $item->qty,
                 ];
             });
     }

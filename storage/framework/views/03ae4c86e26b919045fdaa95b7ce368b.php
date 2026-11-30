@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="<?php echo e(str_replace('_', '-', app()->getLocale())); ?>">
 <head>
     <meta charset="utf-8">
@@ -9,19 +9,14 @@
     <?php else: ?>
         <script src="https://cdn.tailwindcss.com"></script>
     <?php endif; ?>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        .material-symbols-rounded { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; user-select: none; }
+        .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
 </head>
-<body class="bg-gradient-to-br from-[#f7efff] via-[#fbf6ff] to-[#fff5f0] antialiased min-h-screen w-full overflow-x-hidden relative" data-ongkir="15000">
-<?php
-    $cart   = array_values(session()->get('cart', []));
-    $ongkir = 15000;
-?>
+<body class="bg-white antialiased min-h-screen w-full overflow-x-hidden" data-ongkir="<?php echo e($ongkir); ?>">
 
-    <svg xmlns="http://www.w3.org/2000/svg" class="absolute top-24 left-2 w-16 sm:w-24 lg:w-36 opacity-30 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2c1.5 3.5 4 4 4 7a4 4 0 0 1-8 0c0-3 2.5-3.5 4-7z" />
-        <path d="M12 9v13" />
-        <path d="M5 12c1-1.5 2.5-1.5 3.5 0M19 12c-1-1.5-2.5-1.5-3.5 0" />
-        <path d="M7.5 14c1-1.5 2-1 2.5 0M16.5 14c-1-1.5-2-1-2.5 0" />
-    </svg>
     <?php if (isset($component)) { $__componentOriginala591787d01fe92c5706972626cdf7231 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginala591787d01fe92c5706972626cdf7231 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.navbar','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -42,409 +37,417 @@
 <?php $component = $__componentOriginala591787d01fe92c5706972626cdf7231; ?>
 <?php unset($__componentOriginala591787d01fe92c5706972626cdf7231); ?>
 <?php endif; ?>
+    <div class="mt-[74px]"></div>
 
-    <div class="mt-40">
-</div>
 
-    <section class="w-full relative py-8 sm:py-10 lg:py-14 z-10">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
-            <div class="w-full grid grid-cols-1 lg:grid-cols-[1.4fr_0.9fr] gap-6 sm:gap-8 lg:gap-10 items-start">
+<main class="mx-auto max-w-6xl px-4 pt-28 pb-16">
+</main>
 
-                <div class="w-full flex flex-col gap-6">
+    <?php if(session('success')): ?>
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 mb-4">
+            <div class="flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-4 py-3 rounded-xl">
+                <span class="material-symbols-rounded icon-filled text-xl shrink-0">check_circle</span>
+                <?php echo e(session('success')); ?>
 
-                    <header class="w-full bg-[#eaddf9]/90 rounded-3xl px-5 sm:px-8 py-5 sm:py-6 flex items-center gap-4">
-                        <a href="<?php echo e(route('shop')); ?>" aria-label="Back to shop"
-                           class="w-9 h-9 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-full text-[#6d2857]
-                                  hover:bg-white/60 transition-colors shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                            </svg>
-                        </a>
-                        <div class="flex-1 flex items-center justify-center gap-3 sm:gap-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-[#6d2857] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
-                            </svg>
-                            <h1 class="text-2xl sm:text-3xl lg:text-[42px] font-semibold italic text-[#6d2857] tracking-wide leading-none"
-                                style="font-family: 'Brush Script MT', 'Segoe Script', cursive;">
-                                Have a Special Day !
-                            </h1>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-[#6d2857] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
-                            </svg>
-                        </div>
-                    </header>
+            </div>
+        </div>
+    <?php endif; ?>
 
-                    <div id="cart-items" class="w-full flex flex-col gap-5 sm:gap-6">
+    <?php if(auth()->guard()->guest()): ?>
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 mb-4">
+            <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-700 text-sm font-medium px-4 py-3 rounded-xl">
+                <span class="material-symbols-rounded icon-filled text-xl shrink-0">warning</span>
+                <span>
+                    <?php echo e(__('Kamu belum login. Keranjang ini hanya tersimpan sementara.')); ?>
 
-                        <?php if(empty($cart)): ?>
-                            <div class="w-full flex flex-col items-center justify-center py-16 text-center gap-4">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-[#d9c7ee]" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-                                </svg>
-                                <p class="text-lg font-bold text-[#6d2857]">Keranjangmu masih kosong 🌸</p>
-                                <p class="text-sm text-gray-500">Yuk pilih buket favoritmu!</p>
-                                <a href="<?php echo e(route('shop')); ?>"
-                                   class="mt-2 inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed]
-                                          text-white font-bold text-sm px-6 py-3 transition-all">
-                                    Shop Now
-                                </a>
+                    <a href="<?php echo e(route('login')); ?>" class="underline font-bold hover:text-amber-900"><?php echo e(__('Login')); ?></a>
+                    <?php echo e(__('agar keranjang tersimpan permanen.')); ?>
+
+                </span>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pb-20">
+
+        
+        <div class="flex items-center gap-3 mb-8">
+            <a href="<?php echo e(route('shop')); ?>" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors shrink-0">
+                <span class="material-symbols-rounded text-xl">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight"><?php echo e(__('Keranjang Belanja')); ?></h1>
+                <p class="text-sm text-gray-400 mt-0.5"><?php echo e($items->sum('qty')); ?> <?php echo e(__('item dalam keranjang')); ?></p>
+            </div>
+        </div>
+
+        <div class="w-full grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6 items-start">
+
+            
+            <div id="cart-items" class="w-full flex flex-col gap-3">
+
+                <?php $__empty_1 = true; $__currentLoopData = $items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                    <article
+                        class="cart-item w-full bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 transition-all hover:shadow-md"
+                        data-id="<?php echo e($item['id']); ?>"
+                        data-price="<?php echo e($item['price']); ?>"
+                    >
+                        <div class="flex items-start gap-4">
+
+                            
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl bg-[#f5f3ff] overflow-hidden flex items-center justify-center">
+                                <?php if($item['img']): ?>
+                                    <img src="<?php echo e($item['img']); ?>" alt="<?php echo e($item['name']); ?>" class="w-full h-full object-contain p-2"/>
+                                <?php else: ?>
+                                    <span class="material-symbols-rounded text-4xl text-[#c4b5fd]">local_florist</span>
+                                <?php endif; ?>
                             </div>
-                        <?php else: ?>
-                        <?php $__currentLoopData = $cart; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <article
-                                class="cart-item group w-full bg-white/80 backdrop-blur-sm border border-[#ecdfff] rounded-3xl p-4 sm:p-5 lg:p-6
-                                       shadow-[0_14px_36px_rgba(109,40,87,0.08)] transition-all duration-200"
-                                data-id="<?php echo e($item['id']); ?>"
-                                data-price="<?php echo e($item['price']); ?>"
-                            >
-                                <div class="w-full flex items-start gap-4 sm:gap-5 lg:gap-6">
 
-                                    <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 shrink-0 rounded-2xl bg-gradient-to-b from-[#8c52a5] to-[#6e3787] p-2.5 sm:p-3
-                                                shadow-[0_10px_22px_rgba(109,40,87,0.22)] overflow-hidden">
-                                        <img
-                                            src="<?php echo e(asset('images/landing/' . $item['img'])); ?>"
-                                            alt="<?php echo e($item['name']); ?>"
-                                            class="w-full h-full object-contain drop-shadow-md"
-                                        />
+                            
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-tight truncate"><?php echo e($item['name']); ?></h3>
+                                        <?php if($item['tag']): ?>
+                                            <p class="text-sm text-[#8b5cf6] font-medium mt-0.5"><?php echo e($item['tag']); ?></p>
+                                        <?php endif; ?>
+                                        <p class="text-base font-bold text-gray-900 mt-2"><?php echo app(\App\Support\CurrencyFormatter::class)->format($item['price']); ?></p>
                                     </div>
 
-                                    <div class="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4">
-                                        <div class="w-full flex items-start justify-between gap-3">
-                                            <div class="flex flex-col gap-1 min-w-0">
-                                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#6d2857] tracking-tight leading-tight">
-                                                    <?php echo e($item['name']); ?>
+                                    
+                                    <form method="POST" action="<?php echo e(route('cart.remove', $item['id'])); ?>" class="shrink-0"
+                                          data-ajax
+                                          data-cart-remove
+                                          data-ajax-message="<?php echo e(__('Item dihapus dari keranjang.')); ?>"
+                                          data-confirm="<?php echo e(__('Hapus item ini dari keranjang?')); ?>">
+                                        <?php echo csrf_field(); ?>
+                                        <button type="submit"
+                                                class="w-8 h-8 rounded-full inline-flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
+                                                aria-label="<?php echo e(__('Hapus item')); ?>">
+                                            <span class="material-symbols-rounded text-lg">close</span>
+                                        </button>
+                                    </form>
+                                </div>
 
-                                                </h3>
-                                                <p class="text-sm sm:text-base text-[#8b5cf6] font-medium">
-                                                    <?php echo e($item['tag']); ?>
+                                
+                                <div class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-gray-50">
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-medium mb-0.5"><?php echo e(__('Subtotal')); ?></p>
+                                        <p class="item-estimate text-sm font-bold text-[#8b5cf6]"><?php echo app(\App\Support\CurrencyFormatter::class)->format($item['price'] * $item['qty']); ?></p>
+                                    </div>
 
-                                                </p>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                class="cart-remove mt-1 w-8 h-8 rounded-full inline-flex items-center justify-center
-                                                       text-gray-400 hover:text-[#b91c1c] hover:bg-red-50 transition-colors shrink-0"
-                                                aria-label="Remove item"
-                                            >
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                                </svg>
+                                    <form method="POST" action="<?php echo e(route('cart.update', $item['id'])); ?>" class="qty-form" data-ajax>
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="qty" class="qty-hidden" value="<?php echo e($item['qty']); ?>"/>
+                                        <div class="qty-control flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-full p-1">
+                                            <button type="button"
+                                                    class="qty-minus w-8 h-8 inline-flex items-center justify-center rounded-full text-gray-500 hover:bg-white hover:text-gray-900 hover:shadow-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                                    aria-label="<?php echo e(__('Kurang')); ?>"
+                                                    <?php echo e($item['qty'] <= 1 ? 'disabled' : ''); ?>>
+                                                <span class="material-symbols-rounded text-lg">remove</span>
+                                            </button>
+                                            <span class="qty-value w-9 text-center text-sm font-bold text-gray-900 tabular-nums select-none"><?php echo e($item['qty']); ?></span>
+                                            <button type="button"
+                                                    class="qty-plus w-8 h-8 inline-flex items-center justify-center rounded-full text-gray-500 hover:bg-white hover:text-gray-900 hover:shadow-sm transition-all"
+                                                    aria-label="<?php echo e(__('Tambah')); ?>">
+                                                <span class="material-symbols-rounded text-lg">add</span>
                                             </button>
                                         </div>
-
-                                        <div class="w-full flex flex-wrap items-center justify-between gap-4 sm:gap-5">
-                                            <p class="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#6d2857] tracking-wide leading-none">
-                                                Rp <?php echo e(number_format($item['price'], 0, ',', '.')); ?>
-
-                                            </p>
-
-                                            <div class="qty-control flex items-center border-2 border-[#d9c7ee] rounded-full bg-white overflow-hidden shadow-sm">
-                                                <button
-                                                    type="button"
-                                                    class="qty-minus w-11 h-10 sm:w-12 sm:h-11 inline-flex items-center justify-center text-[#6d2857]
-                                                           hover:bg-[#f5edff] transition-colors text-xl sm:text-2xl font-bold disabled:opacity-40 disabled:cursor-not-allowed"
-                                                    aria-label="Decrease quantity"
-                                                    <?php echo e($item['qty'] <= 1 ? 'disabled' : ''); ?>
-
-                                                >&minus;</button>
-                                                <span
-                                                    class="qty-value w-10 sm:w-12 h-10 sm:h-11 inline-flex items-center justify-center text-base sm:text-lg font-bold text-[#3d1f48] tabular-nums select-none"
-                                                ><?php echo e($item['qty']); ?></span>
-                                                <button
-                                                    type="button"
-                                                    class="qty-plus w-11 h-10 sm:w-12 sm:h-11 inline-flex items-center justify-center text-[#6d2857]
-                                                           hover:bg-[#f5edff] transition-colors text-xl sm:text-2xl font-bold"
-                                                    aria-label="Increase quantity"
-                                                >+</button>
-                                            </div>
-                                        </div>
-                                    </div>
-
+                                    </form>
                                 </div>
+                            </div>
+                        </div>
+                    </article>
 
-                                <div class="mt-5 pt-4 border-t border-[#ecdfff] flex items-end justify-between">
-                                    <div class="flex flex-col gap-1">
-                                        <span class="text-xs sm:text-sm font-semibold text-gray-700 tracking-wide">
-                                            Estimate Total
-                                        </span>
-                                        <p class="item-estimate text-xl sm:text-2xl font-extrabold text-[#6d2857] tracking-wide leading-none">
-                                            Rp <?php echo e(number_format($item['price'] * $item['qty'], 0, ',', '.')); ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                    <div class="w-full bg-white rounded-2xl border border-gray-100 p-16 flex flex-col items-center justify-center text-center gap-4">
+                        <div class="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center">
+                            <span class="material-symbols-rounded text-5xl text-gray-300">shopping_cart</span>
+                        </div>
+                        <div>
+                            <p class="text-lg font-semibold text-gray-700"><?php echo e(__('Keranjang masih kosong')); ?></p>
+                            <p class="text-sm text-gray-400 mt-1"><?php echo e(__('Yuk pilih buket favoritmu!')); ?></p>
+                        </div>
+                        <a href="<?php echo e(route('shop')); ?>"
+                           class="mt-1 inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-semibold text-sm px-6 py-2.5 transition-all shadow-sm">
+                            <span class="material-symbols-rounded text-lg">storefront</span>
+                            <?php echo e(__('Lihat Produk')); ?>
 
-                                        </p>
-                                    </div>
-                                </div>
-                            </article>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                        <?php endif; ?>
-
+                        </a>
                     </div>
-
-                    <footer class="w-full bg-white/60 backdrop-blur-sm rounded-3xl border border-[#ecdfff] px-4 sm:px-8 py-5 sm:py-6 mt-2">
-                        <div class="w-full flex items-center justify-center gap-3 sm:gap-5 text-[#6d2857]">
-                            <span class="h-px bg-[#d9c7ee] flex-1 max-w-[220px]"></span>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
-                            </svg>
-                            <p class="text-base sm:text-xl lg:text-[26px] font-semibold italic leading-snug text-center"
-                               style="font-family: 'Brush Script MT', 'Segoe Script', cursive;">
-                                Terima kasih telah memilih kami
-                            </p>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
-                            </svg>
-                            <span class="h-px bg-[#d9c7ee] flex-1 max-w-[220px]"></span>
-                        </div>
-                    </footer>
-
-                </div>
-
-                <aside class="w-full flex flex-col gap-6 lg:sticky lg:top-6">
-
-                    <div class="w-full bg-[#f3e9ff]/80 backdrop-blur-sm rounded-3xl border border-[#eaddf9] shadow-[0_14px_34px_rgba(109,40,87,0.08)] p-5 sm:p-6 lg:p-7">
-
-                        <h2 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#6d2857] mb-5 tracking-tight">
-                            Ringkasan Pesanan
-                        </h2>
-
-                        <?php
-                            $subtotal    = array_sum(array_map(fn($i) => $i['price'] * $i['qty'], $cart));
-                            $totalQty    = array_sum(array_column($cart, 'qty'));
-                            $grandTotal  = $subtotal + $ongkir;
-                        ?>
-
-                        <div class="w-full space-y-4 border-b border-[#d9c7ee] pb-5">
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-sm sm:text-base text-gray-700 font-medium">
-                                    Subtotal (<span id="count-items"><?php echo e($totalQty); ?></span> items)
-                                </span>
-                                <span id="subtotal" class="text-sm sm:text-base font-bold text-[#6d2857] tabular-nums">
-                                    Rp <?php echo e(number_format($subtotal, 0, ',', '.')); ?>
-
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-sm sm:text-base text-gray-700 font-medium">
-                                    Ongkos Kirim
-                                </span>
-                                <span id="ongkir" class="text-sm sm:text-base font-bold text-[#6d2857] tabular-nums">
-                                    Rp <?php echo e(number_format($ongkir, 0, ',', '.')); ?>
-
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-end justify-between gap-4 mt-5 mb-7">
-                            <span class="text-base sm:text-lg font-bold text-[#6d2857] tracking-wide">
-                                Total Estimasi
-                            </span>
-                            <span id="grand-total" class="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#6d2857] tracking-wide leading-none tabular-nums">
-                                Rp <?php echo e(number_format($grandTotal, 0, ',', '.')); ?>
-
-                            </span>
-                        </div>
-
-                        <div class="w-full flex flex-col gap-3 mb-6">
-                            <div class="flex items-center gap-2.5 mb-1.5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-[#6d2857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                                </svg>
-                                <h3 class="text-base sm:text-lg font-bold text-[#6d2857]">
-                                    Catatan Pesanan
-                                </h3>
-                            </div>
-                            <textarea
-                                id="catatan"
-                                rows="4"
-                                maxlength="500"
-                                placeholder="Tulis catatan untuk pesanan ini..."
-                                class="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl bg-white/90 border border-[#eaddf9] text-[#2d1532]
-                                       text-xs sm:text-sm placeholder:text-[#b3a7c2] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50
-                                       focus:border-[#8b5cf6] transition-all resize-y shadow-sm leading-relaxed"
-                            ></textarea>
-                        </div>
-
-                        <div class="w-full flex flex-col gap-3 mb-7">
-                            <div class="flex items-center gap-2.5 mb-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-[#6d2857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L8.25 15.75 15.75 8.25M3 18.75h18" />
-                                </svg>
-                                <h3 class="text-base sm:text-lg font-bold text-[#6d2857]">
-                                    Metode Pembayaran
-                                </h3>
-                            </div>
-
-                            <label class="w-full flex items-center gap-3 rounded-2xl border-2 border-[#d9c7ee] bg-[#efe4ff] px-4 sm:px-5 py-3.5 sm:py-4
-                                          cursor-pointer hover:bg-[#e4d2fb] transition-colors shadow-sm">
-                                <input type="radio" name="payment" value="voucher" checked class="payment-radio sr-only peer">
-                                <span class="relative inline-flex w-5 h-5 sm:w-[22px] sm:h-[22px] rounded-full border-2 border-[#8b5cf6] items-center justify-center shrink-0 peer-checked:border-[#6d2857]">
-                                    <span class="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#8b5cf6] peer-checked:bg-[#6d2857] transition-colors"></span>
-                                </span>
-                                <span class="text-sm sm:text-base font-semibold text-[#6d2857]">
-                                    Voucher
-                                </span>
-                            </label>
-
-                            <label class="w-full flex items-center gap-3 rounded-2xl border-2 border-[#e8dff5] bg-white/60 px-4 sm:px-5 py-3.5 sm:py-4
-                                          cursor-pointer hover:bg-[#f5edff] transition-colors shadow-sm">
-                                <input type="radio" name="payment" value="transfer" class="payment-radio sr-only peer">
-                                <span class="relative inline-flex w-5 h-5 sm:w-[22px] sm:h-[22px] rounded-full border-2 border-[#c6b6e1] items-center justify-center shrink-0 peer-checked:border-[#6d2857]">
-                                    <span class="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-transparent peer-checked:bg-[#6d2857] transition-colors"></span>
-                                </span>
-                                <span class="text-sm sm:text-base font-semibold text-[#6b5a76]">
-                                    Transfer Bank
-                                </span>
-                            </label>
-
-                            <label class="w-full flex items-center gap-3 rounded-2xl border-2 border-[#e8dff5] bg-white/60 px-4 sm:px-5 py-3.5 sm:py-4
-                                          cursor-pointer hover:bg-[#f5edff] transition-colors shadow-sm">
-                                <input type="radio" name="payment" value="ewallet" class="payment-radio sr-only peer">
-                                <span class="relative inline-flex w-5 h-5 sm:w-[22px] sm:h-[22px] rounded-full border-2 border-[#c6b6e1] items-center justify-center shrink-0 peer-checked:border-[#6d2857]">
-                                    <span class="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-transparent peer-checked:bg-[#6d2857] transition-colors"></span>
-                                </span>
-                                <span class="text-sm sm:text-base font-semibold text-[#6b5a76]">
-                                    E-Wallet
-                                </span>
-                            </label>
-                        </div>
-
-                        <button
-                            id="btn-checkout"
-                            type="button"
-                            data-checkout-url="<?php echo e(route('checkout')); ?>"
-                            class="w-full inline-flex items-center justify-center gap-2 rounded-full
-                                   bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#7c50b3]
-                                   hover:from-[#8b5cf6] hover:via-[#7c3aed] hover:to-[#6d2857]
-                                   text-white font-bold text-base sm:text-lg tracking-wide
-                                   py-4 sm:py-[18px] px-6 sm:px-8 mt-1
-                                   shadow-[0_18px_38px_rgba(109,40,87,0.32)]
-                                   hover:shadow-[0_22px_44px_rgba(109,40,87,0.42)]
-                                   hover:-translate-y-0.5 active:translate-y-0
-                                   transition-all duration-200"
-                        >
-                            <span>Check Out</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                            </svg>
-                        </button>
-
-                        <p id="checkout-status" class="mt-3 text-xs sm:text-sm font-medium min-h-[18px]" aria-live="polite"></p>
-
-                    </div>
-
-                </aside>
+                <?php endif; ?>
 
             </div>
 
+            
+            <aside class="w-full flex flex-col gap-4 lg:sticky lg:top-24">
+
+                <div class="w-full bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
+
+                    <h2 class="text-base font-bold text-gray-900 mb-5 flex items-center gap-2">
+                        <span class="material-symbols-rounded text-xl text-[#8b5cf6]">receipt_long</span>
+                        <?php echo e(__('Ringkasan Pesanan')); ?>
+
+                    </h2>
+
+                    <div class="space-y-3 pb-4 mb-4 border-b border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><?php echo e(__('Subtotal')); ?> (<span id="count-items"><?php echo e($items->sum('qty')); ?></span> <?php echo e(__('item')); ?>)</span>
+                            <span id="subtotal" class="text-sm font-semibold text-gray-900"><?php echo app(\App\Support\CurrencyFormatter::class)->format($subtotal); ?></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><?php echo e(__('Ongkos Kirim GoSend')); ?></span>
+                            <span id="shipping-cost" class="text-right text-sm font-semibold <?php echo e($items->isEmpty() ? 'text-gray-400' : 'text-amber-600'); ?>">
+                                <?php echo e($items->isEmpty() ? '—' : __('Dibayar terpisah')); ?>
+
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-sm font-bold text-gray-900"><?php echo e(__('Total Produk')); ?></span>
+                        <span id="grand-total" class="text-xl font-bold text-[#8b5cf6] tabular-nums"><?php echo app(\App\Support\CurrencyFormatter::class)->format($grand); ?></span>
+                    </div>
+
+                    
+                    <form method="POST" action="<?php echo e(route('cart.catatan')); ?>" id="form-catatan" class="mb-5">
+                        <?php echo csrf_field(); ?>
+                        <label class="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mb-2">
+                            <span class="material-symbols-rounded text-base text-gray-400">notes</span>
+                            <?php echo e(__('Catatan Pesanan')); ?>
+
+                        </label>
+                        <textarea name="catatan" id="catatan" rows="3" maxlength="500"
+                                  placeholder="<?php echo e(__('Tulis catatan untuk pesanan ini...')); ?>"
+                                  class="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/30 focus:border-[#8b5cf6] transition-all resize-none leading-relaxed"><?php echo e($catatan); ?></textarea>
+                        <p id="catatan-status" class="text-[11px] text-gray-400 mt-1 h-4"></p>
+                    </form>
+
+                    
+                    <div class="mb-5">
+                        <p class="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mb-3">
+                            <span class="material-symbols-rounded text-base text-gray-400">credit_card</span>
+                            <?php echo e(__('Metode Pembayaran')); ?>
+
+                        </p>
+                        <div class="flex flex-col gap-2">
+                            <?php $__currentLoopData = [
+                                ['value' => 'voucher',  'label' => __('Voucher'),       'icon' => 'confirmation_number'],
+                                ['value' => 'transfer', 'label' => __('Transfer Bank'), 'icon' => 'account_balance'],
+                                ['value' => 'ewallet',  'label' => __('E-Wallet'),      'icon' => 'account_balance_wallet'],
+                            ]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $pm): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <label class="payment-label flex items-center gap-3 rounded-xl border px-3.5 py-2.5 cursor-pointer transition-all
+                                              <?php echo e($i === 0 ? 'border-[#8b5cf6] bg-[#f5f3ff]' : 'border-gray-200 bg-white hover:border-[#c4b5fd] hover:bg-[#fffaf2]'); ?>">
+                                    <input type="radio" name="payment" value="<?php echo e($pm['value']); ?>" class="payment-radio sr-only" <?php echo e($i === 0 ? 'checked' : ''); ?>/>
+                                    <span class="pay-ring w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-all <?php echo e($i === 0 ? 'border-[#8b5cf6]' : 'border-gray-300'); ?>">
+                                        <span class="pay-dot w-2 h-2 rounded-full transition-all <?php echo e($i === 0 ? 'bg-[#8b5cf6]' : 'bg-transparent'); ?>"></span>
+                                    </span>
+                                    <span class="pay-icon material-symbols-rounded text-lg <?php echo e($i === 0 ? 'text-[#8b5cf6]' : 'text-gray-400'); ?>"><?php echo e($pm['icon']); ?></span>
+                                    <span class="pay-text text-sm font-medium <?php echo e($i === 0 ? 'text-[#6d2857]' : 'text-gray-600'); ?>"><?php echo e($pm['label']); ?></span>
+                                </label>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </div>
+                    </div>
+
+                    
+                    <?php if($items->isNotEmpty()): ?>
+                        <?php if(auth()->guard()->check()): ?>
+                            <a href="<?php echo e(route('checkout')); ?>"
+                               class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] text-white font-semibold text-sm py-3.5 px-6 shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:shadow-[0_10px_24px_rgba(139,92,246,0.4)] transition-all duration-200">
+                                <span class="material-symbols-rounded text-lg">shopping_bag</span>
+                                <?php echo e(__('Lanjut ke Checkout')); ?>
+
+                                <span class="material-symbols-rounded text-base ml-auto opacity-70">chevron_right</span>
+                            </a>
+                        <?php else: ?>
+                            <div class="w-full flex flex-col gap-2">
+                                <a href="<?php echo e(route('login')); ?>?redirect=<?php echo e(urlencode(route('checkout'))); ?>"
+                                   class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] text-white font-semibold text-sm py-3.5 px-6 shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:shadow-[0_10px_24px_rgba(139,92,246,0.4)] transition-all duration-200">
+                                    <span class="material-symbols-rounded text-lg">login</span>
+                                    <?php echo e(__('Login untuk Checkout')); ?>
+
+                                    <span class="material-symbols-rounded text-base ml-auto opacity-70">chevron_right</span>
+                                </a>
+                                <p class="text-center text-xs text-[#a89588]">
+                                    <?php echo e(__('Belum punya akun?')); ?>
+
+                                    <a href="<?php echo e(route('register')); ?>" class="text-[#8b5cf6] font-semibold hover:underline"><?php echo e(__('Daftar gratis')); ?></a>
+                                </p>
+                            </div>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <button disabled class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gray-200 text-gray-400 font-semibold text-sm py-3.5 px-6 cursor-not-allowed">
+                            <span class="material-symbols-rounded text-lg">shopping_bag</span>
+                            <?php echo e(__('Lanjut ke Checkout')); ?>
+
+                        </button>
+                    <?php endif; ?>
+
+                </div>
+
+                
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-rounded icon-filled text-xl text-[#8b5cf6]">verified_user</span>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700"><?php echo e(__('Transaksi Aman')); ?></p>
+                            <p class="text-[11px] text-gray-400"><?php echo e(__('Data Anda dilindungi')); ?></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-rounded icon-filled text-xl text-[#8b5cf6]">local_shipping</span>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700"><?php echo e(__('Pengiriman Cepat')); ?></p>
+                            <p class="text-[11px] text-gray-400"><?php echo e(__('GoSend & Pickup tersedia')); ?></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-rounded icon-filled text-xl text-[#8b5cf6]">support_agent</span>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700"><?php echo e(__('Customer Support')); ?></p>
+                            <p class="text-[11px] text-gray-400"><?php echo e(__('Siap membantu Anda')); ?></p>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
         </div>
-    </section>
+    </div>
+
+    <?php if (isset($component)) { $__componentOriginal8a8716efb3c62a45938aca52e78e0322 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal8a8716efb3c62a45938aca52e78e0322 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.footer','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('footer'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal8a8716efb3c62a45938aca52e78e0322)): ?>
+<?php $attributes = $__attributesOriginal8a8716efb3c62a45938aca52e78e0322; ?>
+<?php unset($__attributesOriginal8a8716efb3c62a45938aca52e78e0322); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal8a8716efb3c62a45938aca52e78e0322)): ?>
+<?php $component = $__componentOriginal8a8716efb3c62a45938aca52e78e0322; ?>
+<?php unset($__componentOriginal8a8716efb3c62a45938aca52e78e0322); ?>
+<?php endif; ?>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const ongkir = Number(document.body.dataset.ongkir) || 0;
-            const cartWrap = document.getElementById('cart-items');
-            const countItemsEl = document.getElementById('count-items');
-            const subtotalEl = document.getElementById('subtotal');
-            const grandTotalEl = document.getElementById('grand-total');
-            const btnCheckout = document.getElementById('btn-checkout');
-            const checkoutStatus = document.getElementById('checkout-status');
-            const catatanEl = document.getElementById('catatan');
+    document.addEventListener('DOMContentLoaded', function () {
+        const ongkir       = Number(document.body.dataset.ongkir) || 0;
+        const cartWrap     = document.getElementById('cart-items');
+        const countItemsEl = document.getElementById('count-items');
+        const subtotalEl   = document.getElementById('subtotal');
+        const grandEl      = document.getElementById('grand-total');
 
-            function formatRupiah(value) {
-                return 'Rp ' + Number(value).toLocaleString('id-ID');
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('<?php echo e(app()->getLocale() === "en" ? "en-US" : "id-ID"); ?>', {
+                style: 'currency', currency: 'IDR', maximumFractionDigits: 0,
+            }).format(v);
+        }
+
+        function recompute() {
+            let subtotal = 0, totalQty = 0;
+            cartWrap.querySelectorAll('.cart-item').forEach(function (art) {
+                const price = Number(art.dataset.price) || 0;
+                const qtyEl = art.querySelector('.qty-value');
+                const estEl = art.querySelector('.item-estimate');
+                const qty   = parseInt(qtyEl.textContent.trim(), 10) || 1;
+                estEl.textContent = formatCurrency(price * qty);
+                subtotal += price * qty;
+                totalQty += qty;
+            });
+            if (countItemsEl) countItemsEl.textContent = totalQty;
+            if (subtotalEl)   subtotalEl.textContent   = formatCurrency(subtotal);
+            if (grandEl)      grandEl.textContent      = formatCurrency(subtotal);
+        }
+
+        cartWrap.addEventListener('click', function (e) {
+            const art      = e.target.closest('.cart-item');
+            if (!art) return;
+            const minusBtn = e.target.closest('.qty-minus');
+            const plusBtn  = e.target.closest('.qty-plus');
+            if (!minusBtn && !plusBtn) return;
+
+            const qtyEl    = art.querySelector('.qty-value');
+            const minusEl  = art.querySelector('.qty-minus');
+            const hiddenEl = art.querySelector('.qty-hidden');
+            const form     = art.querySelector('.qty-form');
+            let qty = parseInt(qtyEl.textContent.trim(), 10) || 1;
+            qty = minusBtn ? Math.max(1, qty - 1) : qty + 1;
+            qtyEl.textContent = qty;
+            hiddenEl.value    = qty;
+            minusEl.disabled  = qty <= 1;
+            recompute();
+            clearTimeout(art._debounce);
+            art._debounce = setTimeout(function () { form.requestSubmit(); }, 600);
+        });
+
+        // Sinkronisasi ringkasan setelah aksi AJAX (ubah qty / hapus item) berhasil.
+        cartWrap.addEventListener('ajax:success', function (e) {
+            const data = e.detail && e.detail.data;
+            if (data && data.success === false) { return; }
+
+            const form = e.target;
+            if (form.hasAttribute('data-cart-remove')) {
+                const art = form.closest('.cart-item');
+                if (art) { art.remove(); }
             }
-
-            function recomputeTotals() {
-                const items = cartWrap.querySelectorAll('.cart-item');
-                let subtotal = 0;
-                let countQty = 0;
-
-                items.forEach(function (article) {
-                    const price = Number(article.getAttribute('data-price')) || 0;
-                    const qtyEl = article.querySelector('.qty-value');
-                    const estimateEl = article.querySelector('.item-estimate');
-                    const qty = Number(qtyEl.textContent.trim()) || 1;
-
-                    const rowTotal = price * qty;
-                    estimateEl.textContent = formatRupiah(rowTotal);
-                    subtotal += rowTotal;
-                    countQty += qty;
-                });
-
-                countItemsEl.textContent = String(countQty);
-                subtotalEl.textContent = formatRupiah(subtotal);
-                grandTotalEl.textContent = formatRupiah(subtotal + ongkir);
+            recompute();
+            if (!cartWrap.querySelector('.cart-item')) {
+                window.location.reload();
             }
+        });
 
-            cartWrap.addEventListener('click', function (e) {
-                const minusBtn = e.target.closest('.qty-minus');
-                const plusBtn = e.target.closest('.qty-plus');
-                const removeBtn = e.target.closest('.cart-remove');
+        recompute();
 
-                const article = e.target.closest('.cart-item');
-                if (!article) return;
-
-                if (minusBtn || plusBtn) {
-                    const qtyEl = article.querySelector('.qty-value');
-                    const minusEl = article.querySelector('.qty-minus');
-                    let qty = Number(qtyEl.textContent.trim()) || 1;
-                    if (minusBtn) {
-                        qty = Math.max(1, qty - 1);
+        document.querySelectorAll('.payment-radio').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                document.querySelectorAll('.payment-label').forEach(function (lbl) {
+                    const r    = lbl.querySelector('.payment-radio');
+                    const ring = lbl.querySelector('.pay-ring');
+                    const dot  = lbl.querySelector('.pay-dot');
+                    const icon = lbl.querySelector('.pay-icon');
+                    const txt  = lbl.querySelector('.pay-text');
+                    if (r.checked) {
+                        lbl.classList.remove('border-gray-200','bg-white'); lbl.classList.add('border-[#8b5cf6]','bg-[#f5f3ff]');
+                        ring.classList.remove('border-gray-300'); ring.classList.add('border-[#8b5cf6]');
+                        dot.classList.remove('bg-transparent');   dot.classList.add('bg-[#8b5cf6]');
+                        icon.classList.remove('text-gray-400');   icon.classList.add('text-[#8b5cf6]');
+                        txt.classList.remove('text-gray-600');    txt.classList.add('text-[#6d2857]');
                     } else {
-                        qty += 1;
+                        lbl.classList.remove('border-[#8b5cf6]','bg-[#f5f3ff]'); lbl.classList.add('border-gray-200','bg-white');
+                        ring.classList.remove('border-[#8b5cf6]'); ring.classList.add('border-gray-300');
+                        dot.classList.remove('bg-[#8b5cf6]');      dot.classList.add('bg-transparent');
+                        icon.classList.remove('text-[#8b5cf6]');   icon.classList.add('text-gray-400');
+                        txt.classList.remove('text-[#6d2857]');    txt.classList.add('text-gray-600');
                     }
-                    qtyEl.textContent = String(qty);
-                    minusEl.disabled = qty <= 1;
-                    recomputeTotals();
-                    return;
-                }
-
-                if (removeBtn) {
-                    article.style.transition = 'opacity .2s ease, transform .2s ease';
-                    article.style.opacity = '0';
-                    article.style.transform = 'translateX(14px)';
-                    setTimeout(function () {
-                        article.remove();
-                        recomputeTotals();
-                    }, 200);
-                }
-            });
-
-            recomputeTotals();
-
-            const paymentRadios = document.querySelectorAll('.payment-radio');
-            paymentRadios.forEach(function (radio) {
-                radio.addEventListener('change', function () {
-                    paymentRadios.forEach(function (r) {
-                        const label = r.closest('label');
-                        const dot = label.querySelector('span.relative span');
-                        if (r.checked) {
-                            label.classList.remove('bg-white/60', 'border-[#e8dff5]');
-                            label.classList.add('bg-[#efe4ff]', 'border-[#d9c7ee]');
-                            label.querySelector('span:last-child').classList.remove('text-[#6b5a76]');
-                            label.querySelector('span:last-child').classList.add('text-[#6d2857]');
-                            dot.classList.add('bg-[#6d2857]');
-                        } else {
-                            label.classList.add('bg-white/60', 'border-[#e8dff5]');
-                            label.classList.remove('bg-[#efe4ff]', 'border-[#d9c7ee]');
-                            label.querySelector('span:last-child').classList.add('text-[#6b5a76]');
-                            label.querySelector('span:last-child').classList.remove('text-[#6d2857]');
-                            dot.classList.remove('bg-[#6d2857]');
-                        }
-                    });
                 });
-            });
-
-            btnCheckout.addEventListener('click', function () {
-                const itemsLeft = cartWrap.querySelectorAll('.cart-item').length;
-                if (itemsLeft === 0) {
-                    checkoutStatus.textContent = 'Keranjang kosong. Pilih bunga dulu yaa 🌸';
-                    checkoutStatus.className = 'mt-3 text-xs sm:text-sm font-medium min-h-[18px] text-[#b91c1c]';
-                    return;
-                }
-                window.location.href = checkoutBtn.getAttribute('data-checkout-url');
             });
         });
+
+        const catatanEl     = document.getElementById('catatan');
+        const catatanStatus = document.getElementById('catatan-status');
+        if (catatanEl) {
+            catatanEl.addEventListener('input', function () {
+                clearTimeout(catatanEl._save);
+                catatanStatus.textContent = '<?php echo e(__("Mengetik...")); ?>';
+                catatanEl._save = setTimeout(function () {
+                    const form = document.getElementById('form-catatan');
+                    const data = new FormData(form);
+                    fetch(form.action, { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                        .then(r => r.json())
+                        .then(() => { catatanStatus.textContent = '<?php echo e(__("✓ Tersimpan")); ?>'; })
+                        .catch(() => { catatanStatus.textContent = ''; });
+                }, 1000);
+            });
+        }
+    });
     </script>
 
 </body>

@@ -7,9 +7,23 @@ use App\Models\DigitalBouquet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class DigitalBouquetController extends Controller
 {
+    /**
+     * Display bouquets created by the authenticated user.
+     */
+    public function index(): View
+    {
+        $bouquets = DigitalBouquet::query()
+            ->where('user_id', Auth::id())
+            ->latest()
+            ->paginate(12);
+
+        return view('user.bouquet-gallery', compact('bouquets'));
+    }
+
     /**
      * Simpan buket digital dari sessionStorage ke DB.
      * Dipanggil via AJAX dari halaman bouquet-preview.
@@ -17,37 +31,40 @@ class DigitalBouquetController extends Controller
     public function save(Request $request)
     {
         $request->validate([
-            'flower'     => 'required|string|max:50',
+            'flower' => 'required|string|max:50',
+            'flowers' => 'nullable|array|max:8',
+            'flowers.*' => 'string|in:rose,lily,tulip,matahari,anyelir,hydrangea,orchid,daisy',
             'flower_img' => 'nullable|string|max:255',
-            'greenery'   => 'nullable|string|max:50',
+            'greenery' => 'nullable|string|max:50',
             'card_style' => 'nullable|string|max:50',
-            'theme'      => 'nullable|string|max:50',
-            'recipient'  => 'nullable|string|max:100',
-            'message'    => 'nullable|string|max:500',
-            'sender'     => 'nullable|string|max:100',
+            'theme' => 'nullable|string|max:50',
+            'recipient' => 'nullable|string|max:100',
+            'message' => 'nullable|string|max:500',
+            'sender' => 'nullable|string|max:100',
         ]);
 
         $slug = Str::random(12);
 
         $bouquet = DigitalBouquet::create([
-            'user_id'    => Auth::id(),   // null jika guest
-            'slug'       => $slug,
-            'flower'     => $request->flower,
+            'user_id' => Auth::id(),
+            'slug' => $slug,
+            'flower' => $request->flower,
+            'flowers' => $request->input('flowers'),
             'flower_img' => $request->flower_img ?? '',
-            'greenery'   => $request->greenery,
+            'greenery' => $request->greenery,
             'card_style' => $request->card_style,
-            'theme'      => $request->theme,
-            'recipient'  => $request->recipient,
-            'message'    => $request->message,
-            'sender'     => $request->sender,
-            'share_url'  => url('/bouquet/' . $slug),
+            'theme' => $request->theme,
+            'recipient' => $request->recipient,
+            'message' => $request->message,
+            'sender' => $request->sender,
+            'share_url' => url('/bouquet/'.$slug),
         ]);
 
         return response()->json([
-            'success'   => true,
-            'slug'      => $slug,
+            'success' => true,
+            'slug' => $slug,
             'share_url' => $bouquet->share_url,
-            'saved'     => true,
+            'saved' => true,
         ]);
     }
 
@@ -57,6 +74,7 @@ class DigitalBouquetController extends Controller
     public function show(string $slug)
     {
         $bouquet = DigitalBouquet::where('slug', $slug)->firstOrFail();
+
         return view('user.bouquet-view', compact('bouquet'));
     }
 

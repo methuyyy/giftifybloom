@@ -18,8 +18,8 @@ class OrderItem extends Model
     ];
 
     protected $casts = [
-        'qty'      => 'integer',
-        'harga'    => 'decimal:2',
+        'qty' => 'integer',
+        'harga' => 'decimal:2',
         'subtotal' => 'decimal:2',
     ];
 

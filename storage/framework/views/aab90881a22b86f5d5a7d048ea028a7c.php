@@ -1,34 +1,101 @@
-<!DOCTYPE html>
-<html lang="<?php echo e(str_replace('_', '-', app()->getLocale())); ?>">
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="id" class="notranslate" translate="no">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <meta name="google" content="notranslate">
+    <meta name="googlebot" content="notranslate">
     <title>Checkout — Giftify Bloom</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <?php if(file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot'))): ?>
         <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css', 'resources/js/app.js']); ?>
     <?php else: ?>
         <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            brand: {
+                                50: '#fff5f8',
+                                100: '#f5f3ff',
+                                200: '#f7dce6',
+                                300: '#f0b4cd',
+                                400: '#d68bb4',
+                                500: '#8b5cf6',
+                                600: '#7c3aed',
+                                700: '#5b21b6',
+                                800: '#5a1f46',
+                                900: '#4a1938',
+                            },
+                        }
+                    }
+                }
+            }
+        </script>
     <?php endif; ?>
+
+    <?php if(!empty(config('midtrans.client_key'))): ?>
+        <script src="<?php echo e(config('midtrans.snap_url')); ?>" data-client-key="<?php echo e(config('midtrans.client_key')); ?>"></script>
+    <?php endif; ?>
+
     <style>
-        .step-done   .step-num { background:#6d2857; color:#fff; border-color:#6d2857; }
-        .step-active .step-num { background:#6d2857; color:#fff; border-color:#6d2857; box-shadow:0 6px 16px rgba(109,40,87,.30); }
-        .step-inactive .step-num { background:#fff; color:#a18bb5; border-color:#d9c7ee; }
-        .step-line-done { background:#6d2857 !important; }
-        .panel { display:none; }
-        .panel.active { display:block; }
-        .ship-card.selected { border-color:#c4b5fd; background:#efe4ff; }
-        .pay-method.selected { border-color:#c4b5fd; background:#f8f0ff; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+        .panel { display: none; }
+        .panel.active { display: block; animation: fadeIn .3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .select-arrow {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238f3768' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.1rem;
+        }
+        .custom-radio:checked + label {
+            border-color: #8b5cf6 !important;
+            background-color: #fffaf2 !important;
+            box-shadow: 0 4px 20px -2px rgba(143, 55, 104, 0.12);
+        }
+        .custom-radio:checked + label .radio-indicator {
+            border-color: #8b5cf6;
+            background-color: #8b5cf6;
+        }
+        .custom-radio:checked + label .radio-indicator-inner {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .field-error-border {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+
+        /* Pill pilihan kurir (JNE/TIKI/POS) */
+        .kurir-pill { transition: border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+        .kurir-pill:hover { border-color: #c4b5fd; background-color: #faf9ff; color: #7c3aed; }
+        .kurir-radio:checked + .kurir-pill {
+            border-color: #8b5cf6;
+            background-color: #f5f3ff;
+            color: #7c3aed;
+            box-shadow: 0 4px 14px -6px rgba(139, 92, 246, .5);
+        }
+
+        /* Kartu layanan kurir */
+        .ongkir-card { transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+        .ongkir-card:hover { border-color: #c4b5fd; }
+        .ongkir-card.is-selected {
+            border-color: #8b5cf6;
+            background-color: #faf9ff;
+            box-shadow: 0 6px 20px -10px rgba(139, 92, 246, .55);
+        }
     </style>
 </head>
-<body class="bg-[#f5efff] antialiased min-h-screen w-full overflow-x-hidden">
+<body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
 
-    <?php
-        $cart    = array_values(session()->get('cart', []));
-        $ongkir  = 15000;
-        $subtotal = array_sum(array_map(fn($i) => $i['price'] * $i['qty'], $cart));
-        $total    = $subtotal + $ongkir;
-    ?>
-
+    
     <?php if (isset($component)) { $__componentOriginala591787d01fe92c5706972626cdf7231 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginala591787d01fe92c5706972626cdf7231 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.navbar','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -50,418 +117,692 @@
 <?php unset($__componentOriginala591787d01fe92c5706972626cdf7231); ?>
 <?php endif; ?>
 
-    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10">
+    
+    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 sm:pt-40 lg:pt-44 pb-24">
 
-        
-        <div class="flex items-center gap-4 mb-8">
-            <a href="<?php echo e(route('cart')); ?>"
-               class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[#6d2857] hover:bg-white/70 transition-colors shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
-                </svg>
-            </a>
-            <div>
-                <h1 class="text-2xl sm:text-4xl font-semibold italic text-[#6d2857] leading-tight"
-                    style="font-family:'Brush Script MT','Segoe Script',cursive;">Checkout</h1>
-                <p class="text-sm text-[#8b5cf6] font-medium mt-1">Lengkapi informasi pengiriman dan lakukan pembayaran.</p>
+        <?php if($items->isEmpty()): ?>
+            
+            <div class="max-w-xl mx-auto text-center bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-pink-100/60 my-8">
+                <div class="w-20 h-20 bg-[#f5f3ff] rounded-full flex items-center justify-center mx-auto mb-6 text-[#8b5cf6]">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119.993zM8.25 10.5a3.75 3.75 0 117.5 0v-4.5"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3"><?php echo e(__('Keranjang Anda Masih Kosong')); ?></h2>
+                <p class="text-gray-500 text-sm sm:text-base leading-relaxed mb-8">
+                    <?php echo e(__('Anda belum memiliki produk di keranjang. Silakan pilih buket bunga atau hadiah terbaik untuk orang tersayang terlebih dahulu.')); ?>
+
+                </p>
+                <a href="<?php echo e(route('shop')); ?>" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-500/25 transition-all transform hover:-translate-y-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009 9.35c.692 0 1.345-.233 1.874-.627A2.993 2.993 0 0012 9.35a2.99 2.99 0 001.126-.227A2.993 2.993 0 0015 9.35c.692 0 1.345-.233 1.874-.627A3.001 3.001 0 0020.25 9.35M3.75 9.35l1.62-5.67A2.25 2.25 0 017.53 2.25h8.94a2.25 2.25 0 012.16 1.43l1.62 5.67"/></svg>
+                    <?php echo e(__('Mulai Belanja')); ?>
+
+                </a>
             </div>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#c084fc] ml-auto shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
-            </svg>
-        </div>
-
-        <div class="w-full grid grid-cols-1 lg:grid-cols-[1.45fr_0.95fr] gap-6 lg:gap-10 items-start">
+        <?php else: ?>
 
             
-            <div class="w-full flex flex-col gap-5">
+            <div class="mb-8">
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-3">
+                    <a href="<?php echo e(route('cart')); ?>" class="hover:text-[#8b5cf6] transition-colors flex items-center gap-1.5 font-medium">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                        <?php echo e(__('Kembali ke Keranjang')); ?>
 
-                
-                <div class="w-full bg-white/80 backdrop-blur-sm rounded-3xl border border-[#ecdfff] shadow-sm px-5 sm:px-7 py-5">
-                    <ol class="flex items-center gap-2">
-                        <?php
-                            $steps = ['Informasi Pengiriman', 'Metode Pembayaran', 'Konfirmasi'];
-                        ?>
-                        <?php $__currentLoopData = $steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $si => $sname): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <?php $sn = $si + 1; ?>
-                            <li class="flex items-center gap-2 step-item <?php echo e($sn === 1 ? 'step-active' : 'step-inactive'); ?>" data-for="<?php echo e($sn); ?>">
-                                <span class="step-num w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full font-bold text-sm border-2 shrink-0 transition-all"><?php echo e($sn); ?></span>
-                                <span class="text-[10px] sm:text-sm font-bold text-[#6d2857] whitespace-nowrap step-lbl"><?php echo e($sname); ?></span>
-                            </li>
-                            <?php if(!$loop->last): ?>
-                                <li class="step-line flex-1 h-0.5 bg-[#d9c7ee] rounded-full mx-1 transition-all" data-line="<?php echo e($sn); ?>"></li>
-                            <?php endif; ?>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                    </ol>
+                    </a>
+                    <span class="text-gray-300">/</span>
+                    <span class="text-gray-800 font-semibold"><?php echo e(__('Checkout Pesanan')); ?></span>
                 </div>
 
-                
-                <div class="panel active w-full bg-white/85 backdrop-blur-sm rounded-3xl border border-[#ecdfff] shadow-[0_14px_36px_rgba(109,40,87,0.08)] p-5 sm:p-7" data-panel="1">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
+                            <?php echo e(__('Checkout Pesanan')); ?>
 
-                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[#f0e8ff]">
-                        <div class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#f0e8ff] text-[#6d2857] shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-[#6d2857]">Informasi Pengiriman</h2>
-                    </div>
+                        </h1>
+                        <p class="text-sm text-gray-500 mt-1">
+                            <?php echo e(__('Lengkapi rincian pengiriman dan pilih metode pembayaran favorit Anda.')); ?>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div class="flex flex-col gap-1.5">
-                            <label class="text-xs font-bold text-[#504068]">Nama Lengkap <span class="text-red-500">*</span></label>
-                            <input type="text" id="inp-name" placeholder="Masukkan nama lengkap"
-                                   class="w-full px-4 py-3 rounded-2xl bg-white border border-[#d9c7ee] text-sm text-[#2d1532] placeholder:text-[#b3a7c2]
-                                          focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all shadow-sm"/>
-                        </div>
-                        <div class="flex flex-col gap-1.5">
-                            <label class="text-xs font-bold text-[#504068]">Nomor Telepon <span class="text-red-500">*</span></label>
-                            <input type="tel" id="inp-phone" placeholder="08xxxxxxxxx"
-                                   class="w-full px-4 py-3 rounded-2xl bg-white border border-[#d9c7ee] text-sm text-[#2d1532] placeholder:text-[#b3a7c2]
-                                          focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all shadow-sm"/>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col gap-1.5 mb-4">
-                        <label class="text-xs font-bold text-[#504068]">Alamat Lengkap <span class="text-red-500">*</span></label>
-                        <input type="text" id="inp-address" placeholder="Jl. Contoh No. 123, Kota Malang"
-                               class="w-full px-4 py-3 rounded-2xl bg-white border border-[#d9c7ee] text-sm text-[#2d1532] placeholder:text-[#b3a7c2]
-                                      focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all shadow-sm"/>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
-                        <div class="flex flex-col gap-1.5">
-                            <label class="text-xs font-bold text-[#504068]">Provinsi <span class="text-red-500">*</span></label>
-                            <select id="inp-provinsi"
-                                    class="w-full px-4 py-3 rounded-2xl bg-white border border-[#d9c7ee] text-sm text-[#2d1532]
-                                           focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all shadow-sm appearance-none">
-                                <option value="">Pilih Provinsi</option>
-                                <option>Jawa Timur</option>
-                                <option>Jawa Barat</option>
-                                <option>Jawa Tengah</option>
-                                <option>DKI Jakarta</option>
-                                <option>Bali</option>
-                                <option>Sumatera Utara</option>
-                            </select>
-                        </div>
-                        <div class="flex flex-col gap-1.5">
-                            <label class="text-xs font-bold text-[#504068]">Kota/Kabupaten <span class="text-red-500">*</span></label>
-                            <select id="inp-kota"
-                                    class="w-full px-4 py-3 rounded-2xl bg-white border border-[#d9c7ee] text-sm text-[#2d1532]
-                                           focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all shadow-sm appearance-none">
-                                <option value="">Pilih Kota/Kabupaten</option>
-                                <option>Kota Malang</option>
-                                <option>Kota Surabaya</option>
-                                <option>Kab. Malang</option>
-                                <option>Kota Bandung</option>
-                                <option>Kota Denpasar</option>
-                            </select>
-                        </div>
-                        <div class="flex flex-col gap-1.5">
-                            <label class="text-xs font-bold text-[#504068]">Kode Pos <span class="text-red-500">*</span></label>
-                            <input type="text" id="inp-kodepos" placeholder="Kode Pos"
-                                   class="w-full px-4 py-3 rounded-2xl bg-white border border-[#d9c7ee] text-sm text-[#2d1532] placeholder:text-[#b3a7c2]
-                                          focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all shadow-sm"/>
-                        </div>
-                    </div>
-
-                    
-                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[#f0e8ff]">
-                        <div class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#f0e8ff] text-[#6d2857] shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-[#6d2857]">Metode Pengiriman</h2>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-                        <label class="ship-card selected flex items-center gap-3 rounded-2xl border-2 px-4 py-4 cursor-pointer transition-all" data-price="15000" data-label="GoSend (Delivery)">
-                            <input type="radio" name="shipping" value="delivery" checked class="sr-only">
-                            <span class="ship-dot w-5 h-5 rounded-full border-2 border-[#8b5cf6] flex items-center justify-center shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#6d2857]"></span>
-                            </span>
-                            <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-[#6d2857] shadow-sm shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-extrabold text-[#6d2857]">GoSend (Delivery)</p>
-                                <p class="text-xs text-[#8b7aa0]">Tiba dalam 1–2 hari</p>
-                            </div>
-                            <p class="text-sm font-extrabold text-[#6d2857] tabular-nums shrink-0">Rp 15.000</p>
-                        </label>
-
-                        <label class="ship-card flex items-center gap-3 rounded-2xl border-2 border-[#e8dff5] bg-white/70 px-4 py-4 cursor-pointer transition-all hover:bg-[#f5edff]" data-price="0" data-label="Ambil di Toko">
-                            <input type="radio" name="shipping" value="pickup" class="sr-only">
-                            <span class="ship-dot w-5 h-5 rounded-full border-2 border-[#c6b6e1] flex items-center justify-center shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
-                            </span>
-                            <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-[#8b7aa0] shadow-sm shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v5.25c0 .414.336.75.75.75z"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-bold text-[#504068]">Ambil di Toko (Pickup)</p>
-                                <p class="text-xs text-[#8b7aa0]">Kayutangan / Rumah Admin</p>
-                            </div>
-                            <p class="text-sm font-extrabold text-[#6d2857] tabular-nums shrink-0">Gratis</p>
-                        </label>
-                    </div>
-
-                    
-                    <div class="flex items-center justify-between gap-4">
-                        <a href="<?php echo e(route('cart')); ?>"
-                           class="inline-flex items-center gap-2 rounded-full border-2 border-[#d9c7ee] bg-white hover:bg-[#f5edff]
-                                  text-[#6d2857] font-bold text-sm px-6 py-3 transition-all shadow-sm">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
-                            </svg>
-                            Kembali
-                        </a>
-                        <button type="button" id="btn-to-step2"
-                                class="inline-flex items-center gap-2 rounded-full
-                                       bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#6d2857]
-                                       hover:from-[#8b5cf6] hover:via-[#7c3aed] hover:to-[#55234a]
-                                       text-white font-bold text-sm sm:text-base
-                                       py-3.5 px-8 shadow-[0_12px_28px_rgba(109,40,87,0.30)]
-                                       hover:-translate-y-0.5 transition-all duration-200">
-                            Lanjut ke Pembayaran
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                </div>
-
-                
-                <div class="panel w-full bg-white/85 backdrop-blur-sm rounded-3xl border border-[#ecdfff] shadow-[0_14px_36px_rgba(109,40,87,0.08)] p-5 sm:p-7" data-panel="2">
-
-                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[#f0e8ff]">
-                        <div class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#f0e8ff] text-[#6d2857] shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-[#6d2857]">Pilih Metode Pembayaran</h2>
-                    </div>
-
-                    <div class="flex flex-col gap-3 mb-7">
-
-                        
-                        <label class="pay-method selected flex items-center gap-3 rounded-2xl border-2 px-4 py-4 cursor-pointer transition-all">
-                            <input type="radio" name="payment" value="qris" checked class="sr-only">
-                            <span class="pay-dot w-5 h-5 rounded-full border-2 border-[#8b5cf6] flex items-center justify-center shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#6d2857]"></span>
-                            </span>
-                            <div class="w-9 h-9 rounded-xl bg-[#fef3c7] flex items-center justify-center shrink-0 text-xs font-black text-[#d97706]">QR</div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-extrabold text-[#6d2857]">QRIS</p>
-                                <p class="text-xs text-[#8b7aa0]">Scan QR dari semua e-wallet</p>
-                            </div>
-                            <span class="text-xs font-bold text-[#16a34a] bg-[#dcfce7] px-2 py-0.5 rounded-full">Instan</span>
-                        </label>
-
-                        
-                        <label class="pay-method flex items-center gap-3 rounded-2xl border-2 border-[#e8dff5] bg-white/70 px-4 py-4 cursor-pointer transition-all hover:bg-[#f5edff]">
-                            <input type="radio" name="payment" value="transfer" class="sr-only">
-                            <span class="pay-dot w-5 h-5 rounded-full border-2 border-[#c6b6e1] flex items-center justify-center shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
-                            </span>
-                            <div class="w-9 h-9 rounded-xl bg-[#ede9fe] flex items-center justify-center shrink-0 text-[#7c3aed]">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-bold text-[#504068]">Transfer Bank</p>
-                                <p class="text-xs text-[#8b7aa0]">BCA · BNI · Mandiri · BRI</p>
-                            </div>
-                        </label>
-
-                        
-                        <label class="pay-method flex items-center gap-3 rounded-2xl border-2 border-[#e8dff5] bg-white/70 px-4 py-4 cursor-pointer transition-all hover:bg-[#f5edff]">
-                            <input type="radio" name="payment" value="ewallet" class="sr-only">
-                            <span class="pay-dot w-5 h-5 rounded-full border-2 border-[#c6b6e1] flex items-center justify-center shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
-                            </span>
-                            <div class="w-9 h-9 rounded-xl bg-[#fce7f3] flex items-center justify-center shrink-0 text-[#be185d]">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18-3a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3m18-3v3M3 9h18"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-bold text-[#504068]">E-Wallet</p>
-                                <p class="text-xs text-[#8b7aa0]">GoPay · OVO · Dana · ShopeePay</p>
-                            </div>
-                        </label>
-
-                        
-                        <label class="pay-method flex items-center gap-3 rounded-2xl border-2 border-[#e8dff5] bg-white/70 px-4 py-4 cursor-pointer transition-all hover:bg-[#f5edff]">
-                            <input type="radio" name="payment" value="cod" class="sr-only">
-                            <span class="pay-dot w-5 h-5 rounded-full border-2 border-[#c6b6e1] flex items-center justify-center shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
-                            </span>
-                            <div class="w-9 h-9 rounded-xl bg-[#f0fdf4] flex items-center justify-center shrink-0 text-[#16a34a]">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-bold text-[#504068]">Bayar di Tempat (COD)</p>
-                                <p class="text-xs text-[#8b7aa0]">Hanya untuk area tertentu</p>
-                            </div>
-                        </label>
-
-                    </div>
-
-                    <div class="flex items-center justify-between gap-4">
-                        <button type="button" id="btn-to-step1"
-                                class="inline-flex items-center gap-2 rounded-full border-2 border-[#d9c7ee] bg-white hover:bg-[#f5edff]
-                                       text-[#6d2857] font-bold text-sm px-6 py-3 transition-all shadow-sm">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
-                            </svg>
-                            Kembali
-                        </button>
-                        <button type="button" id="btn-to-step3"
-                                class="inline-flex items-center gap-2 rounded-full
-                                       bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#6d2857]
-                                       hover:from-[#8b5cf6] hover:via-[#7c3aed] hover:to-[#55234a]
-                                       text-white font-bold text-sm sm:text-base
-                                       py-3.5 px-8 shadow-[0_12px_28px_rgba(109,40,87,0.30)]
-                                       hover:-translate-y-0.5 transition-all duration-200">
-                            Konfirmasi Pesanan
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                
-                <div class="panel w-full bg-white/85 backdrop-blur-sm rounded-3xl border border-[#ecdfff] shadow-[0_14px_36px_rgba(109,40,87,0.08)] p-5 sm:p-7" data-panel="3">
-
-                    <div class="flex flex-col items-center text-center py-6 gap-4">
-                        <div class="w-20 h-20 rounded-full bg-[#dcfce7] flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[#16a34a]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#6d2857]">Pesanan Dikonfirmasi! 🌸</h2>
-                        <p class="text-sm text-gray-500 max-w-sm">
-                            Terima kasih telah berbelanja di Giftify Bloom.<br>
-                            Pesananmu sedang diproses dan akan segera dikirim.
                         </p>
-                        <div class="flex flex-col sm:flex-row gap-3 mt-2">
-                            <a href="<?php echo e(route('shop')); ?>"
-                               class="inline-flex items-center gap-2 rounded-full border-2 border-[#d9c7ee] bg-white hover:bg-[#f5edff]
-                                      text-[#6d2857] font-bold text-sm px-6 py-3 transition-all">
-                                Lanjut Belanja
+                    </div>
+
+                    
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-pink-100 shadow-sm text-xs font-semibold text-gray-700 self-start sm:self-auto">
+                        <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <span><?php echo e(__('100% Aman & Terpercaya')); ?></span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                
+                <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
+
+                    
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-pink-100/70">
+                        <div class="flex items-center justify-between relative">
+                            
+                            <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1 bg-gray-100 z-0"></div>
+                            
+                            <div id="step-connector" class="absolute left-8 top-1/2 -translate-y-1/2 h-1 bg-[#8b5cf6] transition-all duration-300 z-0" style="width: 0%;"></div>
+
+                            
+                            <div class="relative z-10 flex items-center gap-2.5 sm:gap-3 bg-white pr-3">
+                                <div id="badge-step-1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#8b5cf6] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-pink-500/30 transition-all shrink-0">
+                                    <span id="badge-step-1-text">1</span>
+                                    <svg id="badge-step-1-icon" class="w-4 h-4 hidden shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                                </div>
+                                <div class="cursor-pointer" onclick="showPanel(1)">
+                                    <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#8b5cf6]"><?php echo e(__('Langkah 1')); ?></p>
+                                    <p class="text-xs sm:text-sm font-bold text-gray-900"><?php echo e(__('Pengiriman')); ?></p>
+                                </div>
+                            </div>
+
+                            
+                            <div class="relative z-10 flex items-center gap-2.5 sm:gap-3 bg-white pl-3">
+                                <div id="badge-step-2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-100 text-gray-400 border border-gray-200 flex items-center justify-center font-bold text-sm transition-all shrink-0">
+                                    <span id="badge-step-2-text">2</span>
+                                    <svg id="badge-step-2-icon" class="w-4 h-4 hidden shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400" id="label-step-2"><?php echo e(__('Langkah 2')); ?></p>
+                                    <p class="text-xs sm:text-sm font-semibold text-gray-500" id="title-step-2"><?php echo e(__('Pembayaran')); ?></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div id="alert-box" class="hidden rounded-2xl p-4 border text-sm flex items-start gap-3 transition-all">
+                        <svg id="alert-icon-error" class="w-5 h-5 shrink-0 text-red-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                        <svg id="alert-icon-success" class="w-5 h-5 shrink-0 text-emerald-600 mt-0.5 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <div id="alert-text" class="flex-1 font-medium"></div>
+                    </div>
+
+                    
+                    
+                    
+                    <div class="panel active bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100/70" data-panel="1">
+                        
+                        
+                        <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#f5f3ff] flex items-center justify-center text-[#8b5cf6] shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-gray-900"><?php echo e(__('Alamat Pengiriman')); ?></h2>
+                                    <p class="text-xs text-gray-400"><?php echo e(__('Pastikan alamat dan nomor telepon aktif agar pengiriman berjalan lancar')); ?></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <?php if($addresses->isEmpty()): ?>
+                            
+                            <div class="rounded-2xl border-2 border-dashed border-amber-200 bg-amber-50/60 p-6 sm:p-8 text-center">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                </div>
+                                <h3 class="text-base font-bold text-gray-900 mb-1"><?php echo e(__('Belum Ada Alamat Tersimpan')); ?></h3>
+                                <p class="text-sm text-gray-500 leading-relaxed mb-5 max-w-sm mx-auto">
+                                    <?php echo e(__('Tambahkan alamat pengiriman terlebih dahulu di halaman Akun Saya sebelum melanjutkan checkout.')); ?>
+
+                                </p>
+                                <a href="<?php echo e(route('account')); ?>"
+                                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold text-sm shadow-md shadow-pink-500/25 transition-all transform hover:-translate-y-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                                    <?php echo e(__('Tambah Alamat di Halaman Akun')); ?>
+
+                                </a>
+                            </div>
+                        <?php else: ?>
+                            <div class="mb-6">
+                                <div class="flex items-center justify-between mb-3">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+                                        <svg class="w-4 h-4 text-[#8b5cf6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
+                                        <?php echo e(__('Pilih Alamat Tersimpan')); ?>
+
+                                    </label>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="saved-addresses-grid">
+                                    <?php $__currentLoopData = $addresses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $addr): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                        <div class="saved-addr-card border-2 border-gray-200 hover:border-pink-300 rounded-2xl p-4 cursor-pointer transition-all <?php echo e($addr->is_default ? 'border-[#8b5cf6] bg-pink-50/40 selected-address' : 'bg-white'); ?>"
+                                             data-nama="<?php echo e($addr->nama_penerima); ?>"
+                                             data-phone="<?php echo e($addr->no_hp); ?>"
+                                             data-alamat="<?php echo e($addr->alamat); ?>"
+                                             data-provinsi="<?php echo e($addr->provinsi ?? 'Jawa Timur'); ?>"
+                                             data-kota="<?php echo e($addr->kota ?? 'Kota Malang'); ?>"
+                                             data-kodepos="<?php echo e($addr->kode_pos ?? ''); ?>">
+                                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="addr-indicator w-4 h-4 rounded-full border-2 <?php echo e($addr->is_default ? 'border-[#8b5cf6] bg-[#8b5cf6]' : 'border-gray-300'); ?> flex items-center justify-center shrink-0">
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-white <?php echo e($addr->is_default ? 'block' : 'hidden'); ?>"></span>
+                                                    </span>
+                                                    <span class="text-sm font-bold text-gray-900 truncate"><?php echo e($addr->nama_penerima); ?></span>
+                                                </div>
+                                                <?php if($addr->is_default): ?>
+                                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f5f3ff] text-[#8b5cf6] border border-pink-200">
+                                                        <?php echo e(__('Utama')); ?>
+
+                                                    </span>
+                                                <?php endif; ?>
+                                            </div>
+                                            <p class="text-xs text-gray-600 font-medium pl-6 mb-1"><?php echo e($addr->no_hp); ?></p>
+                                            <p class="text-xs text-gray-400 pl-6 leading-relaxed line-clamp-2">
+                                                <?php echo e($addr->alamat); ?>, <?php echo e($addr->kota); ?>, <?php echo e($addr->provinsi); ?> <?php echo e($addr->kode_pos); ?>
+
+                                            </p>
+                                        </div>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                </div>
+
+                                
+                                <div class="mt-6">
+                                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                                        <?php echo e(__('Catatan Pengiriman')); ?> <span class="text-gray-400 normal-case font-medium">(<?php echo e(__('opsional')); ?>)</span>
+                                    </label>
+                                    <textarea id="inp-note" rows="3" placeholder="<?php echo e(__('Contoh: Titip ke resepsionis / pagar putih samping pos satpam')); ?>"
+                                              class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/30 focus:border-[#8b5cf6] transition-all"></textarea>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
+                        
+                        <div class="hidden" aria-hidden="true">
+                            <input type="text" id="inp-name" readonly>
+                            <input type="tel" id="inp-phone" readonly>
+                            <textarea id="inp-address" readonly></textarea>
+                            <input type="text" id="inp-provinsi-text" readonly>
+                            <input type="text" id="inp-kota-text" readonly>
+                            <input type="text" id="inp-kodepos" readonly>
+                        </div>
+
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-100">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-[#f5f3ff] flex items-center justify-center text-[#8b5cf6] shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 17h12M15 6h-3.5L9 12h5.5l2-4.5H18M12 9l-2 5"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-gray-900"><?php echo e(__('Metode Pengiriman')); ?></h3>
+                                    <p class="text-xs text-gray-400"><?php echo e(__('Pilih cara Anda ingin menerima buket bunga')); ?></p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                
+                                <div>
+                                    <input type="radio" name="shipping" id="ship-gosend" value="delivery" checked class="sr-only custom-radio">
+                                    <label for="ship-gosend" class="flex flex-col justify-between h-full p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                        <div class="flex items-start justify-between gap-3 mb-3">
+                                            <div class="w-10 h-10 rounded-xl bg-[#f5f3ff] flex items-center justify-center text-[#8b5cf6] shrink-0">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 17h12M15 6h-3.5L9 12h5.5l2-4.5H18M12 9l-2 5"/></svg>
+                                            </div>
+                                            <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                                <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-1">
+                                                <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('GoSend Instant')); ?></h4>
+                                                <span class="text-right text-[11px] font-extrabold leading-tight text-amber-600"><?php echo e(__('Bayar terpisah')); ?><br><?php echo e(__('via GoSend')); ?></span>
+                                            </div>
+                                            <p class="text-xs text-gray-500 leading-relaxed">
+                                                <?php echo e(__('Pengiriman cepat kurir motor (Area Malang). Tiba 1-2 jam setelah bunga siap dirangkai.')); ?>
+
+                                            </p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                
+                                <div>
+                                    <input type="radio" name="shipping" id="ship-kurir" value="kurir" class="sr-only custom-radio">
+                                    <label for="ship-kurir" class="flex flex-col justify-between h-full p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                        <div class="flex items-start justify-between gap-3 mb-3">
+                                            <div class="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-violet-600 shrink-0">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+                                            </div>
+                                            <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                                <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-1">
+                                                <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('Kurir (JNE / TIKI / POS)')); ?></h4>
+                                                <span class="text-[11px] font-extrabold leading-tight text-violet-600"><?php echo e(__('Cek ongkir')); ?></span>
+                                            </div>
+                                            <p class="text-xs text-gray-500 leading-relaxed">
+                                                <?php echo e(__('Pilih kota tujuan lalu cek tarif & estimasi pengiriman secara otomatis.')); ?>
+
+                                            </p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                
+                                <div>
+                                    <input type="radio" name="shipping" id="ship-pickup" value="pickup" class="sr-only custom-radio">
+                                    <label for="ship-pickup" class="flex flex-col justify-between h-full p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                        <div class="flex items-start justify-between gap-3 mb-3">
+                                            <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009 9.35c.692 0 1.345-.233 1.874-.627A2.993 2.993 0 0012 9.35a2.99 2.99 0 001.126-.227A2.993 2.993 0 0015 9.35c.692 0 1.345-.233 1.874-.627A3.001 3.001 0 0020.25 9.35M3.75 9.35l1.62-5.67A2.25 2.25 0 017.53 2.25h8.94a2.25 2.25 0 012.16 1.43l1.62 5.67"/></svg>
+                                            </div>
+                                            <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                                <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-1">
+                                                <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('Ambil di Toko (Pick-up)')); ?></h4>
+                                                <span class="text-xs font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full"><?php echo e(__('Gratis')); ?></span>
+                                            </div>
+                                            <p class="text-xs text-gray-500 leading-relaxed">
+                                                <?php echo e(__('Ambil langsung di Outlet Kayutangan / Rumah Admin Giftify Bloom tanpa biaya tambahan.')); ?>
+
+                                            </p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            
+                            <div id="kurir-section" class="hidden mt-5 p-4 rounded-2xl border border-violet-100 bg-[#faf9ff]">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <svg class="w-4 h-4 text-[#8b5cf6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+                                    <h4 class="text-sm font-bold text-gray-800"><?php echo e(__('Pengiriman via Kurir')); ?></h4>
+                                </div>
+
+                                
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <?php $__currentLoopData = ['jne' => 'JNE', 'tiki' => 'TIKI', 'pos' => 'POS Indonesia']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $val => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="kurir_provider" value="<?php echo e($val); ?>" class="sr-only kurir-radio" <?php echo e($val === 'jne' ? 'checked' : ''); ?>>
+                                            <span class="kurir-pill inline-block px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-gray-200 bg-white text-gray-500">
+                                                <?php echo e($label); ?>
+
+                                            </span>
+                                        </label>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                </div>
+
+                                
+                                <div id="ongkir-loading" class="hidden flex items-center gap-2 text-xs text-gray-400 py-2">
+                                    <svg class="animate-spin w-4 h-4 text-[#8b5cf6]" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                    </svg>
+                                    <span><?php echo e(__('Menghitung ongkos kirim...')); ?></span>
+                                </div>
+
+                                
+                                <div id="ongkir-results" class="space-y-2"></div>
+
+                                
+                                <p id="ongkir-error" class="hidden text-xs text-red-500 mt-2"><?php echo e(__('Gagal mengambil data ongkir. Coba lagi.')); ?></p>
+                            </div>
+                        </div>
+
+                        
+                        <?php
+                            $storeAddress  = \App\Models\Setting::get('contact_address', __('Timoho Raya No.23, Kec. Klojen, Malang, Jawa Timur 65137'));
+                            $storeName     = \App\Models\Setting::get('store_name', 'Giftify Bloom');
+                            $storePhone    = \App\Models\Setting::get('contact_phone', '+62 881-0366-24551');
+                            $storeHours    = \App\Models\Setting::get('store_open_hours', __('Senin–Sabtu: 08.00–20.00 | Minggu: 09.00–17.00'));
+                            $storeGmaps    = \App\Models\Setting::get('store_gmaps_embed', '');
+                            $storeGmapsUrl = \App\Models\Setting::get('store_gmaps_link', 'https://maps.google.com');
+                        ?>
+                        <div id="pickup-store-card"
+                             class="hidden mt-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 overflow-hidden">
+                            <div class="p-4 sm:p-5">
+                                <div class="flex items-start gap-3 mb-4">
+                                    <span class="material-symbols-rounded text-emerald-600 shrink-0 mt-0.5"
+                                          style="font-size:22px;font-variation-settings:'FILL' 1,'wght' 400,'OPSZ' 24;">storefront</span>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm font-extrabold text-gray-900"><?php echo e($storeName); ?></p>
+                                        <p class="text-xs text-gray-500 mt-0.5 leading-relaxed"><?php echo e($storeAddress); ?></p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                                    <div class="flex items-center gap-2 text-xs text-gray-600">
+                                        <span class="material-symbols-rounded text-emerald-500" style="font-size:16px;">schedule</span>
+                                        <span><?php echo e($storeHours); ?></span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-600">
+                                        <span class="material-symbols-rounded text-emerald-500" style="font-size:16px;">call</span>
+                                        <span><?php echo e($storePhone); ?></span>
+                                    </div>
+                                </div>
+
+                                <?php if($storeGmaps): ?>
+                                    <div class="rounded-xl overflow-hidden mb-3" style="height:200px;">
+                                        <iframe src="<?php echo e($storeGmaps); ?>"
+                                                width="100%" height="200" style="border:0;"
+                                                allowfullscreen loading="lazy"
+                                                referrerpolicy="no-referrer-when-downgrade"
+                                                title="<?php echo e(__('Lokasi')); ?> <?php echo e($storeName); ?>"></iframe>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="rounded-xl bg-emerald-100 border border-dashed border-emerald-300 h-28 flex items-center justify-center mb-3">
+                                        <div class="text-center text-emerald-600">
+                                            <span class="material-symbols-rounded" style="font-size:28px;">map</span>
+                                            <p class="text-xs mt-1"><?php echo e(__('Peta belum dikonfigurasi admin.')); ?></p>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <a href="<?php echo e($storeGmapsUrl); ?>" target="_blank" rel="noopener"
+                                   class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700
+                                          bg-white border border-emerald-300 hover:bg-emerald-50 px-3.5 py-2 rounded-full transition-colors">
+                                    <span class="material-symbols-rounded" style="font-size:15px;">navigation</span>
+                                    <?php echo e(__('Buka di Google Maps')); ?>
+
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
+                            <a href="<?php echo e(route('cart')); ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold text-sm transition-all">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                                <span><?php echo e(__('Keranjang')); ?></span>
                             </a>
-                            <button type="button" id="btn-to-step2-back"
-                                    class="inline-flex items-center gap-2 rounded-full border-2 border-[#d9c7ee] bg-white hover:bg-[#f5edff]
-                                           text-[#6d2857] font-bold text-sm px-6 py-3 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
-                                </svg>
-                                Kembali
+                            <button type="button" id="btn-to-step2" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold text-sm shadow-md shadow-pink-500/25 transition-all transform hover:-translate-y-0.5">
+                                <span><?php echo e(__('Lanjut ke Pembayaran')); ?></span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                             </button>
                         </div>
                     </div>
-                </div>
-
-            </div>
-
-            
-            <aside class="w-full flex flex-col gap-4 lg:sticky lg:top-6">
-
-                <div class="w-full bg-white/85 backdrop-blur-sm rounded-3xl border border-[#ecdfff] shadow-[0_14px_34px_rgba(109,40,87,0.08)] p-5 sm:p-6">
-
-                    <h2 class="text-lg font-extrabold text-[#6d2857] mb-5 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
-                        </svg>
-                        Ringkasan Pesanan
-                    </h2>
 
                     
-                    <?php if(empty($cart)): ?>
-                        <p class="text-sm text-gray-400 text-center py-4">Keranjang kosong</p>
-                    <?php else: ?>
-                        <div class="flex flex-col gap-3 mb-5">
-                            <?php $__currentLoopData = $cart; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    
+                    
+                    <div class="panel bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100/70" data-panel="2">
+                        
+                        
+                        <div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#fffaf2] to-[#f5f3ff] border border-pink-100 flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-pink-100/70 text-[#8b5cf6] flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                </div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-gray-900" id="review-recipient">-</p>
+                                    <p class="text-gray-500 mt-0.5 line-clamp-1" id="review-address">-</p>
+                                    <p class="text-[#8b5cf6] font-semibold mt-1" id="review-shipping">-</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="showPanel(1)" class="text-xs text-[#8b5cf6] hover:underline font-bold shrink-0">
+                                <?php echo e(__('Ubah')); ?>
+
+                            </button>
+                        </div>
+
+                        
+                        <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#f5f3ff] flex items-center justify-center text-[#8b5cf6] shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-6 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-gray-900"><?php echo e(__('Metode Pembayaran')); ?></h2>
+                                    <p class="text-xs text-gray-400"><?php echo e(__('Pilih metode transaksi yang paling mudah untuk Anda')); ?></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-8">
+                            
+                            <div>
+                                <input type="radio" name="payment_method" id="pay-qris" value="qris" checked class="sr-only custom-radio">
+                                <label for="pay-qris" class="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 font-black text-xs flex items-center justify-center border border-amber-200/60 shrink-0">
+                                            <?php echo e(__('QRIS')); ?>
+
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('QRIS (Semua Bank & E-Wallet)')); ?></h4>
+                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                                    <?php echo e(__('Instan & Otomatis')); ?>
+
+                                                </span>
+                                            </div>
+                                            <p class="text-xs text-gray-500 mt-0.5">
+                                                <?php echo e(__('BCA, Mandiri, BRI, BNI, GoPay, OVO, DANA, ShopeePay')); ?>
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                        <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            
+                            <div>
+                                <input type="radio" name="payment_method" id="pay-va" value="transfer" class="sr-only custom-radio">
+                                <label for="pay-va" class="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-11 h-11 rounded-xl bg-[#f5f3ff] text-[#7c3aed] flex items-center justify-center shrink-0">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.5m-15 10.5V10.5M1.5 21h21"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('Transfer Virtual Account')); ?></h4>
+                                            </div>
+                                            <p class="text-xs text-gray-500 mt-0.5">
+                                                <?php echo e(__('BCA, Mandiri, BNI, BRI, Permata Bank (Konfirmasi 24 Jam)')); ?>
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                        <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            
+                            <div>
+                                <input type="radio" name="payment_method" id="pay-ewallet" value="ewallet" class="sr-only custom-radio">
+                                <label for="pay-ewallet" class="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-11 h-11 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('E-Wallet')); ?></h4>
+                                            <p class="text-xs text-gray-500 mt-0.5">
+                                                <?php echo e(__('GoPay & ShopeePay Langsung Terhubung ke Aplikasi')); ?>
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                        <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            
+                            <div>
+                                <input type="radio" name="payment_method" id="pay-cod" value="cod" class="sr-only custom-radio">
+                                <label for="pay-cod" class="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-200 cursor-pointer transition-all hover:border-pink-300">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-gray-900"><?php echo e(__('Bayar Tunai di Tempat (COD / Toko)')); ?></h4>
+                                            <p class="text-xs text-gray-500 mt-0.5">
+                                                <?php echo e(__('Bayar tunai saat mengambil buket di outlet atau saat kurir tiba.')); ?>
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-colors">
+                                        <span class="radio-indicator-inner w-2 h-2 rounded-full bg-white opacity-0 transform scale-0 transition-all"></span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        
+                        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/70 text-xs text-gray-500 leading-relaxed mb-6 flex items-start gap-3">
+                            <svg class="w-5 h-5 text-[#8b5cf6] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+                            <p>
+                                <?php echo e(__('Pesanan Anda akan langsung diproses oleh florist kami setelah pembayaran berhasil dikonfirmasi. Bukti transaksi dan detail status pengiriman dapat dipantau melalui halaman Akun.')); ?>
+
+                            </p>
+                        </div>
+
+                        
+                        <div class="pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
+                            <button type="button" onclick="showPanel(1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold text-sm transition-all">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                                <span><?php echo e(__('Ubah Pengiriman')); ?></span>
+                            </button>
+                            <button type="button" id="btn-pay" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/30 transition-all transform hover:-translate-y-0.5 disabled:opacity-60 disabled:pointer-events-none">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                                <span id="btn-pay-text"><?php echo e(__('Bayar Sekarang')); ?></span>
+                                <span id="btn-pay-spinner" class="hidden">
+                                    <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                
+                <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-6 lg:sticky lg:top-28">
+
+                    
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-pink-100/70">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-[#f5f3ff] flex items-center justify-center text-[#8b5cf6]">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119.993zM8.25 10.5a3.75 3.75 0 117.5 0v-4.5"/></svg>
+                                </div>
+                                <h3 class="font-bold text-gray-900"><?php echo e(__('Ringkasan Pesanan')); ?></h3>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#f5f3ff] text-[#8b5cf6]">
+                                <?php echo e($items->sum('qty')); ?> <?php echo e(__('Item')); ?>
+
+                            </span>
+                        </div>
+
+                        
+                        <div class="space-y-3.5 max-h-72 overflow-y-auto pr-1">
+                            <?php $__currentLoopData = $items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                 <div class="flex items-center gap-3">
-                                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-b from-[#8c52a5] to-[#6e3787] p-1.5 shrink-0 overflow-hidden">
-                                        <img src="<?php echo e(asset('images/landing/' . $item['img'])); ?>" alt="<?php echo e($item['name']); ?>"
-                                             class="w-full h-full object-contain"/>
+                                    <div class="w-14 h-14 rounded-2xl bg-[#fffaf2] border border-pink-100/60 overflow-hidden flex items-center justify-center shrink-0">
+                                        <?php if(!empty($item['img'])): ?>
+                                            <img src="<?php echo e($item['img']); ?>" alt="<?php echo e($item['name']); ?>" class="w-full h-full object-cover">
+                                        <?php else: ?>
+                                            <svg class="w-7 h-7 text-pink-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9H3a9 9 0 009 9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a4.5 4.5 0 00-4.5 4.5c0 2.485 4.5 6.75 4.5 6.75s4.5-4.265 4.5-6.75A4.5 4.5 0 0012 3z"/></svg>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <p class="text-sm font-bold text-[#3d1f48] truncate"><?php echo e($item['name']); ?></p>
-                                        <p class="text-xs text-[#8b5cf6]"><?php echo e($item['tag']); ?></p>
-                                        <p class="text-sm font-bold text-[#6d2857]">Rp <?php echo e(number_format($item['price'], 0, ',', '.')); ?></p>
+                                        <h4 class="text-xs sm:text-sm font-bold text-gray-800 truncate" title="<?php echo e($item['name']); ?>"><?php echo e($item['name']); ?></h4>
+                                        <p class="text-xs text-gray-400 mt-0.5">
+                                            <?php echo e($item['qty']); ?> × <?php echo app(\App\Support\CurrencyFormatter::class)->format($item['price']); ?>
+                                        </p>
                                     </div>
-                                    <div class="flex items-center border border-[#d9c7ee] rounded-full overflow-hidden bg-white shrink-0">
-                                        <span class="w-7 h-7 inline-flex items-center justify-center text-xs font-bold text-[#6d2857] border-r border-[#d9c7ee]"><?php echo e($item['qty']); ?></span>
+                                    <div class="text-xs sm:text-sm font-extrabold text-gray-900 tabular-nums shrink-0">
+                                        <?php echo app(\App\Support\CurrencyFormatter::class)->format($item['price'] * $item['qty']); ?>
                                     </div>
                                 </div>
                             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                         </div>
-                    <?php endif; ?>
 
-                    
-                    <div class="space-y-2 border-t border-[#ecdfff] pt-4 mb-4">
-                        <div class="flex justify-between text-sm text-gray-600">
-                            <span>Subtotal (<?php echo e(array_sum(array_column($cart, 'qty'))); ?> items)</span>
-                            <span class="font-bold text-[#6d2857]">Rp <?php echo e(number_format($subtotal, 0, ',', '.')); ?></span>
+                        
+                        <?php if($catatan): ?>
+                            <div class="mt-4 p-3 rounded-2xl bg-[#fffaf2] border border-pink-100/70">
+                                <div class="flex items-center gap-1.5 text-xs font-bold text-[#8b5cf6] mb-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                                    <span><?php echo e(__('Catatan Pesanan:')); ?></span>
+                                </div>
+                                <p class="text-xs text-gray-600 italic leading-relaxed">
+                                    "<?php echo e($catatan); ?>"
+                                </p>
+                            </div>
+                        <?php endif; ?>
+
+                        
+                        <div class="mt-6 pt-5 border-t border-gray-100 space-y-3 text-sm">
+                            <div class="flex justify-between items-center text-gray-600">
+                                <span><?php echo e(__('Subtotal Produk')); ?></span>
+                                <span class="font-bold text-gray-800 tabular-nums"><?php echo app(\App\Support\CurrencyFormatter::class)->format($subtotal); ?></span>
+                            </div>
+                            <div class="flex justify-between items-center text-gray-600">
+                                <span><?php echo e(__('Biaya GoSend')); ?></span>
+                                <span id="sidebar-ongkir" class="text-right font-bold text-amber-600"><?php echo e(__('Dibayar terpisah')); ?></span>
+                            </div>                            <div class="flex justify-between items-center text-gray-600 text-xs">
+                                <span class="text-gray-400"><?php echo e(__('Diskon Promo')); ?></span>
+                                <span class="font-semibold text-emerald-600">- Rp 0</span>
+                            </div>
                         </div>
-                        <div class="flex justify-between text-sm text-gray-600">
-                            <span>Ongkos Kirim</span>
-                            <span id="ongkir-display" class="font-bold text-[#6d2857]">Rp <?php echo e(number_format($ongkir, 0, ',', '.')); ?></span>
-                        </div>
-                    </div>
 
-                    <div class="w-full rounded-2xl bg-[#ede9fe] px-5 py-4 flex items-center justify-between mb-5">
-                        <span class="text-sm font-extrabold text-[#6d2857]">Total Pembayaran</span>
-                        <span id="grand-total-display" class="text-xl sm:text-2xl font-extrabold text-[#6d2857] tabular-nums">
-                            Rp <?php echo e(number_format($total, 0, ',', '.')); ?>
-
-                        </span>
-                    </div>
-
-                    
-                    <div class="mb-5">
-                        <label class="text-xs font-bold text-[#6d2857] flex items-center gap-1.5 mb-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
-                            </svg>
-                            Catatan Pesanan <span class="text-[#a18bb5] font-normal">(Opsional)</span>
-                        </label>
-                        <textarea rows="3" placeholder="Tulis catatan untuk pesanan ini..."
-                                  class="w-full px-4 py-3 rounded-2xl bg-white border border-[#e8dff5] text-sm text-[#2d1532] placeholder:text-[#b3a7c2]
-                                         focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40 focus:border-[#8b5cf6] transition-all resize-none"></textarea>
-                    </div>
-
-                    
-                    <div class="flex items-center gap-3 rounded-2xl bg-[#f8f0ff] border border-[#e8dff5] px-4 py-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#6d2857] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-                        </svg>
-                        <div>
-                            <p class="text-xs font-extrabold text-[#6d2857]">Transaksi aman & terpercaya</p>
-                            <p class="text-[11px] text-[#8b7aa0]">Data Anda akan kami jaga kerahasiaannya.</p>
+                        
+                        <div class="mt-5 pt-4 border-t-2 border-dashed border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="block text-xs font-bold uppercase tracking-wider text-gray-400"><?php echo e(__('Dibayar via Midtrans')); ?></span>
+                                <span class="text-[11px] text-gray-400"><?php echo e(__('Ongkir GoSend dibayar terpisah')); ?></span>
+                            </div>
+                            <div id="sidebar-total" class="text-xl sm:text-2xl font-black text-[#8b5cf6] tabular-nums">
+                                <?php echo app(\App\Support\CurrencyFormatter::class)->format($total); ?>
+                            </div>
                         </div>
                     </div>
 
-                </div>
+                    
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-pink-100/70 space-y-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-800"><?php echo e(__('Jaminan Bunga Segar & Indah')); ?></h4>
+                                <p class="text-[11px] text-gray-400"><?php echo e(__('Dirangkai dengan teliti dan penuh cinta oleh florist ahli.')); ?></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-[#f5f3ff] text-[#8b5cf6] flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-[#8b5cf6]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-800"><?php echo e(__('Pembayaran 100% Aman')); ?></h4>
+                                <p class="text-[11px] text-gray-400"><?php echo e(__('Didukung gateway terenkripsi Midtrans yang berlisensi BI.')); ?></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-800"><?php echo e(__('Layanan Pelanggan yang Ramah')); ?></h4>
+                                <p class="text-[11px] text-gray-400"><?php echo e(__('Hubungi kami kapan saja jika membutuhkan konfirmasi khusus.')); ?></p>
+                            </div>
+                        </div>
+                    </div>
 
-            </aside>
+                </aside>
 
-        </div>
-    </section>
+            </div>
 
+        <?php endif; ?>
+
+    </main>
+
+    
     <?php if (isset($component)) { $__componentOriginal8a8716efb3c62a45938aca52e78e0322 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal8a8716efb3c62a45938aca52e78e0322 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.footer','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -483,85 +824,444 @@
 <?php unset($__componentOriginal8a8716efb3c62a45938aca52e78e0322); ?>
 <?php endif; ?>
 
+    
     <script>
-        // ── Step navigation ──────────────────────────────────────────
-        var currentStep = 1;
+        const checkoutUrl     = <?php echo json_encode(route('checkout.store'), 15, 512) ?>;
+        const costUrl         = <?php echo json_encode(route('shipping.cost'), 15, 512) ?>;
+        const subtotal        = <?php echo json_encode((int) $subtotal, 15, 512) ?>;
+        const csrfToken       = document.querySelector('meta[name="csrf-token"]').content;
 
-        function goToStep(n) {
-            // Panels
-            document.querySelectorAll('.panel').forEach(function(p) {
-                p.classList.toggle('active', parseInt(p.dataset.panel) === n);
-            });
+        // State
+        let currentOngkir     = 0;          // ongkir yang dipilih (Rp)
+        let selectedService   = '';          // nama layanan kurir (mis. "JNE REG")
 
-            // Step indicators
-            document.querySelectorAll('.step-item').forEach(function(el) {
-                var s = parseInt(el.dataset.for);
-                el.classList.remove('step-active', 'step-done', 'step-inactive');
-                if (s < n)       el.classList.add('step-done');
-                else if (s === n) el.classList.add('step-active');
-                else             el.classList.add('step-inactive');
-            });
-
-            // Step lines
-            document.querySelectorAll('.step-line').forEach(function(el) {
-                var l = parseInt(el.dataset.line);
-                el.classList.toggle('step-line-done', l < n);
-            });
-
-            currentStep = n;
+        function formatIDR(amount) {
+            return 'Rp ' + Number(amount).toLocaleString('id-ID');
         }
 
-        document.getElementById('btn-to-step2').addEventListener('click', function() { goToStep(2); });
-        document.getElementById('btn-to-step1').addEventListener('click', function() { goToStep(1); });
-        document.getElementById('btn-to-step3').addEventListener('click', function() { goToStep(3); });
-        document.getElementById('btn-to-step2-back').addEventListener('click', function() { goToStep(2); });
+        // ── Stepper ───────────────────────────────────────────────────────────
+        function showPanel(step) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            const activePanel = document.querySelector(`.panel[data-panel="${step}"]`);
+            if (activePanel) activePanel.classList.add('active');
 
-        // ── Shipping selection ───────────────────────────────────────
-        var ongkirBase = <?php echo e($subtotal); ?>;
+            const conn       = document.getElementById('step-connector');
+            const badge1     = document.getElementById('badge-step-1');
+            const badge1Text = document.getElementById('badge-step-1-text');
+            const badge1Icon = document.getElementById('badge-step-1-icon');
+            const badge2     = document.getElementById('badge-step-2');
+            const labelStep2 = document.getElementById('label-step-2');
+            const titleStep2 = document.getElementById('title-step-2');
 
-        document.querySelectorAll('.ship-card').forEach(function(card) {
-            card.addEventListener('click', function() {
-                document.querySelectorAll('.ship-card').forEach(function(c) {
-                    c.classList.remove('selected');
-                    c.classList.remove('border-[#c4b5fd]', 'bg-[#efe4ff]');
-                    c.classList.add('border-[#e8dff5]', 'bg-white/70');
-                    var dot = c.querySelector('.ship-dot span');
-                    if (dot) { dot.style.background = 'transparent'; }
+            if (step === 1) {
+                conn.style.width = '0%';
+                badge1.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#8b5cf6] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-pink-500/30 transition-all shrink-0';
+                badge1Text.classList.remove('hidden');
+                badge1Icon.classList.add('hidden');
+                badge2.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-100 text-gray-400 border border-gray-200 flex items-center justify-center font-bold text-sm transition-all shrink-0';
+                labelStep2.className = 'text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400';
+                titleStep2.className = 'text-xs sm:text-sm font-semibold text-gray-500';
+            } else if (step === 2) {
+                conn.style.width = '100%';
+                badge1.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-emerald-500/20 transition-all shrink-0';
+                badge1Text.classList.add('hidden');
+                badge1Icon.classList.remove('hidden');
+                badge2.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#8b5cf6] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-pink-500/30 transition-all shrink-0';
+                labelStep2.className = 'text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#8b5cf6]';
+                titleStep2.className = 'text-xs sm:text-sm font-bold text-gray-900';
+                updateReviewBox();
+            }
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        // ── Fetch Ongkir (RajaOngkir / Komerce) ───────────────────────────────
+        async function fetchOngkir() {
+            const kodepos  = (document.getElementById('inp-kodepos')?.value || '').trim();
+            const kota     = (document.getElementById('inp-kota-text')?.value || '').trim();
+            const provinsi = (document.getElementById('inp-provinsi-text')?.value || '').trim();
+
+            // Belum ada alamat terpilih — tunggu sampai alamat dipilih, jangan tampilkan error
+            if (!kodepos && !kota) {
+                return;
+            }
+
+            const courier  = document.querySelector('input[name="kurir_provider"]:checked')?.value || 'jne';
+            const loading  = document.getElementById('ongkir-loading');
+            const results  = document.getElementById('ongkir-results');
+            const errBox   = document.getElementById('ongkir-error');
+
+            loading.classList.remove('hidden');
+            results.innerHTML = '';
+            errBox.classList.add('hidden');
+            resetOngkir();
+
+            try {
+                const res  = await fetch(costUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept':       'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: JSON.stringify({ kode_pos: kodepos, kota, provinsi, weight: 1000, courier }),
                 });
-                card.classList.add('selected');
-                card.classList.remove('border-[#e8dff5]', 'bg-white/70');
-                card.classList.add('border-[#c4b5fd]', 'bg-[#efe4ff]');
-                var dot = card.querySelector('.ship-dot span');
-                if (dot) { dot.style.background = '#6d2857'; }
-                card.querySelector('input[type=radio]').checked = true;
+                const data = await res.json();
 
-                var price = parseInt(card.dataset.price) || 0;
-                var label = price === 0 ? 'Gratis' : 'Rp ' + price.toLocaleString('id-ID');
-                document.getElementById('ongkir-display').textContent = label;
-                document.getElementById('grand-total-display').textContent =
-                    'Rp ' + (ongkirBase + price).toLocaleString('id-ID');
+                loading.classList.add('hidden');
+
+                if (!Array.isArray(data) || !data.length) {
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                // data = array layanan kurir: { name, code, service, description, cost, etd }
+                data.forEach(service => {
+                    const cost      = service.cost ?? 0;
+                    const etd       = String(service.etd ?? '-').replace(/day/i, 'hari');
+                    const label     = (service.code ? service.code.toUpperCase() : 'KURIR') + ' ' + service.service;
+                    const serviceId = (service.code || 'kurir') + '_' + service.service;
+
+                    const card = document.createElement('label');
+                    card.className = 'ongkir-card flex items-center justify-between p-3 rounded-xl border-2 border-gray-100 cursor-pointer';
+                    card.innerHTML = `
+                        <input type="radio" name="ongkir_service" value="${serviceId}"
+                               data-cost="${cost}" data-service="${label}"
+                               class="sr-only ongkir-radio">
+                        <div>
+                            <p class="text-xs font-bold text-gray-800">${label}</p>
+                            <p class="text-[11px] text-gray-400">${service.description || ''} · Estimasi ${etd}</p>
+                        </div>
+                        <span class="text-sm font-extrabold text-[#8b5cf6] tabular-nums">${formatIDR(cost)}</span>
+                    `;
+                    results.appendChild(card);
+
+                    const radio = card.querySelector('input');
+                    radio.addEventListener('change', function () {
+                        results.querySelectorAll('.ongkir-card').forEach(c => c.classList.remove('is-selected'));
+                        card.classList.add('is-selected');
+                        selectOngkirService(Number(this.dataset.cost), this.dataset.service);
+                    });
+
+                    // auto-pilih yang pertama
+                    if (results.querySelectorAll('.ongkir-radio').length === 1) {
+                        radio.checked = true;
+                        card.classList.add('is-selected');
+                        selectOngkirService(cost, label);
+                    }
+                });
+
+            } catch (e) {
+                loading.classList.add('hidden');
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        function selectOngkirService(cost, serviceName) {
+            currentOngkir   = cost;
+            selectedService = serviceName;
+            updateSidebarOngkir();
+        }
+
+        function resetOngkir() {
+            currentOngkir   = 0;
+            selectedService = '';
+            updateSidebarOngkir();
+        }
+
+        function updateSidebarOngkir() {
+            const el = document.getElementById('sidebar-ongkir');
+            if (currentOngkir > 0) {
+                el.innerHTML = `<span class="text-[#8b5cf6] font-bold">${formatIDR(currentOngkir)}</span>`;
+            } else {
+                const shipVal = document.querySelector('input[name="shipping"]:checked')?.value;
+                if (shipVal === 'pickup') {
+                    el.innerHTML = '<span class="text-emerald-600 font-bold"><?php echo e(__("Gratis (Ambil di Toko)")); ?></span>';
+                } else if (shipVal === 'delivery') {
+                    el.innerHTML = '<span class="text-amber-600 font-bold"><?php echo e(__("Dibayar terpisah ke GoSend")); ?></span>';
+                } else {
+                    el.textContent = '-';
+                }
+            }
+            const totalEl = document.getElementById('sidebar-total');
+            if (totalEl) totalEl.textContent = formatIDR(subtotal + currentOngkir);
+            const btnPayText = document.getElementById('btn-pay-text');
+            if (btnPayText) btnPayText.textContent = '<?php echo e(__("Bayar Sekarang")); ?> (' + formatIDR(subtotal + currentOngkir) + ')';
+        }
+
+        function hideKurirSection() {
+            document.getElementById('kurir-section').classList.add('hidden');
+            document.getElementById('ongkir-results').innerHTML = '';
+        }
+
+        function showKurirSection() {
+            document.getElementById('kurir-section').classList.remove('hidden');
+        }
+
+        // ── Kurir provider change ─────────────────────────────────────────────
+        // Gaya pill aktif diatur oleh CSS (:checked) — cukup muat ulang ongkir.
+        document.querySelectorAll('.kurir-radio').forEach(radio => {
+            radio.addEventListener('change', () => fetchOngkir());
+        });
+
+        // ── Shipping method change ────────────────────────────────────────────
+        function updateShippingMethod(value) {
+            const pickupCard = document.getElementById('pickup-store-card');
+
+            if (value === 'pickup') {
+                currentOngkir = 0;
+                hideKurirSection();
+                if (pickupCard) {
+                    pickupCard.classList.remove('hidden');
+                    pickupCard.style.opacity    = '0';
+                    pickupCard.style.transform  = 'translateY(-8px)';
+                    pickupCard.style.transition = 'opacity .3s, transform .3s';
+                    requestAnimationFrame(() => {
+                        pickupCard.style.opacity   = '1';
+                        pickupCard.style.transform = 'translateY(0)';
+                    });
+                }
+            } else if (value === 'delivery') {
+                currentOngkir = 0;
+                hideKurirSection();
+                if (pickupCard) pickupCard.classList.add('hidden');
+            } else if (value === 'kurir') {
+                if (pickupCard) pickupCard.classList.add('hidden');
+                showKurirSection();
+                fetchOngkir();
+            }
+            updateSidebarOngkir();
+        }
+
+        document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+            radio.addEventListener('change', function () {
+                updateShippingMethod(this.value);
             });
         });
 
-        // ── Payment method selection ─────────────────────────────────
-        document.querySelectorAll('.pay-method').forEach(function(card) {
-            card.addEventListener('click', function() {
-                document.querySelectorAll('.pay-method').forEach(function(c) {
-                    c.classList.remove('selected', 'border-[#c4b5fd]', 'bg-[#f8f0ff]');
-                    c.classList.add('border-[#e8dff5]', 'bg-white/70');
-                    var dot = c.querySelector('.pay-dot span');
-                    if (dot) { dot.style.background = 'transparent'; }
+        // init
+        const checkedShipping = document.querySelector('input[name="shipping"]:checked');
+        if (checkedShipping) updateShippingMethod(checkedShipping.value);
+
+        // ── Saved Addresses (bersumber dari alamat halaman Akun) ──────────────
+        function applySavedAddress(card) {
+            document.getElementById('inp-name').value          = card.dataset.nama     || '';
+            document.getElementById('inp-phone').value         = card.dataset.phone    || '';
+            document.getElementById('inp-address').value       = card.dataset.alamat   || '';
+            document.getElementById('inp-kodepos').value       = card.dataset.kodepos  || '';
+            document.getElementById('inp-provinsi-text').value = card.dataset.provinsi || '';
+            document.getElementById('inp-kota-text').value     = card.dataset.kota     || '';
+
+            clearValidationErrors();
+            updateReviewBox();
+
+            // Muat ulang ongkir bila metode kurir sedang aktif
+            if (document.querySelector('input[name="shipping"]:checked')?.value === 'kurir') {
+                showKurirSection();
+                fetchOngkir();
+            }
+        }
+
+        const savedCards = document.querySelectorAll('.saved-addr-card');
+        savedCards.forEach(card => {
+            card.addEventListener('click', function () {
+                savedCards.forEach(c => {
+                    c.classList.remove('border-[#8b5cf6]', 'bg-pink-50/40', 'selected-address');
+                    c.classList.add('bg-white');
+                    const ind = c.querySelector('.addr-indicator');
+                    if (ind) {
+                        ind.className = 'addr-indicator w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0';
+                        const dot = ind.querySelector('span');
+                        if (dot) dot.classList.add('hidden');
+                    }
                 });
-                card.classList.add('selected');
-                card.classList.remove('border-[#e8dff5]', 'bg-white/70');
-                card.classList.add('border-[#c4b5fd]', 'bg-[#f8f0ff]');
-                var dot = card.querySelector('.pay-dot span');
-                if (dot) { dot.style.background = '#6d2857'; }
-                card.querySelector('input[type=radio]').checked = true;
+
+                this.classList.add('border-[#8b5cf6]', 'bg-pink-50/40', 'selected-address');
+                this.classList.remove('bg-white');
+                const activeInd = this.querySelector('.addr-indicator');
+                if (activeInd) {
+                    activeInd.className = 'addr-indicator w-4 h-4 rounded-full border-2 border-[#8b5cf6] bg-[#8b5cf6] flex items-center justify-center shrink-0';
+                    const activeDot = activeInd.querySelector('span');
+                    if (activeDot) activeDot.classList.remove('hidden');
+                }
+
+                applySavedAddress(this);
             });
         });
+
+        // ── Review box ────────────────────────────────────────────────────────
+        function updateReviewBox() {
+            const name    = (document.getElementById('inp-name')?.value || '').trim();
+            const phone   = (document.getElementById('inp-phone')?.value || '').trim();
+            const addr    = (document.getElementById('inp-address')?.value || '').trim();
+            const kodepos = (document.getElementById('inp-kodepos')?.value || '').trim();
+            const kota    = (document.getElementById('inp-kota-text')?.value || '').trim();
+            const prov    = (document.getElementById('inp-provinsi-text')?.value || '').trim();
+            const shipVal = document.querySelector('input[name="shipping"]:checked')?.value;
+
+            document.getElementById('review-recipient').textContent = name + ' (' + phone + ')';
+            document.getElementById('review-address').textContent   = addr + ', ' + kota + ', ' + prov + (kodepos ? ' ' + kodepos : '');
+
+            let shipLabel = '';
+            if (shipVal === 'pickup')    shipLabel = '<?php echo e(__("Ambil Sendiri di Toko (Gratis)")); ?>';
+            else if (shipVal === 'delivery') shipLabel = '<?php echo e(__("GoSend Instant Delivery (dibayar terpisah ke GoSend)")); ?>';
+            else if (shipVal === 'kurir' && selectedService) shipLabel = selectedService + ' — ' + formatIDR(currentOngkir);
+            else shipLabel = '<?php echo e(__("Kurir — belum dipilih")); ?>';
+            document.getElementById('review-shipping').textContent = shipLabel;
+        }
+
+        // ── Validation ────────────────────────────────────────────────────────
+        function clearValidationErrors() {
+            ['name','phone','address','provinsi-text','kota-text'].forEach(field => {
+                const inp = document.getElementById('inp-' + field);
+                const err = document.getElementById('err-' + field);
+                if (inp) inp.classList.remove('field-error-border');
+                if (err) err.classList.add('hidden');
+            });
+            const alertBox = document.getElementById('alert-box');
+            if (alertBox) alertBox.classList.add('hidden');
+        }
+
+        document.getElementById('btn-to-step2').addEventListener('click', function () {
+            clearValidationErrors();
+
+            // Alamat pengiriman wajib berasal dari alamat tersimpan di halaman Akun
+            const anyAddressCard = document.querySelectorAll('.saved-addr-card').length > 0;
+            const selectedAddressCard = document.querySelector('.saved-addr-card.selected-address');
+            if (!anyAddressCard) {
+                showAlert('<?php echo e(__("Belum ada alamat tersimpan. Silakan tambahkan alamat di halaman Akun Saya terlebih dahulu.")); ?>', 'error');
+                return;
+            }
+            if (!selectedAddressCard) {
+                showAlert('<?php echo e(__("Silakan pilih salah satu alamat tersimpan.")); ?>', 'error');
+                return;
+            }
+
+            // Validasi: jika kurir, harus sudah pilih layanan
+            const shipVal = document.querySelector('input[name="shipping"]:checked')?.value;
+            if (shipVal === 'kurir' && !selectedService) {
+                showAlert('<?php echo e(__("Silakan pilih layanan kurir terlebih dahulu pada bagian Pengiriman via Kurir.")); ?>', 'error');
+                return;
+            }
+
+            showPanel(2);
+        });
+
+        // ── Alert Banner ──────────────────────────────────────────────────────
+        function showAlert(msg, type = 'error') {
+            const box      = document.getElementById('alert-box');
+            const iconErr  = document.getElementById('alert-icon-error');
+            const iconSucc = document.getElementById('alert-icon-success');
+            const text     = document.getElementById('alert-text');
+
+            box.className = type === 'error'
+                ? 'rounded-2xl p-4 border border-red-200 bg-red-50 text-red-700 text-sm flex items-start gap-3 transition-all'
+                : 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm flex items-start gap-3 transition-all';
+
+            iconErr.classList.toggle('hidden',  type !== 'error');
+            iconSucc.classList.toggle('hidden', type !== 'success');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        ['inp-name','inp-phone','inp-address','inp-provinsi-text','inp-kota-text'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => {
+                    el.classList.remove('field-error-border');
+                    const err = document.getElementById(id.replace('inp-', 'err-'));
+                    if (err) err.classList.add('hidden');
+                });
+            }
+        });
+
+        // ── Submit Checkout ───────────────────────────────────────────────────
+        document.getElementById('btn-pay').addEventListener('click', async function () {
+            const btn      = this;
+            const btnText  = document.getElementById('btn-pay-text');
+            const spinner  = document.getElementById('btn-pay-spinner');
+
+            const name          = (document.getElementById('inp-name')?.value || '').trim();
+            const phone         = (document.getElementById('inp-phone')?.value || '').trim();
+            const addr          = (document.getElementById('inp-address')?.value || '').trim();
+            const prov          = (document.getElementById('inp-provinsi-text')?.value || '').trim();
+            const kota          = (document.getElementById('inp-kota-text')?.value || '').trim();
+            const kodepos       = (document.getElementById('inp-kodepos')?.value || '').trim();
+            const note          = (document.getElementById('inp-note')?.value || '').trim();
+            const shipping      = document.querySelector('input[name="shipping"]:checked')?.value || 'delivery';
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || 'qris';
+
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            btnText.textContent = '<?php echo e(__("Memproses Pesanan...")); ?>';
+
+            try {
+                const response = await fetch(checkoutUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type':     'application/json',
+                        'Accept':           'application/json',
+                        'X-CSRF-TOKEN':     csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: JSON.stringify({
+                        nama:            name,
+                        no_hp:           phone,
+                        alamat:          addr,
+                        provinsi:        prov,
+                        kota:            kota,
+                        kode_pos:        kodepos,
+                        catatan:         note,
+                        shipping:        shipping,
+                        ongkir:          currentOngkir,
+                        kurir_service:   selectedService,
+                        payment_method:  paymentMethod,
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    const validationErrors = data.errors
+                        ? Object.values(data.errors).flat().join(' ')
+                        : data.error;
+                    throw new Error(validationErrors || '<?php echo e(__("Gagal memproses pesanan. Silakan periksa kembali data Anda.")); ?>');
+                }
+
+                if (data.snap_token && typeof window.snap !== 'undefined') {
+                    window.snap.pay(data.snap_token, {
+                        onSuccess:  () => { window.location.href = data.redirect_url; },
+                        onPending:  () => { window.location.href = data.redirect_url; },
+                        onError:    () => {
+                            showAlert('<?php echo e(__("Pembayaran gagal atau dibatalkan. Silakan pilih metode lain atau ulangi pembayaran.")); ?>', 'error');
+                            btn.disabled = false;
+                            spinner.classList.add('hidden');
+                            btnText.textContent = '<?php echo e(__("Coba Lagi")); ?>';
+                        },
+                        onClose: () => {
+                            showAlert('<?php echo e(__("Jendela pembayaran ditutup sebelum transaksi selesai.")); ?>', 'error');
+                            btn.disabled = false;
+                            spinner.classList.add('hidden');
+                            btnText.textContent = '<?php echo e(__("Bayar Sekarang")); ?>';
+                        }
+                    });
+                } else {
+                    window.location.href = data.redirect_url;
+                }
+
+            } catch (err) {
+                showAlert(err.message || '<?php echo e(__("Terjadi gangguan saat memproses pembayaran.")); ?>', 'error');
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+                btnText.textContent = '<?php echo e(__("Bayar Sekarang")); ?>';
+            }
+        });
+
+        // ── Boot ──────────────────────────────────────────────────────────────
+        // Auto-isi alamat utama (default) saat halaman dimuat
+        const defaultCard = document.querySelector('.saved-addr-card.selected-address');
+        if (defaultCard) applySavedAddress(defaultCard);
     </script>
-
 </body>
 </html>
 <?php /**PATH C:\laragon\www\giftifybloom\resources\views\user\checkout.blade.php ENDPATH**/ ?>

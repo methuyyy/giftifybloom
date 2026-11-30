@@ -10,15 +10,19 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        if (! app()->environment('local')) {
+            return;
+        }
+
+        User::firstOrCreate(
             ['email' => 'admin@giftifybloom.com'],
             [
-                'username'     => 'admin',
-                'nama'         => 'Administrator',
-                'password'     => Hash::make('admin123'),
-                'role'         => 'admin',
-                'no_hp'        => null,
-                'is_verified'  => true,
+                'username' => 'admin',
+                'nama' => 'Administrator',
+                'password' => Hash::make('admin123'),
+                'role' => 'admin',
+                'no_hp' => null,
+                'is_verified' => true,
                 'galeri_buket' => null,
             ]
         );

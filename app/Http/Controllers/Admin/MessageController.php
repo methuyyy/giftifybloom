@@ -22,6 +22,7 @@ class MessageController extends Controller
     public function show(ContactMessage $message)
     {
         $message->update(['is_read' => true]);
+
         return view('admin.messages.show', compact('message'));
     }
 
@@ -32,9 +33,9 @@ class MessageController extends Controller
         ]);
 
         $message->update([
-            'reply'       => $request->reply,
-            'replied_at'  => now(),
-            'replied_by'  => Auth::id(),
+            'reply' => $request->reply,
+            'replied_at' => now(),
+            'replied_by' => Auth::id(),
         ]);
 
         return redirect()->route('admin.messages.show', $message)
@@ -44,6 +45,7 @@ class MessageController extends Controller
     public function destroy(ContactMessage $message)
     {
         $message->delete();
+
         return redirect()->route('admin.messages')->with('success', 'Pesan dihapus.');
     }
 }

@@ -13,6 +13,25 @@ return new class extends Migration
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            $table->foreignId('product_id')
+                ->constrained('products')
+                ->cascadeOnDelete();
+
+            $table->foreignId('order_id')
+                ->nullable()
+                ->constrained('orders')
+                ->nullOnDelete();
+
+            $table->unsignedTinyInteger('rating');
+            $table->text('komentar')->nullable();
+            $table->string('foto')->nullable();
+            $table->boolean('is_verified')->default(false);
+
             $table->timestamps();
         });
     }

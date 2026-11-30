@@ -1,26 +1,113 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="<?php echo e(str_replace('_', '-', app()->getLocale())); ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Your Bouquet is Ready — Giftify Bloom</title>
+    <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <title><?php echo e(__('Your Bouquet is Ready')); ?> â€” Giftify Bloom</title>
     <?php if(file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot'))): ?>
         <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css', 'resources/js/app.js']); ?>
     <?php else: ?>
         <script src="https://cdn.tailwindcss.com"></script>
     <?php endif; ?>
     <style>
-        @keyframes floatUp {
-            0%   { opacity:0; transform: translateY(30px) scale(0.95); }
-            100% { opacity:1; transform: translateY(0) scale(1); }
+        /* â”€â”€ Animated bg â”€â”€ */
+        @keyframes bgShift {
+            0%,100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
         }
-        .animate-float-up { animation: floatUp 0.7s ease forwards; }
-        .animate-float-up-delay { animation: floatUp 0.7s ease 0.2s forwards; opacity:0; }
-        .animate-float-up-delay2 { animation: floatUp 0.7s ease 0.4s forwards; opacity:0; }
+        #preview-body {
+            min-height: 100vh;
+            transition: background .6s;
+        }
+        #preview-body.animated-theme {
+            background-size: 300% 300% !important;
+            animation: bgShift 7s ease infinite;
+        }
+
+        /* â”€â”€ Float-up animations â”€â”€ */
+        @keyframes floatUp {
+            from { opacity:0; transform:translateY(24px) scale(.97); }
+            to   { opacity:1; transform:translateY(0) scale(1); }
+        }
+        .a1 { animation: floatUp .6s ease both; }
+        .a2 { animation: floatUp .6s .12s ease both; }
+        .a3 { animation: floatUp .6s .26s ease both; }
+        .a4 { animation: floatUp .6s .40s ease both; }
+
+        /* â”€â”€ Bouquet scene â”€â”€ */
+        /*
+         * Scene is a single absolutely-positioned canvas.
+         * Total canvas: 480 Ã— 520 px (scaled on mobile).
+         *
+         * Layout from reference image:
+         *   â€¢ Greenery: large fan of leaves arching across the top half
+         *     â€” multiple overlapping leaves radiating from a low centre point
+         *   â€¢ Flowers: arc along the bottom of the greenery layer
+         *     â€” slightly raised centre flower, rest fan out left/right
+         *   â€¢ Card:    partially peeking from beneath the bouquet
+         */
+        #bouquet-scene {
+            position: relative;
+            width: 480px;
+            height: 520px;
+            /* Scale down on small screens */
+            transform-origin: top center;
+        }
+        @media (max-width: 520px) {
+            #bouquet-scene { transform: scale(.72); margin-bottom: -150px; }
+        }
+        @media (min-width: 521px) and (max-width: 640px) {
+            #bouquet-scene { transform: scale(.84); margin-bottom: -80px; }
+        }
+
+        #bouquet-scene img {
+            position: absolute;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        /* â”€â”€ Card â”€â”€ */
+        #card-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            z-index: 30;
+            filter: drop-shadow(0 18px 36px rgba(0,0,0,.22));
+        }
+        #card-inner {
+            width: 100%;
+            border-radius: 14px;
+            padding: 16px 18px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: linear-gradient(135deg,#fce4ec,#f8bbd0);
+            color: #880e4f;
+            border: 4px solid rgba(255,255,255,.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Corner brackets (watercolor style) */
+        .corner { position:absolute; width:12px; height:12px; opacity:.4; display:none; }
+        .c-tl { top:7px;    left:7px;    border-top:2px solid currentColor; border-left:2px solid currentColor; }
+        .c-tr { top:7px;    right:7px;   border-top:2px solid currentColor; border-right:2px solid currentColor; }
+        .c-bl { bottom:7px; left:7px;    border-bottom:2px solid currentColor; border-left:2px solid currentColor; }
+        .c-br { bottom:7px; right:7px;   border-bottom:2px solid currentColor; border-right:2px solid currentColor; }
+
+        #card-to-label { font-family:'Brush Script MT',cursive; font-size:1rem; opacity:.7; }
+        #card-to-name  { font-size:.8rem; font-weight:600; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        #card-msg      { font-size:.68rem; line-height:1.45; opacity:.72; text-align:center; white-space:pre-wrap; word-break:break-word; min-height:28px; max-height:60px; overflow:hidden; margin:3px 0; }
+        #card-from     { font-family:'Brush Script MT',cursive; font-size:.95rem; text-align:right; opacity:.72; }
     </style>
 </head>
-<body class="bg-gradient-to-b from-[#f0e9ff] via-[#f5eeff] to-[#ede4ff]
-             antialiased min-h-screen w-full overflow-x-hidden">
+
+<body id="preview-body"
+      class="antialiased w-full overflow-x-hidden"
+      style="background:#4dd0e1;">
 
     <?php if (isset($component)) { $__componentOriginala591787d01fe92c5706972626cdf7231 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginala591787d01fe92c5706972626cdf7231 = $attributes; } ?>
@@ -42,83 +129,60 @@
 <?php $component = $__componentOriginala591787d01fe92c5706972626cdf7231; ?>
 <?php unset($__componentOriginala591787d01fe92c5706972626cdf7231); ?>
 <?php endif; ?>
+    <div class="mt-[74px]"></div>
 
-    <div class="mt-40">
-</div>
-
-    <section class="w-full py-10 sm:py-14 lg:py-20">
-        <div class="w-full max-w-lg mx-auto px-4 flex flex-col items-center text-center gap-6">
+    <section class="w-full py-6 sm:py-10">
+        <div class="w-full flex flex-col items-center text-center px-4 gap-6 sm:gap-8">
 
             
-            <div class="animate-float-up">
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#6d2857]"
+            <div class="a1">
+                <h1 id="page-title"
+                    class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white drop-shadow"
                     style="font-family:'Brush Script MT','Segoe Script',cursive; font-style:italic;">
-                    Your Bouquet is Ready
+                    <?php echo e(__('Your Bouquet is Ready!')); ?>
+
                 </h1>
-                <p class="text-sm sm:text-base text-[#8b7aa0] mt-2 font-medium">
-                    Here's your beautiful creation
+                <p id="page-subtitle" class="text-sm sm:text-base text-white/80 mt-2 font-medium drop-shadow-sm">
+                    <?php echo e(__("Here's your beautiful creation")); ?>
+
                 </p>
             </div>
 
             
-            <div class="animate-float-up-delay">
-                <img src="<?php echo e(asset('images/landing/buket_2.png')); ?>"
-                     alt="Your Bouquet"
-                     id="bouquet-img"
-                     class="w-48 sm:w-56 lg:w-64 h-auto object-contain drop-shadow-xl"/>
-            </div>
-
-            
-            <div class="animate-float-up-delay2 w-full max-w-[300px] sm:max-w-[340px]">
-                <div class="w-full rounded-2xl border-2 border-[#e0d0f0] bg-white
-                            shadow-[0_16px_40px_rgba(109,40,87,0.15)] p-6 sm:p-8
-                            flex flex-col gap-4 text-left">
+            <div class="a2 flex justify-center">
+                <div id="bouquet-scene">
                     
-                    <p class="text-base text-[#6d2857] italic"
-                       style="font-family:'Brush Script MT','Segoe Script',cursive; font-size:20px;">
-                        To <span id="preview-to" class="font-semibold">Someone</span>
-                    </p>
-
                     
-                    <p id="preview-message"
-                       class="text-sm text-[#8b5cf6] leading-relaxed text-center italic min-h-[60px]">
-                        Your message will appear here...
-                    </p>
-
                     
-                    <p id="preview-from"
-                       class="text-right text-[#c08565] italic"
-                       style="font-family:'Brush Script MT','Segoe Script',cursive; font-size:20px;">
-                        My Love
-                    </p>
+                    <div id="card-wrap">
+                        <div id="card-inner">
+                            <div class="corner c-tl" id="c-tl"></div>
+                            <div class="corner c-tr" id="c-tr"></div>
+                            <div class="corner c-bl" id="c-bl"></div>
+                            <div class="corner c-br" id="c-br"></div>
+                            <span id="card-to-label"><?php echo e(__('To:')); ?></span>
+                            <p id="card-to-name">&nbsp;</p>
+                            <p id="card-msg"></p>
+                            <p id="card-from"><?php echo e(__('With love, ...')); ?></p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             
-            <div class="w-full max-w-[340px] border-t border-[#ddd0ee]"></div>
-
-            
-            <div class="w-full max-w-[340px] flex flex-col items-center gap-3">
-                <p class="text-sm text-[#6d2857] font-medium">
-                    Share this link with your special someone
-                </p>
-                <div class="w-full flex items-center gap-2 rounded-full border-2 border-[#d8c8f0]
-                            bg-white px-4 py-2.5 shadow-sm">
-                    <input id="share-link"
-                           type="text"
-                           readonly
+            <div class="a3 w-full max-w-sm flex flex-col items-center gap-3">
+                <p class="text-sm text-white/90 font-medium drop-shadow-sm"><?php echo e(__('Share this link with your special someone')); ?></p>
+                <div class="w-full flex items-center gap-2 rounded-full border-2 border-white/50
+                            bg-white/70 backdrop-blur-sm px-4 py-2.5 shadow-sm">
+                    <input id="share-link" type="text" readonly
                            value="<?php echo e(url('/bouquet/preview')); ?>"
-                           class="flex-1 text-xs text-[#8b7aa0] bg-transparent outline-none truncate cursor-default"/>
-                    <button onclick="copyLink()"
-                            title="Copy link"
+                           class="flex-1 text-xs text-[#6d4c5e] bg-transparent outline-none truncate cursor-default"/>
+                    <button onclick="copyLink()" title="<?php echo e(__('Copy link')); ?>"
                             class="shrink-0 text-[#8b5cf6] hover:text-[#6d2857] transition-colors">
-                        <svg id="icon-copy" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
-                             fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+                        <svg id="icon-copy" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
                         </svg>
-                        <svg id="icon-check" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden text-emerald-500"
-                             fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <svg id="icon-check" class="h-4 w-4 hidden text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
                         </svg>
                     </button>
@@ -126,21 +190,20 @@
             </div>
 
             
-            <div class="flex flex-col sm:flex-row items-center gap-3 w-full max-w-[340px] mt-2">
+            <div class="a4 flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm">
                 <a href="<?php echo e(route('pick.flowers')); ?>"
-                   class="w-full inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full
-                          text-sm font-semibold text-white
-                          bg-[#6d2857] hover:bg-[#8b3a6e]
-                          shadow-[0_8px_20px_rgba(109,40,87,0.30)]
-                          hover:-translate-y-0.5 transition-all duration-200">
-                    Create Another Bouquet
+                   class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
+                          text-sm font-semibold text-white bg-[#8b5cf6] hover:bg-[#7c3aed]
+                          shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:-translate-y-0.5 transition-all">
+                    <?php echo e(__('Create Another Bouquet')); ?>
+
                 </a>
-                <a href="<?php echo e(route('cart')); ?>"
-                   class="w-full inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full
+                <a href="<?php echo e(route('shop')); ?>"
+                   class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
                           text-sm font-semibold text-[#6d2857]
-                          bg-white border-2 border-[#8b5cf6] hover:bg-[#ede9fe]
-                          shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                    Add to Cart 🛒
+                          bg-white/90 border-2 border-white/60 hover:bg-white
+                          shadow-md hover:-translate-y-0.5 transition-all">
+                    <?php echo e(__('Shop Real Flowers')); ?> ðŸŒ¸
                 </a>
             </div>
 
@@ -169,53 +232,262 @@
 <?php endif; ?>
 
     <script>
-        // Retrieve saved selections from sessionStorage / localStorage
-        (function () {
-            const toEl      = document.getElementById('preview-to');
-            const msgEl     = document.getElementById('preview-message');
-            const fromEl    = document.getElementById('preview-from');
-            const imgEl     = document.getElementById('bouquet-img');
+    (function () {
+        var base = window.location.origin;
+        var FP   = base + '/images/pickflower/';
+        var GP   = base + '/images/grocery/';
 
-            // Read from sessionStorage keys set by earlier steps
-            const recipient = sessionStorage.getItem('gb_recipient') || 'Someone';
-            const message   = sessionStorage.getItem('gb_message')   || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis';
-            const sender    = sessionStorage.getItem('gb_sender')    || 'My Love';
-            const flower    = sessionStorage.getItem('gb_flower');
+        var scene = document.getElementById('bouquet-scene');
+        var CX = 240;   // horizontal centre of 480px canvas
 
-            toEl.textContent   = recipient;
-            msgEl.textContent  = message;
-            fromEl.textContent = sender;
+        var flowerMap = {
+            rose:'mawar.png', lily:'lily.png', tulip:'tulip.png',
+            matahari:'matahari.png', anyelir:'anyelir.png',
+            hydrangea:'hydrangea.png', orchid:'orchid.png', daisy:'daisy.png',
+        };
 
-            // Map flower key to image
-            const flowerMap = {
-                'rose':      'mawar.png',
-                'lily':      'lily.png',
-                'tulip':     'buket_6.png',
-                'matahari':  'buket_5.png',
-                'anyelir':   'buket_1.png',
-                'hydrangea': 'buket_2.png',
-                'orchid':    'buket_3.png',
-                'daisy':     'buket_4.png',
-            };
-            if (flower && flowerMap[flower]) {
-                imgEl.src = '<?php echo e(asset("images/landing/")); ?>' + flowerMap[flower];
-            }
-        })();
+        var flower   = sessionStorage.getItem('gb_flower');
+        var flowers  = JSON.parse(sessionStorage.getItem('gb_flowers') || '[]');
+        var greenery = sessionStorage.getItem('gb_greenery') || 'leafy';
+        var arr      = flowers.length ? flowers : (flower ? [flower] : ['rose','lily','daisy']);
 
-        function copyLink() {
-            const input = document.getElementById('share-link');
-            navigator.clipboard.writeText(input.value).then(function () {
-                document.getElementById('icon-copy').classList.add('hidden');
-                document.getElementById('icon-check').classList.remove('hidden');
-                setTimeout(function () {
-                    document.getElementById('icon-copy').classList.remove('hidden');
-                    document.getElementById('icon-check').classList.add('hidden');
-                }, 2000);
-            }).catch(function () {
-                input.select();
-                document.execCommand('copy');
+        /* â”€â”€ Helper â”€â”€ */
+        function place(src, opt) {
+            var img = new Image();
+            img.src = src;
+            var flip = opt.fx ? ' scaleX(-1)' : '';
+            img.style.cssText = [
+                'position:absolute',
+                'width:'  + opt.w + 'px',
+                'height:' + opt.h + 'px',
+                'left:'   + (opt.x - opt.w / 2) + 'px',
+                'top:'    + (opt.y - opt.h / 2) + 'px',
+                'transform:rotate(' + (opt.r || 0) + 'deg)' + flip,
+                'z-index:' + (opt.z || 1),
+                'object-fit:contain',
+                'filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))',
+            ].join(';');
+            scene.insertBefore(img, document.getElementById('card-wrap'));
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         * 1. GREENERY â€” tampak seperti referensi pink:
+         *    - 1 greenery type â†’ 2 tangkai tegak (kiri+kanan, V-shape)
+         *      + 1-2 tangkai rebah di bawah sebagai alas
+         *    - 2+ types  â†’ tetap 2 tegak (dari type berbeda), alas dari type pertama
+         *
+         *    Semua greenery ada di BELAKANG bunga (z 1-5)
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+        var gKeys = greenery.split(',').map(function(k){ return k.trim(); }).filter(Boolean);
+        if (!gKeys.length) gKeys = ['leafy'];
+
+        /*
+         * Posisi daun: anchor di "pangkal" bouquet ~y=295
+         * Kiri tegak : cxâ‰ˆ175, cyâ‰ˆ145, rotate â‰ˆ -15Â° (miring sedikit ke kiri)
+         * Kanan tegak: cxâ‰ˆ305, cyâ‰ˆ145, rotate â‰ˆ  15Â° (mirror)
+         * Alas kiri  : cxâ‰ˆ155, cyâ‰ˆ255, rotate â‰ˆ -40Â° (rebah ke kiri)
+         * Alas kanan : cxâ‰ˆ325, cyâ‰ˆ255, rotate â‰ˆ  40Â°
+         *
+         * Ukuran disesuaikan per jenis:
+         *   leafy / ferm: tall and narrow â†’ w kecil, h besar
+         *   eucalyptus  : lebih lebar
+         *   willow      : droopy, putar lebih besar
+         */
+        var greenSizes = {
+            leafy:      { w: 130, h: 200 },
+            ferm:       { w: 100, h: 220 },
+            eucalyptus: { w: 160, h: 160 },
+            willow:     { w: 140, h: 190 },
+        };
+        var gs0 = greenSizes[gKeys[0]] || greenSizes.leafy;
+        var gs1 = greenSizes[gKeys[1] || gKeys[0]] || greenSizes.leafy;
+
+        // 2 tegak V-shape (back)
+        place(GP + gKeys[0] + '.png',              { x: 175, y: 148, w: gs0.w, h: gs0.h, r: -15, z: 2 });
+        place(GP + (gKeys[1]||gKeys[0]) + '.png',  { x: 305, y: 148, w: gs1.w, h: gs1.h, r:  15, z: 2 });
+
+        // Alas horizontal (z 1 â†’ deepest back)
+        place(GP + gKeys[0] + '.png', { x: 160, y: 258, w: gs0.w * 1.1, h: gs0.h * .6, r: -38, z: 1 });
+        place(GP + (gKeys[1]||gKeys[0]) + '.png', { x: 320, y: 258, w: gs1.w * 1.1, h: gs1.h * .6, r: 38, z: 1 });
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         * 2. BUNGA â€” di DEPAN daun (z 10-18)
+         *    Arc horizontal, bunga tengah paling besar + paling tinggi
+         *    Jumlah bunga 1-8:
+         *      1  â†’ tengah saja
+         *      2  â†’ kiri-kanan sejajar
+         *      3  â†’ kiri, tengah (naik), kanan
+         *      4+ â†’ mirip referensi pink: bertumpuk organik
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+        var n = Math.min(arr.length, 8);
+
+        /*
+         * Preset posisi untuk tiap N bunga.
+         * Semua koordinat relatif ke canvas 480Ã—520.
+         * Bouquet "duduk" di yâ‰ˆ220-280, kartu mulai yâ‰ˆ300.
+         *
+         * Properti: x, y, w (size), r (rotate), z
+         */
+        var presets = {
+            1: [
+                { x: CX,  y: 230, w: 130, r:  0, z: 14 },
+            ],
+            2: [
+                { x: 195, y: 240, w: 115, r: -8, z: 13 },
+                { x: 285, y: 240, w: 115, r:  8, z: 13 },
+            ],
+            3: [
+                { x: 160, y: 255, w: 105, r:-12, z: 12 },
+                { x: CX,  y: 220, w: 128, r:  0, z: 14 },
+                { x: 320, y: 255, w: 105, r: 12, z: 12 },
+            ],
+            4: [
+                { x: 138, y: 258, w:  95, r:-18, z: 11 },
+                { x: 200, y: 232, w: 115, r: -6, z: 13 },
+                { x: 268, y: 232, w: 115, r:  6, z: 13 },
+                { x: 332, y: 258, w:  95, r: 18, z: 11 },
+            ],
+            5: [
+                { x: 118, y: 262, w:  88, r:-22, z: 10 },
+                { x: 182, y: 240, w: 108, r: -8, z: 12 },
+                { x: CX,  y: 218, w: 128, r:  0, z: 14 },
+                { x: 298, y: 240, w: 108, r:  8, z: 12 },
+                { x: 362, y: 262, w:  88, r: 22, z: 10 },
+            ],
+            6: [
+                { x: 108, y: 265, w:  85, r:-25, z: 10 },
+                { x: 168, y: 245, w: 100, r:-12, z: 12 },
+                { x: 222, y: 225, w: 118, r: -4, z: 14 },
+                { x: 278, y: 225, w: 118, r:  4, z: 14 },
+                { x: 332, y: 245, w: 100, r: 12, z: 12 },
+                { x: 390, y: 265, w:  85, r: 25, z: 10 },
+            ],
+            7: [
+                { x:  95, y: 268, w:  80, r:-28, z:  9 },
+                { x: 150, y: 250, w:  94, r:-16, z: 11 },
+                { x: 200, y: 232, w: 108, r: -7, z: 13 },
+                { x: CX,  y: 215, w: 126, r:  0, z: 15 },
+                { x: 300, y: 232, w: 108, r:  7, z: 13 },
+                { x: 352, y: 250, w:  94, r: 16, z: 11 },
+                { x: 405, y: 268, w:  80, r: 28, z:  9 },
+            ],
+            8: [
+                { x:  85, y: 270, w:  76, r:-30, z:  9 },
+                { x: 135, y: 253, w:  88, r:-18, z: 11 },
+                { x: 182, y: 237, w: 100, r: -9, z: 12 },
+                { x: 224, y: 220, w: 116, r: -2, z: 14 },
+                { x: 268, y: 220, w: 116, r:  2, z: 14 },
+                { x: 310, y: 237, w: 100, r:  9, z: 12 },
+                { x: 357, y: 253, w:  88, r: 18, z: 11 },
+                { x: 408, y: 270, w:  76, r: 30, z:  9 },
+            ],
+        };
+
+        var layout = presets[n] || presets[3];
+        arr.slice(0, n).forEach(function(key, i) {
+            if (!flowerMap[key]) return;
+            var p = layout[i];
+            place(FP + flowerMap[key], { x: p.x, y: p.y, w: p.w, h: p.w, r: p.r, z: p.z });
+        });
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         * 3. BACKGROUND THEME
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        var body     = document.getElementById('preview-body');
+        var themeBg  = sessionStorage.getItem('gb_theme_bg');
+        var themeKey = sessionStorage.getItem('gb_theme') || '';
+        var animated = ['midnight-garden','spring-meadow','starlit-night','rose-mist','ocean-breeze','cherry-blossom'];
+
+        if (themeBg) body.style.background = themeBg;
+        if (animated.indexOf(themeKey) !== -1) body.classList.add('animated-theme');
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         * 4. CARD STYLE
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        var cardInner = document.getElementById('card-inner');
+        var cardBg    = sessionStorage.getItem('gb_card_bg');
+        var cardColor = sessionStorage.getItem('gb_card_color');
+        var cardClass = sessionStorage.getItem('gb_card_class');
+
+        if (cardBg && cardColor) {
+            cardInner.style.background  = cardBg;
+            cardInner.style.color       = cardColor;
+            cardInner.style.borderColor = 'rgba(255,255,255,.5)';
+        }
+        if (cardClass === 'style-watercolor') {
+            ['c-tl','c-tr','c-bl','c-br'].forEach(function(id) {
+                document.getElementById(id).style.display = 'block';
             });
         }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         * 5. CARD MESSAGE
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        var recipient = sessionStorage.getItem('gb_recipient') || '<?php echo e(__("Someone")); ?>';
+        var message   = sessionStorage.getItem('gb_message')   || '';
+        var sender    = sessionStorage.getItem('gb_sender')    || '<?php echo e(__("My Love")); ?>';
+
+        document.getElementById('card-to-name').textContent = recipient;
+        var msgEl = document.getElementById('card-msg');
+        if (message.indexOf('<') !== -1) {
+            msgEl.innerHTML = message;
+        } else {
+            msgEl.textContent = message;
+        }
+        document.getElementById('card-from').textContent = '<?php echo e(__("With love,")); ?> ' + sender;
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         * 6. SAVE TO GALLERY
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        <?php if(auth()->guard()->check()): ?>
+        if (!sessionStorage.getItem('gb_bouquet_saved')) {
+            fetch('<?php echo e(route("bouquet.save")); ?>', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept':       'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                },
+                body: JSON.stringify({
+                    flower:     flower,
+                    flowers:    arr,
+                    flower_img: flowerMap[flower] || 'mawar.png',
+                    greenery:   greenery,
+                    card_style: sessionStorage.getItem('gb_card_style') || '',
+                    theme:      themeKey,
+                    recipient:  recipient,
+                    message:    message,
+                    sender:     sender,
+                }),
+            })
+            .then(function(r){ return r.ok ? r.json() : null; })
+            .then(function(d){
+                if (d && d.saved) {
+                    sessionStorage.setItem('gb_bouquet_saved', d.slug);
+                    document.getElementById('share-link').value = d.share_url;
+                }
+            });
+        }
+        <?php endif; ?>
+
+    })();
+
+    function copyLink() {
+        var input = document.getElementById('share-link');
+        navigator.clipboard.writeText(input.value).then(function() {
+            document.getElementById('icon-copy').classList.add('hidden');
+            document.getElementById('icon-check').classList.remove('hidden');
+            setTimeout(function() {
+                document.getElementById('icon-copy').classList.remove('hidden');
+                document.getElementById('icon-check').classList.add('hidden');
+            }, 2000);
+        }).catch(function() {
+            input.select();
+            document.execCommand('copy');
+        });
+    }
     </script>
 
 </body>

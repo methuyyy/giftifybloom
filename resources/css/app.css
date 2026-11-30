@@ -7,3 +7,18 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/*
+ * Base font size disesuaikan ke 18px (125% dari default 16px Tailwind).
+ * Ini membuat semua unit rem/em Tailwind proporsional terhadap desain
+ * yang terlihat benar di zoom browser 100% pada layar standar 1080p/1440p.
+ */
+html {
+    font-size: 18px;
+}
+
+/* Penanda field yang gagal validasi saat submit AJAX */
+.ajax-invalid {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 1px #f87171;
+}

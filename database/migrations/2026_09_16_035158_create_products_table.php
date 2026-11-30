@@ -11,19 +11,31 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('id_category')
+            $table->foreignId('category_id')
                 ->constrained('categories')
                 ->cascadeOnDelete();
 
-            $table->string('nama');
+            $table->string('nama', 200);
 
-            $table->decimal('harga', 12, 2);
-
-            $table->integer('jumlah')->default(0);
+            $table->string('slug', 220)->unique();
 
             $table->text('deskripsi')->nullable();
 
-            $table->string('slug')->unique();
+            $table->unsignedBigInteger('harga');
+
+            $table->unsignedBigInteger('harga_coret')->nullable();
+
+            $table->unsignedInteger('stok')->default(0);
+
+            $table->string('gambar_utama')->nullable();
+
+            $table->enum('status', ['aktif', 'nonaktif', 'habis'])->default('aktif');
+
+            $table->unsignedTinyInteger('rating')->default(0);
+
+            $table->unsignedInteger('terjual')->default(0);
+
+            $table->decimal('berat_gram', 8, 2)->nullable();
 
             $table->timestamps();
         });

@@ -10,21 +10,13 @@ return new class extends Migration
     {
         Schema::create('order_items', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('id_order')
-                ->constrained('orders')
-                ->cascadeOnDelete();
-
-            $table->foreignId('id_product')
-                ->constrained('products')
-                ->restrictOnDelete();
-
-            $table->integer('jumlah')->default(1);
-
-            $table->decimal('harga', 12, 2);
-
-            $table->decimal('subtotal', 12, 2);
-
+            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained('products')->restrictOnDelete();
+            $table->string('nama_produk', 200);
+            $table->unsignedInteger('qty')->default(1);
+            $table->unsignedBigInteger('harga');
+            $table->unsignedBigInteger('subtotal');
+            $table->string('gambar')->nullable();
             $table->timestamps();
         });
     }

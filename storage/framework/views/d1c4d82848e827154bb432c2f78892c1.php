@@ -1,38 +1,43 @@
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+﻿﻿﻿﻿<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 <nav
-    class="mb-10  w-full px-4 sm:px-8 lg:px-16 pt-3 sm:pt-4 pb-1
-           fixed left-0 right-0 z-[9999]
+    class="w-full px-3 sm:px-6 lg:px-12 pt-2.5 sm:pt-3.5 pb-1
+           fixed top-[36px] left-0 right-0 z-[9999]
            bg-transparent transition-all duration-300"
     x-data="{
         mobileOpen: false,
         scrolled: false
     }"
     @scroll.window="scrolled = window.scrollY > 20"
-    :class="scrolled ? 'top-0' : 'top-[15px]'"
 >
-```
+
 
     <div class="w-full max-w-7xl mx-auto">
-        <div class="w-full bg-white rounded-full shadow-lg border border-gray-100
-                    px-6 sm:px-10 lg:px-16 py-1 sm:py-1.5
+        <div class="w-full bg-white/95 rounded-full shadow-[0_8px_28px_rgba(54,32,74,0.10)] border border-[#eee9f7]
+                    px-5 sm:px-8 lg:px-12 py-1 sm:py-1.5
                     flex items-center justify-between gap-6">
 
             
-            <div class="hidden md:flex items-center gap-5 lg:gap-6">
+            <div class="hidden md:flex items-center gap-4 lg:gap-5">
                 <a href="<?php echo e(route('shop')); ?>"
-                   class="text-base lg:text-lg font-medium text-gray-800 hover:text-[#8b5cf6] transition-colors duration-200">
-                    Shop all
+                   aria-current="<?php echo e(request()->routeIs('shop', 'product.detail') ? 'page' : 'false'); ?>"
+                   class="text-[15px] lg:text-base font-medium transition-colors duration-200 <?php echo e(request()->routeIs('shop', 'product.detail') ? 'text-[#7c3aed]' : 'text-[#3b1a4a] hover:text-[#7c3aed]'); ?>">
+                    <?php echo e(__('Semua Produk')); ?>
+
                 </a>
 
                 <a href="<?php echo e(route('pick.flowers')); ?>"
-                   class="text-base lg:text-lg font-medium text-gray-800 hover:text-[#8b5cf6] transition-colors duration-200">
-                    Digital Bouquet
+                   aria-current="<?php echo e(request()->routeIs('pick.flowers') ? 'page' : 'false'); ?>"
+                   class="text-[15px] lg:text-base font-medium transition-colors duration-200 <?php echo e(request()->routeIs('pick.flowers') ? 'text-[#7c3aed]' : 'text-[#3b1a4a] hover:text-[#7c3aed]'); ?>">
+                    <?php echo e(__('Buket Digital')); ?>
+
                 </a>
 
                 <a href="<?php echo e(route('about')); ?>"
-                   class="text-base lg:text-lg font-medium text-gray-800 hover:text-[#8b5cf6] transition-colors duration-200">
-                    About
+                   aria-current="<?php echo e(request()->routeIs('about') ? 'page' : 'false'); ?>"
+                   class="text-[15px] lg:text-base font-medium transition-colors duration-200 <?php echo e(request()->routeIs('about') ? 'text-[#7c3aed]' : 'text-[#3b1a4a] hover:text-[#7c3aed]'); ?>">
+                    <?php echo e(__('Tentang Kami')); ?>
+
                 </a>
             </div>
 
@@ -58,12 +63,12 @@
             </div>
 
             
-            <div class="flex items-center justify-center flex-shrink-0">
+            <div class="flex shrink-0 items-center justify-center">
                 <a href="<?php echo e(url('/')); ?>" class="flex items-center">
                     <img
                         src="<?php echo e(asset('images/logo.png')); ?>"
                         alt="Giftify Bloom Logo"
-                        class="h-12 w-auto sm:h-16 lg:h-20
+                        class="h-11 w-auto sm:h-14 lg:h-16
                                max-w-[120px] sm:max-w-[160px]
                                object-contain"
                     />
@@ -71,7 +76,7 @@
             </div>
 
             
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1 sm:gap-2">
 
                 
                 <?php if(auth()->guard()->check()): ?>
@@ -87,20 +92,26 @@
                                    hover:text-[#6d2857]
                                    transition-colors flex items-center gap-1"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 class="h-7 w-7 sm:h-8 sm:w-8"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.6"
-                                 viewBox="0 0 24 24">
-                                <circle cx="12" cy="8" r="4"/>
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      d="M4.5 20.25a7.5 7.5 0 0115 0"/>
-                            </svg>
+                            <?php if(Auth::user()->foto_profil): ?>
+                                <img src="<?php echo e(Storage::url(Auth::user()->foto_profil)); ?>"
+                                     alt="<?php echo e(Auth::user()->nama); ?>"
+                                     class="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-cover ring-2 ring-[#c4b5fd]"/>
+                            <?php else: ?>
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     class="h-7 w-7 sm:h-8 sm:w-8"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.6"
+                                     viewBox="0 0 24 24">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M4.5 20.25a7.5 7.5 0 0115 0"/>
+                                </svg>
+                            <?php endif; ?>
 
                             <span class="hidden sm:inline text-sm font-semibold
-                                         text-gray-800 max-w-[80px] truncate">
+                                         text-[#3b1a4a] max-w-[96px] lg:max-w-[128px] truncate">
                                 <?php echo e(auth()->user()->nama); ?>
 
                             </span>
@@ -121,19 +132,19 @@
                             x-show="open"
                             x-transition
                             class="absolute right-0 mt-2 w-44 bg-white rounded-2xl
-                                   shadow-xl border border-gray-100 py-2 z-[10000]"
+                                   shadow-lg border border-[#eee9f7] py-2 z-[10000]"
                             style="display:none;"
                         >
                             <a href="<?php echo e(route('account')); ?>"
                                class="flex items-center gap-2 px-4 py-2 text-sm
                                       text-gray-700 hover:bg-[#f5f3ff]
                                       hover:text-[#6d2857] transition-colors">
-                                My Account
+                                Akun Saya
                             </a>
 
                             <div class="my-1 border-t border-gray-100"></div>
 
-                            <form method="POST" action="<?php echo e(route('logout')); ?>">
+                            <form method="POST" action="<?php echo e(route('logout')); ?>" data-ajax data-ajax-success="redirect">
                                 <?php echo csrf_field(); ?>
                                 <button
                                     type="submit"
@@ -141,7 +152,7 @@
                                            text-sm text-red-500 hover:bg-red-50
                                            transition-colors"
                                 >
-                                    Logout
+                                    Keluar
                                 </button>
                             </form>
                         </div>
@@ -169,9 +180,7 @@
 
                 
                 <?php
-                    $cartCount = session('cart')
-                        ? array_sum(array_column(session('cart'), 'qty'))
-                        : 0;
+                    $cartCount = app(\App\Services\CartService::class)->totalQty();
                 ?>
 
                 <a
@@ -191,36 +200,73 @@
                               d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
                     </svg>
 
-                    <?php if($cartCount > 0): ?>
-                        <span
-                            class="absolute -top-0.5 -right-0 sm:-top-1 sm:-right-0.5
-                                   inline-flex items-center justify-center
-                                   min-w-[18px] h-[18px] sm:min-w-[20px] sm:h-[20px]
-                                   px-1 rounded-full bg-[#8b5cf6]
-                                   text-white text-[11px] sm:text-xs font-bold
-                                   leading-none shadow border border-white"
-                        >
-                            <?php echo e($cartCount > 99 ? '99+' : $cartCount); ?>
+                    <span
+                        data-cart-badge
+                        class="<?php echo e($cartCount > 0 ? '' : 'hidden'); ?>
 
-                        </span>
-                    <?php endif; ?>
+                               absolute -top-0.5 -right-0 sm:-top-1 sm:-right-0.5
+                               inline-flex items-center justify-center
+                               min-w-[18px] h-[18px] sm:min-w-[20px] sm:h-[20px]
+                               px-1 rounded-full bg-[#8b5cf6]
+                               text-white text-[11px] sm:text-xs font-bold
+                               leading-none shadow border border-white"
+                    >
+                        <?php echo e($cartCount > 99 ? '99+' : $cartCount); ?>
+
+                    </span>
                 </a>
 
                 
-                <div class="hidden sm:flex items-center gap-2 pl-2 sm:pl-4
-                            border-l border-gray-200 cursor-pointer
-                            hover:bg-gray-50 px-2 py-1.5 rounded-full
-                            transition-colors">
+                <?php ($currentLocale = app()->getLocale()); ?>
+                <div
+                    class="relative"
+                    x-data="{ langOpen: false }"
+                    @click.outside="langOpen = false"
+                >
+                    <button
+                        type="button"
+                        @click="langOpen = !langOpen"
+                        aria-label="<?php echo e(__('Ganti bahasa')); ?>"
+                        class="flex items-center gap-1 p-1 sm:p-2 text-gray-700
+                               hover:text-[#8b5cf6] transition-colors"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="h-7 w-7 sm:h-8 sm:w-8"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6"
+                             viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.75 5.6 3.75 9S14.5 18.6 12 21c-2.5-2.4-3.75-5.6-3.75-9S9.5 5.4 12 3z"/>
+                        </svg>
+                        <span class="hidden sm:inline text-sm font-semibold uppercase">
+                            <?php echo e($currentLocale); ?>
 
-                    <div class="w-8 h-6 rounded-sm overflow-hidden
-                                flex-shrink-0 border border-gray-200">
-                        <div class="w-full h-1/2 bg-red-600"></div>
-                        <div class="w-full h-1/2 bg-white"></div>
+                        </span>
+                    </button>
+
+                    <div
+                        x-show="langOpen"
+                        x-transition
+                        class="absolute right-0 mt-2 w-36 bg-white rounded-2xl
+                               shadow-lg border border-[#eee9f7] py-2 z-[10000]"
+                        style="display:none;"
+                    >
+                        <a href="<?php echo e(route('lang.switch', 'id')); ?>"
+                           class="flex items-center justify-between px-4 py-2 text-sm transition-colors
+                                  <?php echo e($currentLocale === 'id' ? 'text-[#6d2857] font-semibold' : 'text-gray-700 hover:bg-[#f5f3ff]'); ?>">
+                            Indonesia
+                            <?php if($currentLocale === 'id'): ?> <span class="text-[#8b5cf6]">✓</span> <?php endif; ?>
+                        </a>
+                        <a href="<?php echo e(route('lang.switch', 'en')); ?>"
+                           class="flex items-center justify-between px-4 py-2 text-sm transition-colors
+                                  <?php echo e($currentLocale === 'en' ? 'text-[#6d2857] font-semibold' : 'text-gray-700 hover:bg-[#f5f3ff]'); ?>">
+                            English
+                            <?php if($currentLocale === 'en'): ?> <span class="text-[#8b5cf6]">✓</span> <?php endif; ?>
+                        </a>
                     </div>
-
-                    <span class="text-sm font-semibold text-gray-800">
-                        IND
-                    </span>
                 </div>
 
             </div>
@@ -268,31 +314,59 @@
                    class="px-4 py-3 rounded-2xl text-gray-800
                           hover:bg-[#f5f3ff] hover:text-[#6d2857]
                           font-medium transition-colors">
-                    Home
+                    <?php echo e(__('Beranda')); ?>
+
                 </a>
 
                 <a href="<?php echo e(route('shop')); ?>"
                    class="px-4 py-3 rounded-2xl text-gray-800
                           hover:bg-[#f5f3ff] hover:text-[#6d2857]
                           font-medium transition-colors">
-                    Shop All
+                    <?php echo e(__('Semua Produk')); ?>
+
                 </a>
 
                 <a href="<?php echo e(route('pick.flowers')); ?>"
                    class="px-4 py-3 rounded-2xl text-gray-800
                           hover:bg-[#f5f3ff] hover:text-[#6d2857]
                           font-medium transition-colors">
-                    Digital Bouquet
+                    <?php echo e(__('Buket Digital')); ?>
+
                 </a>
+
+                <?php if(auth()->guard()->check()): ?>
+                    <a href="<?php echo e(route('account')); ?>"
+                       class="px-4 py-3 rounded-2xl text-gray-800
+                              hover:bg-[#f5f3ff] hover:text-[#6d2857]
+                              font-medium transition-colors">
+                        <?php echo e(__('Akun Saya')); ?>
+
+                    </a>
+                <?php endif; ?>
 
                 <a href="<?php echo e(route('about')); ?>"
                    class="px-4 py-3 rounded-2xl text-gray-800
                           hover:bg-[#f5f3ff] hover:text-[#6d2857]
                           font-medium transition-colors">
-                    About
+                    <?php echo e(__('Tentang Kami')); ?>
+
                 </a>
+
+                <div class="mt-auto flex gap-2 border-t border-gray-100 pt-4">
+                    <a href="<?php echo e(route('lang.switch', 'id')); ?>"
+                       class="flex-1 text-center px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors
+                              <?php echo e(app()->getLocale() === 'id' ? 'bg-[#f5f3ff] text-[#6d2857] font-semibold' : 'text-gray-700 hover:bg-gray-100'); ?>">
+                        Indonesia
+                    </a>
+                    <a href="<?php echo e(route('lang.switch', 'en')); ?>"
+                       class="flex-1 text-center px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors
+                              <?php echo e(app()->getLocale() === 'en' ? 'bg-[#f5f3ff] text-[#6d2857] font-semibold' : 'text-gray-700 hover:bg-gray-100'); ?>">
+                        English
+                    </a>
+                </div>
 
             </nav>
         </div>
     </div>
-</nav><?php /**PATH C:\laragon\www\giftifybloom\resources\views\components\navbar.blade.php ENDPATH**/ ?>
+</nav>
+<?php /**PATH C:\laragon\www\giftifybloom\resources\views\components\navbar.blade.php ENDPATH**/ ?>

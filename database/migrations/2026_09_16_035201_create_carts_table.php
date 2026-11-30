@@ -11,23 +11,13 @@ return new class extends Migration
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('id_user')
+            $table->foreignId('user_id')
                 ->constrained('users')
                 ->cascadeOnDelete();
 
-            $table->foreignId('id_product')
-                ->constrained('products')
-                ->cascadeOnDelete();
-
-            $table->integer('jumlah')->default(1);
-
-            $table->decimal('total_harga', 12, 2);
+            $table->text('catatan')->nullable();
 
             $table->timestamps();
-
-            // Satu produk hanya muncul sekali
-            // dalam cart milik user yang sama.
-            $table->unique(['id_user', 'id_product']);
         });
     }
 

@@ -1,3 +1,4 @@
+﻿
 <?php $__env->startSection('title', 'Pesan'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -37,7 +38,7 @@
                 </div>
                 <p class="text-xs text-[#8b7aa0] truncate mb-0.5"><?php echo e($msg->email); ?></p>
                 <?php if($msg->subject): ?>
-                    <p class="text-xs font-semibold text-[#6d2857] truncate"><?php echo e($msg->subject); ?></p>
+                    <p class="text-xs font-semibold text-[#5b21b6] truncate"><?php echo e($msg->subject); ?></p>
                 <?php endif; ?>
                 <p class="text-xs text-gray-500 truncate mt-0.5"><?php echo e($msg->message); ?></p>
             </div>

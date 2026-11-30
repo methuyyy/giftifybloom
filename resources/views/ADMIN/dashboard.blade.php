@@ -8,84 +8,63 @@
     $greeting   = $hour < 12 ? 'Good Morning' : ($hour < 17 ? 'Good Afternoon' : 'Good Evening');
     $greetEmoji = $hour < 12 ? '🌸' : ($hour < 17 ? '☀️' : '🌙');
 
-    $stats = [
+    $rupiah = fn ($n) => 'Rp ' . number_format((float) $n, 0, ',', '.');
+
+    // Peta warna badge per status pesanan
+    $statusBadge = [
+        'pending'    => ['Menunggu',   'bg-amber-100 text-amber-700'],
+        'processing' => ['Diproses',    'bg-blue-100 text-blue-700'],
+        'shipping'   => ['Dikirim',     'bg-pink-100 text-pink-700'],
+        'completed'  => ['Selesai',     'bg-emerald-100 text-emerald-700'],
+        'cancelled'  => ['Dibatalkan', 'bg-red-100 text-red-600'],
+    ];
+
+    // 4 kartu statistik inti (data nyata)
+    $statCards = [
         [
-            'label'       => 'Total Pesanan',
-            'value'       => '1.248',
-            'trend'       => '+12,5%',
-            'sub'         => 'dari bulan lalu',
-            'icon_bg'     => 'bg-[#ede9fe]',
-            'icon_color'  => 'text-[#7c3aed]',
-            'trend_color' => 'text-emerald-500',
-            'icon'        => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>',
-            'chart'       => '0,22 10,18 20,20 30,14 40,16 50,10 60,12 70,7 80,9 90,5 100,3',
+            'label' => 'Total Pesanan', 'value' => $totalOrders, 'sub' => 'total tercatat',
+            'icon_bg' => 'bg-[#ede9fe]', 'icon_color' => 'text-[#7c3aed]',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>',
         ],
         [
-            'label'       => 'Total Pendapatan',
-            'value'       => 'Rp 48.750.000',
-            'trend'       => '+8,2%',
-            'sub'         => 'dari bulan lalu',
-            'icon_bg'     => 'bg-[#fef3c7]',
-            'icon_color'  => 'text-[#d97706]',
-            'trend_color' => 'text-emerald-500',
-            'icon'        => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-            'chart'       => '0,24 10,20 20,22 30,15 40,18 50,12 60,14 70,8 80,11 90,6 100,4',
+            'label' => 'Total Pendapatan', 'value' => $rupiah($totalRevenue), 'sub' => 'pembayaran sukses',
+            'icon_bg' => 'bg-[#fef3c7]', 'icon_color' => 'text-[#d97706]',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
         ],
         [
-            'label'       => 'Total Produk',
-            'value'       => '86',
-            'trend'       => '+6 baru',
-            'sub'         => 'produk ditambahkan',
-            'icon_bg'     => 'bg-[#dbeafe]',
-            'icon_color'  => 'text-[#2563eb]',
-            'trend_color' => 'text-blue-500',
-            'icon'        => '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
-            'chart'       => '0,20 10,18 20,19 30,16 40,17 50,14 60,15 70,12 80,13 90,10 100,9',
+            'label' => 'Total Produk', 'value' => $totalProducts, 'sub' => 'terdaftar di katalog',
+            'icon_bg' => 'bg-[#dbeafe]', 'icon_color' => 'text-[#2563eb]',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
         ],
         [
-            'label'       => 'Total Pelanggan',
-            'value'       => '932',
-            'trend'       => '+15,4%',
-            'sub'         => 'dari bulan lalu',
-            'icon_bg'     => 'bg-[#dcfce7]',
-            'icon_color'  => 'text-[#16a34a]',
-            'trend_color' => 'text-emerald-500',
-            'icon'        => '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-            'chart'       => '0,23 10,19 20,21 30,16 40,18 50,13 60,15 70,10 80,12 90,7 100,5',
+            'label' => 'Total Pelanggan', 'value' => $totalCustomers, 'sub' => 'akun pelanggan',
+            'icon_bg' => 'bg-[#dcfce7]', 'icon_color' => 'text-[#16a34a]',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
         ],
     ];
 
-    $bestSelling = [
-        ['name' => 'Sweet Bloom Bouquet', 'cat' => 'Bouquet', 'orders' => 82, 'pct' => 82, 'img' => 'buket_1.png'],
-        ['name' => 'Lavender Love',       'cat' => 'Bouquet', 'orders' => 71, 'pct' => 71, 'img' => 'buket_2.png'],
-        ['name' => 'Couple Gift Box',     'cat' => 'Gift',    'orders' => 56, 'pct' => 56, 'img' => 'buket_3.png'],
-        ['name' => 'Sunshine Bouquet',    'cat' => 'Bouquet', 'orders' => 43, 'pct' => 43, 'img' => 'buket_5.png'],
-    ];
+    // Titik grafik penjualan tahun ini (12 bulan)
+    $maxMonthly = max($monthly) ?: 1;
+    $chartPoints = [];
+    foreach ($monthly as $i => $val) {
+        $x = round(($i - 1) * (540 / 11), 1);
+        $y = 120 - round(($val / $maxMonthly) * 96, 1);
+        $chartPoints[] = $x . ',' . $y;
+    }
+    $linePoints = implode(' ', $chartPoints);
+    $areaPoints = implode(' ', $chartPoints) . ' 540,120 0,120';
 
-    $recentOrders = [
-        ['id' => '#GB1024', 'customer' => 'Aretha Putri', 'product' => 'Sweet Bloom Bouquet', 'total' => 'Rp150.000', 'status' => 'Paid',       'sc' => 'bg-emerald-100 text-emerald-700', 'date' => '11 Sep 2025 10:24'],
-        ['id' => '#GB1023', 'customer' => 'Salsa Amelia', 'product' => 'Gift Box Couple',     'total' => 'Rp230.000', 'status' => 'Processing', 'sc' => 'bg-amber-100 text-amber-700',    'date' => '11 Sep 2025 09:12'],
-        ['id' => '#GB1022', 'customer' => 'Nabila Zahra', 'product' => 'Lavender Love',       'total' => 'Rp180.000', 'status' => 'Shipping',   'sc' => 'bg-blue-100 text-blue-700',      'date' => '10 Sep 2025 21:30'],
-        ['id' => '#GB1021', 'customer' => 'Citra Dewi',   'product' => 'Sunshine Bouquet',    'total' => 'Rp250.000', 'status' => 'Completed',  'sc' => 'bg-purple-100 text-purple-700',  'date' => '10 Sep 2025 14:32'],
-        ['id' => '#GB1020', 'customer' => 'Rani Lestari', 'product' => 'Couple Package',      'total' => 'Rp320.000', 'status' => 'Paid',       'sc' => 'bg-emerald-100 text-emerald-700','date' => '10 Sep 2025 11:17'],
-    ];
+    // Persentase produk terlaris relatif terhadap terlaris pertama
+    $maxSold = $bestSelling->first()?->sold ?: 1;
 
-    $topCustomers = [
-        ['name' => 'Aretha Putri', 'orders' => 13, 'total' => 'Rp 1.200.000', 'initials' => 'AP', 'bg' => 'from-pink-400 to-rose-400'],
-        ['name' => 'Salsa Amelia', 'orders' => 8,  'total' => 'Rp 850.000',   'initials' => 'SA', 'bg' => 'from-purple-400 to-violet-400'],
-        ['name' => 'Nabila Zahra', 'orders' => 6,  'total' => 'Rp 620.000',   'initials' => 'NZ', 'bg' => 'from-blue-400 to-cyan-400'],
-        ['name' => 'Citra Dewi',   'orders' => 5,  'total' => 'Rp 510.000',   'initials' => 'CD', 'bg' => 'from-amber-400 to-orange-400'],
-        ['name' => 'Rani Lestari', 'orders' => 4,  'total' => 'Rp 420.000',   'initials' => 'RL', 'bg' => 'from-emerald-400 to-teal-400'],
+    // Palet warna avatar pelanggan terbaik (rotasi)
+    $avatarPalette = [
+        'from-pink-400 to-rose-400',
+        'from-blue-400 to-cyan-400',
+        'from-amber-400 to-orange-400',
+        'from-emerald-400 to-teal-400',
+        'from-violet-400 to-fuchsia-400',
     ];
-
-    $orderStatus = [
-        ['label' => 'Pending',  'count' => 12, 'color' => '#facc15', 'pct' => 15],
-        ['label' => 'Dikirim',  'count' => 18, 'color' => '#60a5fa', 'pct' => 22],
-        ['label' => 'Diproses', 'count' => 15, 'color' => '#a78bfa', 'pct' => 18],
-        ['label' => 'Selesai',  'count' => 37, 'color' => '#34d399', 'pct' => 45],
-    ];
-    $totalOrders = array_sum(array_column($orderStatus, 'count'));
-    $donutColors = ['#facc15','#60a5fa','#a78bfa','#34d399'];
 @endphp
 
 {{-- ═══════════════════════════════════════════
@@ -100,7 +79,7 @@
             {{ $greeting }}, Admin! {{ $greetEmoji }}
         </h2>
         <p class="text-sm text-[#6b5a8e] font-medium mb-0.5">Semoga hari ini penuh dengan hal-hal baik.</p>
-        <p class="text-xs text-[#8b7aa0]">Berikut ringkasan aktivitas di Giftify Bloom.</p>
+        <p class="text-xs text-[#8b7aa0]">Berikut ringkasan aktivitas nyata di Giftify Bloom.</p>
         <p class="mt-3 text-[#7c5cbf] font-semibold italic"
            style="font-family:'Brush Script MT',cursive;font-size:17px;">
             Keep Spreading Love 🌸
@@ -115,8 +94,8 @@
 
     {{-- 4 Stat cards --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        @foreach ($stats as $s)
-            <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-4 flex flex-col justify-between">
+        @foreach ($statCards as $s)
+            <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-4 flex flex-col">
                 <div class="flex items-center justify-between mb-3">
                     <div class="w-9 h-9 rounded-xl {{ $s['icon_bg'] }} flex items-center justify-center shrink-0">
                         <svg class="h-4.5 w-4.5 {{ $s['icon_color'] }}" xmlns="http://www.w3.org/2000/svg"
@@ -127,23 +106,9 @@
                 </div>
                 <div>
                     <p class="text-[11px] text-[#a18bb5] font-medium leading-tight mb-1">{{ $s['label'] }}</p>
-                    <p class="text-lg font-extrabold text-gray-800 leading-tight mb-2">{{ $s['value'] }}</p>
+                    <p class="text-lg font-extrabold text-gray-800 leading-tight mb-1.5">{{ $s['value'] }}</p>
+                    <p class="text-[10px] text-[#b3a7c2]">{{ $s['sub'] }}</p>
                 </div>
-                {{-- Sparkline --}}
-                <svg class="w-full h-7" viewBox="0 0 100 25" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="spark{{ $loop->index }}" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.4"/>
-                            <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
-                    <polyline points="{{ $s['chart'] }}" fill="none" stroke="#8b5cf6"
-                              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <p class="text-[11px] font-semibold {{ $s['trend_color'] }} mt-1.5">
-                    ↑ {{ $s['trend'] }}
-                    <span class="text-[#b3a7c2] font-normal">{{ $s['sub'] }}</span>
-                </p>
             </div>
         @endforeach
     </div>
@@ -152,20 +117,24 @@
     <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5 flex flex-col">
         <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-gray-800">Status Pesanan</h3>
-            <span class="text-[10px] text-[#b3a7c2] bg-[#f5f0ff] px-2 py-0.5 rounded-full">Hari Ini</span>
+            <span class="text-[10px] text-[#b3a7c2] bg-[#f5f0ff] px-2 py-0.5 rounded-full">Semua</span>
         </div>
 
         {{-- Donut --}}
         <div class="flex justify-center my-3">
             <div class="relative w-28 h-28">
                 <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
-                    @php $r = 15.9; $circum = 2*M_PI*$r; $off = 0; @endphp
+                    @php $r = 15.9; $circum = 2 * M_PI * $r; $off = 0; @endphp
                     @foreach ($orderStatus as $i => $os)
-                        @php $dash = ($os['pct']/100)*$circum; $gap = $circum-$dash; @endphp
+                        @php
+                            $pct = $totalStatusOrders > 0 ? ($os['count'] / $totalStatusOrders) * 100 : 0;
+                            $dash = ($pct / 100) * $circum;
+                            $gap = $circum - $dash;
+                        @endphp
                         <circle cx="18" cy="18" r="{{ $r }}" fill="none"
-                                stroke="{{ $donutColors[$i] }}" stroke-width="3.8"
-                                stroke-dasharray="{{ number_format($dash,2) }} {{ number_format($gap,2) }}"
-                                stroke-dashoffset="{{ number_format(-$off,2) }}"
+                                stroke="{{ $os['color'] }}" stroke-width="3.8"
+                                stroke-dasharray="{{ number_format($dash, 2) }} {{ number_format($gap, 2) }}"
+                                stroke-dashoffset="{{ number_format(-$off, 2) }}"
                                 stroke-linecap="round"/>
                         @php $off += $dash; @endphp
                     @endforeach
@@ -173,16 +142,16 @@
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                     <p class="text-[9px] text-[#b3a7c2]">Total Order</p>
-                    <p class="text-base font-extrabold text-gray-800">{{ $totalOrders }}</p>
+                    <p class="text-base font-extrabold text-gray-800">{{ $totalStatusOrders }}</p>
                 </div>
             </div>
         </div>
 
         {{-- Legend --}}
         <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 mt-auto">
-            @foreach ($orderStatus as $i => $os)
+            @foreach ($orderStatus as $os)
                 <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ $donutColors[$i] }};"></span>
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ $os['color'] }};"></span>
                     <span class="text-[10px] text-[#8b7aa0]">{{ $os['label'] }} {{ $os['count'] }}</span>
                 </div>
             @endforeach
@@ -190,6 +159,51 @@
     </div>
 
 </div>
+
+{{-- ═══════════════════════════════════════════
+     LOW-STOCK ALERT BANNER
+═══════════════════════════════════════════ --}}
+@if ($lowStockProducts->isNotEmpty() || $outOfStockCount > 0)
+<div class="mb-5 bg-red-50 border border-red-200 rounded-2xl p-4">
+    <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="h-5 w-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+            </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm font-bold text-red-700">
+                    ⚠️ Peringatan Stok
+                    @if ($outOfStockCount > 0)
+                        — {{ $outOfStockCount }} produk habis
+                    @endif
+                </h3>
+                <a href="{{ route('admin.products.index') }}"
+                   class="text-xs text-red-600 hover:text-red-800 font-semibold underline whitespace-nowrap">
+                    Kelola Produk →
+                </a>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                @foreach ($lowStockProducts as $lp)
+                    <a href="{{ route('admin.products.edit', $lp) }}"
+                       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold
+                              {{ $lp->stok <= 2 ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700' }}
+                              hover:opacity-80 transition-opacity">
+                        <span class="font-bold">{{ $lp->stok }}</span>
+                        {{ Str::limit($lp->nama, 25) }}
+                    </a>
+                @endforeach
+                @if ($outOfStockCount > 0)
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-200 text-red-800">
+                        🚫 {{ $outOfStockCount }} stok habis
+                    </span>
+                @endif
+            </div>
+        </div>
+    </div>
+</div>
+@endif
 
 {{-- ═══════════════════════════════════════════
      ROW 2: SALES CHART  |  BEST SELLING  |  RIGHT COLUMN
@@ -207,16 +221,16 @@
                 </svg>
                 <h3 class="text-sm font-bold text-gray-800">Sales Overview</h3>
             </div>
-            <span class="text-[11px] text-[#8b5cf6] bg-[#f5f3ff] px-2.5 py-1 rounded-full font-medium cursor-pointer">
-                Tahun Ini ▾
+            <span class="text-[11px] text-[#8b5cf6] bg-[#f5f3ff] px-2.5 py-1 rounded-full font-medium">
+                Tahun {{ now()->year }}
             </span>
         </div>
-        <p class="text-[11px] text-[#b3a7c2] mb-3">Rp 10 jt</p>
+        <p class="text-[11px] text-[#b3a7c2] mb-3">{{ $rupiah(array_sum($monthly)) }} setahun</p>
 
         <div class="relative" style="height:155px;">
             <svg class="w-full h-full" viewBox="0 0 540 120" preserveAspectRatio="none">
                 {{-- Grid --}}
-                @foreach ([0,30,60,90,120] as $y)
+                @foreach ([0, 30, 60, 90, 120] as $y)
                     <line x1="0" y1="{{ $y }}" x2="540" y2="{{ $y }}" stroke="#f0e8ff" stroke-width="1"/>
                 @endforeach
                 {{-- Area --}}
@@ -226,18 +240,9 @@
                         <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
                     </linearGradient>
                 </defs>
-                <path d="M0,108 C45,103 90,96 135,88 S180,92 225,82 S270,58 315,63 S360,48 405,52 S450,42 495,34 L540,28 L540,120 L0,120 Z"
-                      fill="url(#areaGrad)"/>
-                {{-- Line --}}
-                <polyline points="0,108 45,103 90,96 135,88 180,92 225,82 270,58 315,63 360,48 405,52 450,42 495,34 540,28"
-                          fill="none" stroke="#8b5cf6" stroke-width="2.2"
+                <polygon points="{{ $areaPoints }}" fill="url(#areaGrad)"/>
+                <polyline points="{{ $linePoints }}" fill="none" stroke="#8b5cf6" stroke-width="2.2"
                           stroke-linecap="round" stroke-linejoin="round"/>
-                {{-- Dot highlight --}}
-                <circle cx="270" cy="58" r="4.5" fill="#6d2857" stroke="white" stroke-width="2"/>
-                {{-- Tooltip --}}
-                <rect x="232" y="36" width="76" height="17" rx="5" fill="#6d2857"/>
-                <text x="270" y="48" text-anchor="middle" fill="white" font-size="7.5" font-weight="bold">Rp 8.200.000</text>
-                <polygon points="270,53 264,53 270,59" fill="#6d2857"/>
             </svg>
             {{-- X labels --}}
             <div class="absolute bottom-0 left-0 right-0 flex justify-between text-[9px] text-[#b3a7c2]">
@@ -264,49 +269,65 @@
             </a>
         </div>
         <div class="flex flex-col gap-3.5">
-            @foreach ($bestSelling as $bs)
+            @forelse ($bestSelling as $bs)
+                @php
+                    $thumb = $bs->product?->images?->first();
+                    $pct = $maxSold > 0 ? (int) round(($bs->sold / $maxSold) * 100) : 0;
+                @endphp
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl overflow-hidden bg-[#f5f0ff] shrink-0">
-                        <img src="{{ asset('images/landing/'.$bs['img']) }}"
-                             alt="{{ $bs['name'] }}" class="w-full h-full object-contain"/>
+                    <div class="w-9 h-9 rounded-xl overflow-hidden bg-[#f5f0ff] shrink-0 flex items-center justify-center">
+                        @if ($thumb)
+                            <img src="{{ Storage::url($thumb->url) }}" alt="{{ $bs->nama_produk }}"
+                                 class="w-full h-full object-contain"/>
+                        @else
+                            <span class="text-xs">🌸</span>
+                        @endif
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-[11px] font-semibold text-gray-700 truncate">{{ $bs['name'] }}</p>
+                        <p class="text-[11px] font-semibold text-gray-700 truncate">{{ $bs->nama_produk ?: '(produk dihapus)' }}</p>
                         <div class="flex items-center gap-1.5 mt-1">
                             <div class="flex-1 h-1.5 rounded-full bg-[#f0e8ff] overflow-hidden">
                                 <div class="h-full rounded-full bg-gradient-to-r from-[#a78bfa] to-[#8b5cf6]"
-                                     style="width:{{ $bs['pct'] }}%"></div>
+                                     style="width:{{ $pct }}%"></div>
                             </div>
                         </div>
-                        <p class="text-[9px] text-[#b3a7c2] mt-0.5">{{ $bs['orders'] }} pesanan</p>
+                        <p class="text-[9px] text-[#b3a7c2] mt-0.5">{{ (int) $bs->sold }} terjual</p>
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <p class="text-[11px] text-[#b3a7c2] text-center py-6">Belum ada penjualan tercatat.</p>
+            @endforelse
         </div>
     </div>
 
-    {{-- Right: Special Offer + Top Customers --}}
+    {{-- Right: Quick Access + Top Customers --}}
     <div class="flex flex-col gap-4">
 
-        {{-- Special Offer --}}
-        <div class="relative rounded-2xl overflow-hidden p-5 shrink-0"
-             style="background:linear-gradient(135deg,#7c3aed 0%,#9f7aea 55%,#c084fc 100%);">
-            {{-- Decorative circles --}}
-            <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-white/10 pointer-events-none"></div>
-            <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
-            <p class="text-[9px] font-bold text-white/70 uppercase tracking-widest mb-1">Penawaran spesial</p>
-            <h3 class="font-extrabold text-white mb-1 leading-tight"
-                style="font-family:'Brush Script MT',cursive;font-style:italic;font-size:20px;">
-                Valentine's Day
-            </h3>
-            <p class="text-[11px] text-white/80 mb-3 leading-snug">
-                Diskon hingga 15%<br>untuk semua bouquet!
-            </p>
-            <a href="{{ route('admin.promotions') }}"
-               class="inline-flex items-center gap-1 bg-white text-[#7c3aed] text-[11px] font-bold
-                      px-3.5 py-1.5 rounded-full hover:bg-[#f5f3ff] transition-colors">
-                Lihat Promo →
-            </a>
+        {{-- Quick Access --}}
+        <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5 shrink-0">
+            <h3 class="text-sm font-bold text-gray-800 mb-3">Akses Cepat</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="{{ route('admin.products.index') }}"
+                   class="flex items-center gap-2 rounded-xl bg-[#f5f0ff] hover:bg-[#ede9fe] p-3 transition-colors">
+                    <span class="text-lg">📦</span>
+                    <span class="text-[11px] font-semibold text-[#5b21b6]">Produk</span>
+                </a>
+                <a href="{{ route('admin.orders') }}"
+                   class="flex items-center gap-2 rounded-xl bg-[#f5f0ff] hover:bg-[#ede9fe] p-3 transition-colors">
+                    <span class="text-lg">🧾</span>
+                    <span class="text-[11px] font-semibold text-[#5b21b6]">Pesanan</span>
+                </a>
+                <a href="{{ route('admin.customers.index') }}"
+                   class="flex items-center gap-2 rounded-xl bg-[#f5f0ff] hover:bg-[#ede9fe] p-3 transition-colors">
+                    <span class="text-lg">👥</span>
+                    <span class="text-[11px] font-semibold text-[#5b21b6]">Pelanggan</span>
+                </a>
+                <a href="{{ route('admin.settings') }}"
+                   class="flex items-center gap-2 rounded-xl bg-[#f5f0ff] hover:bg-[#ede9fe] p-3 transition-colors">
+                    <span class="text-lg">⚙️</span>
+                    <span class="text-[11px] font-semibold text-[#5b21b6]">Pengaturan</span>
+                </a>
+            </div>
         </div>
 
         {{-- Top Customers --}}
@@ -325,19 +346,25 @@
                 </a>
             </div>
             <div class="flex flex-col gap-2.5">
-                @foreach ($topCustomers as $tc)
+                @forelse ($topCustomers as $i => $tc)
+                    @php
+                        $nama = $tc->user?->nama ?? $tc->user?->username ?? 'Pelanggan';
+                        $initials = strtoupper(mb_substr(preg_replace('/\s+/', '', $nama), 0, 2));
+                    @endphp
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-br {{ $tc['bg'] }}
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br {{ $avatarPalette[$i % count($avatarPalette)] }}
                                     flex items-center justify-center shrink-0 shadow-sm">
-                            <span class="text-[10px] font-bold text-white">{{ $tc['initials'] }}</span>
+                            <span class="text-[10px] font-bold text-white">{{ $initials }}</span>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-[11px] font-semibold text-gray-700 truncate">{{ $tc['name'] }}</p>
-                            <p class="text-[9px] text-[#b3a7c2]">{{ $tc['orders'] }} pesanan</p>
+                            <p class="text-[11px] font-semibold text-gray-700 truncate">{{ $nama }}</p>
+                            <p class="text-[9px] text-[#b3a7c2]">{{ $tc->orders }} pesanan</p>
                         </div>
-                        <p class="text-[10px] font-bold text-[#6d2857] shrink-0">{{ $tc['total'] }}</p>
+                        <p class="text-[10px] font-bold text-[#5b21b6] shrink-0">{{ $rupiah($tc->spent) }}</p>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-[11px] text-[#b3a7c2] text-center py-6">Belum ada pelanggan tercatat.</p>
+                @endforelse
             </div>
         </div>
 
@@ -374,28 +401,37 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-[#faf5ff]">
-                @foreach ($recentOrders as $o)
+                @forelse ($recentOrders as $o)
+                    @php
+                        $badge = $statusBadge[$o->status] ?? [ucfirst($o->status), 'bg-gray-100 text-gray-600'];
+                    @endphp
                     <tr class="hover:bg-[#faf8ff] transition-colors">
-                        <td class="py-2.5 pr-4 font-bold text-[#7c3aed]">{{ $o['id'] }}</td>
+                        <td class="py-2.5 pr-4 font-bold text-[#7c3aed]">{{ $o->kode_order ?: '#' . $o->id }}</td>
                         <td class="py-2.5 pr-4">
                             <div class="flex items-center gap-2">
                                 <div class="w-6 h-6 rounded-full bg-gradient-to-br from-[#c4b5fd] to-[#a78bfa]
                                             flex items-center justify-center shrink-0">
-                                    <span class="text-[8px] font-bold text-white">{{ substr($o['customer'],0,1) }}</span>
+                                    <span class="text-[8px] font-bold text-white">
+                                        {{ strtoupper(mb_substr($o->user?->nama ?? $o->user?->username ?? 'G', 0, 1)) }}
+                                    </span>
                                 </div>
-                                <span class="text-gray-700 font-medium">{{ $o['customer'] }}</span>
+                                <span class="text-gray-700 font-medium">{{ $o->user?->nama ?? ($o->user?->username ?? 'Guest') }}</span>
                             </div>
                         </td>
-                        <td class="py-2.5 pr-4 text-gray-500">{{ $o['product'] }}</td>
-                        <td class="py-2.5 pr-4 font-semibold text-gray-800">{{ $o['total'] }}</td>
+                        <td class="py-2.5 pr-4 text-gray-500">{{ $o->items->first()?->nama_produk ?? '-' }}</td>
+                        <td class="py-2.5 pr-4 font-semibold text-gray-800">{{ $rupiah($o->total) }}</td>
                         <td class="py-2.5 pr-4">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $o['sc'] }}">
-                                {{ $o['status'] }}
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $badge[1] }}">
+                                {{ $badge[0] }}
                             </span>
                         </td>
-                        <td class="py-2.5 text-[#b3a7c2]">{{ $o['date'] }}</td>
+                        <td class="py-2.5 text-[#b3a7c2]">{{ optional($o->created_at)->format('d M Y H:i') }}</td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-[#b3a7c2]">Belum ada pesanan tercatat.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

@@ -8,33 +8,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('custom_bukets', function (Blueprint $table) {
+        Schema::create('custom_bouquets', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('id_user')
-                ->constrained('users')
-                ->cascadeOnDelete();
-
-            $table->foreignId('id_cart')
-                ->constrained('carts')
-                ->cascadeOnDelete();
-
-            $table->unsignedBigInteger('id_product_custome_bucket');
-
-            $table->string('slug')->unique();
-
-            $table->text('message')->nullable();
-
-            $table->unsignedBigInteger('id_background');
-
-            $table->unsignedBigInteger('id_textcard');
-
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('kode_bouquet', 30)->unique();
+            $table->json('pilihan_bunga')->nullable();
+            $table->json('pilihan_greenery')->nullable();
+            $table->string('gaya_kartu', 50)->nullable();
+            $table->string('penerima', 100)->nullable();
+            $table->text('pesan')->nullable();
+            $table->string('pengirim', 100)->nullable();
+            $table->string('tema', 50)->nullable();
+            $table->string('share_token', 60)->unique();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('custom_bukets');
+        Schema::dropIfExists('custom_bouquets');
     }
 };

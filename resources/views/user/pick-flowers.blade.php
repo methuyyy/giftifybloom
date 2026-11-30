@@ -1,20 +1,20 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pick Your Flowers — Giftify Bloom</title>
+    <title>{{ __('Pick Your Flowers') }} — Giftify Bloom</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
         <script src="https://cdn.tailwindcss.com"></script>
     @endif
 </head>
-<body class="bg-gradient-to-b from-[#f5eefc] via-[#f8f4ef] to-[#f5eefc] antialiased min-h-screen w-full overflow-x-hidden">
+<body class="bg-white antialiased min-h-screen w-full overflow-x-hidden">
 
     <x-navbar />
 
-    <div class="mt-40">
+    <div class="mt-[108px]">
 </div>
 
     <x-step-indicator :current="1" />
@@ -25,33 +25,33 @@
             <div class="w-full flex flex-col items-center text-center mb-10 sm:mb-12 lg:mb-16">
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#6d2857] mb-3"
                     style="font-family: 'Brush Script MT', 'Segoe Script', cursive; font-style: italic;">
-                    Pick Your Flowers
+                    {{ __('Pick Your Flowers') }}
                 </h2>
                 <p class="text-sm sm:text-base lg:text-lg text-[#6d2857] font-medium">
-                    Select the flowers for your bouquet (pick at least 3)
+                    {{ __('Select the flowers for your bouquet (pick at least 3)') }}
                 </p>
             </div>
 
             <div id="flower-grid"
-                 class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-12 sm:mb-14 lg:mb-16 max-w-6xl mx-auto">
+                 class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-4 sm:mb-5 lg:mb-6 max-w-6xl mx-auto">
                 @foreach ([
-                    ['key' => 'rose',     'label' => 'Rose',     'img' => 'mawar.png'],
-                    ['key' => 'lily',     'label' => 'Lily',     'img' => 'lily.png'],
-                    ['key' => 'tulip',    'label' => 'Tulip',    'img' => 'tulip.png'],
-                    ['key' => 'matahari', 'label' => 'Matahari', 'img' => 'matahari.png'],
-                    ['key' => 'anyelir',  'label' => 'Anyelir',  'img' => 'anyelir.png'],
-                    ['key' => 'hydrangea','label' => 'Hydrangea','img' => 'hydrangea.png'],
-                    ['key' => 'orchid',   'label' => 'Orchid',   'img' => 'orchid.png'],
-                    ['key' => 'daisy',    'label' => 'Daisy',    'img' => 'daisy.png'],
+                    ['key' => 'rose',     'label' => __('Rose'),     'img' => 'mawar.png'],
+                    ['key' => 'lily',     'label' => __('Lily'),     'img' => 'lily.png'],
+                    ['key' => 'tulip',    'label' => __('Tulip'),    'img' => 'tulip.png'],
+                    ['key' => 'matahari', 'label' => __('Matahari'), 'img' => 'matahari.png'],
+                    ['key' => 'anyelir',  'label' => __('Anyelir'),  'img' => 'anyelir.png'],
+                    ['key' => 'hydrangea','label' => __('Hydrangea'),'img' => 'hydrangea.png'],
+                    ['key' => 'orchid',   'label' => __('Orchid'),   'img' => 'orchid.png'],
+                    ['key' => 'daisy',    'label' => __('Daisy'),    'img' => 'daisy.png'],
                 ] as $f)
                     <div
                         class="flower-card group relative w-full aspect-[4/3] sm:aspect-[5/4] rounded-2xl border-2 border-[#f5f0c0] bg-white cursor-pointer
                                flex flex-col items-center justify-center p-4 sm:p-5
-                               hover:shadow-[0_8px_24px_rgba(109,40,87,0.18)] transition-all duration-300"
+                               hover:shadow-[0_8px_24px_rgba(91,33,182,0.18)] transition-all duration-300"
                         data-flower="{{ $f['key'] }}"
                         role="button"
                         tabindex="0"
-                        aria-label="Pilih bunga {{ $f['label'] }}"
+                        aria-label="{{ __('Pilih bunga') }} {{ $f['label'] }}"
                     >
                         <div
                             class="check-badge absolute top-2 right-2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#8b5cf6]
@@ -77,21 +77,28 @@
                 @endforeach
             </div>
 
-            <div class="w-full flex justify-center">
+            {{-- Error message (muncul kalau kurang dari 3) --}}
+            <div id="flower-error"
+                 class="hidden max-w-6xl mx-auto mb-10 sm:mb-12 lg:mb-14 px-5 py-3.5 rounded-2xl
+                        bg-red-50 border-2 border-red-300 flex items-center gap-3 text-red-600 text-sm font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                </svg>
+                <span id="flower-error-text">{{ __('Pilih minimal 3 bunga untuk melanjutkan.') }}</span>
+            </div>
+
+            <div class="w-full flex justify-center mb-12 sm:mb-14 lg:mb-16">
                 <button
                     id="btn-next"
                     type="button"
                     class="inline-flex items-center justify-center gap-2 px-10 sm:px-12 py-3 sm:py-[14px] rounded-full
-                           text-sm sm:text-base font-semibold text-[#6d2857]
-                           bg-white border-2 border-[#8b5cf6] hover:bg-[#ede9fe]
-                           shadow-md hover:shadow-xl transition-all duration-200 tracking-wide"
+                           text-sm sm:text-base font-semibold text-white
+                           bg-[#8b5cf6] hover:bg-[#7c3aed]
+                           shadow-[0_8px_20px_rgba(139,92,246,0.28)] hover:-translate-y-0.5 transition-all duration-200 tracking-wide"
                 >
-                    Next →
+                    {{ __('Next →') }}
                 </button>
             </div>
-
-        </div>
-    </section>
 
     <x-footer />
 
@@ -106,12 +113,12 @@
                 const badge = card.querySelector('.check-badge');
                 if (isSelected) {
                     card.classList.remove('border-[#f5f0c0]');
-                    card.classList.add('border-[#8b5cf6]', 'bg-[#faf5ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
+                    card.classList.add('border-[#8b5cf6]', 'bg-[#f5f3ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
                     badge.classList.remove('hidden');
                     badge.classList.add('flex');
                 } else {
                     card.classList.add('border-[#f5f0c0]');
-                    card.classList.remove('border-[#8b5cf6]', 'bg-[#faf5ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
+                    card.classList.remove('border-[#8b5cf6]', 'bg-[#f5f3ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
                     badge.classList.add('hidden');
                     badge.classList.remove('flex');
                 }
@@ -149,8 +156,13 @@
                     }, 1500);
                     return;
                 }
-                // Simpan pilihan bunga pertama ke sessionStorage
-                sessionStorage.setItem('gb_flower', Array.from(selected)[0]);
+                const selectedFlowers = Array.from(selected);
+
+                // Simpan seluruh pilihan supaya pratinjau dapat merangkai semua bunga.
+                // gb_flower dipertahankan untuk data buket yang sudah ada.
+                sessionStorage.setItem('gb_flowers', JSON.stringify(selectedFlowers));
+                sessionStorage.setItem('gb_flower', selectedFlowers[0]);
+                sessionStorage.removeItem('gb_bouquet_saved');
                 window.location.href = nextUrl;
             });
         });

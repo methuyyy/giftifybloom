@@ -1,3 +1,4 @@
+﻿
 <?php $__env->startSection('title', 'Pembayaran'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -52,7 +53,7 @@
                           placeholder:text-[#c4b5fd] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50
                           focus:border-[#c4b5fd] transition-all"/>
         </div>
-        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857]
+        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6]
                        focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option>Semua Metode</option>
             <option>QRIS</option>
@@ -61,7 +62,7 @@
             <option>OVO</option>
             <option>Dana</option>
         </select>
-        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857]
+        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6]
                        focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option>Semua Status</option>
             <option>Sukses</option>
@@ -130,7 +131,7 @@
             <button class="w-7 h-7 rounded-lg text-xs font-bold bg-[#f5f0ff] text-[#8b7aa0] hover:bg-[#ede9fe] transition-colors">›</button>
         </div>
     </div>
-</div>
+</div>  
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('admin.layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\giftifybloom\resources\views\ADMIN\payments\index.blade.php ENDPATH**/ ?>

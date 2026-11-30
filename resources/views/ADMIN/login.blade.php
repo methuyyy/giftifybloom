@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
@@ -42,14 +42,14 @@
 
     {{-- Login card --}}
     <div class="relative w-full max-w-md mx-4">
-        <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-[0_32px_64px_rgba(109,40,87,0.18)] p-8 sm:p-10 border border-white/60">
+        <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-[0_32px_64px_rgba(91,33,182,0.18)] p-8 sm:p-10 border border-white/60">
 
             {{-- Logo + brand --}}
             <div class="flex flex-col items-center mb-8">
                 <div class="w-16 h-16 mb-3">
                     <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-full h-full object-contain drop-shadow-md float"/>
                 </div>
-                <h1 class="text-2xl font-extrabold text-[#6d2857] tracking-tight"
+                <h1 class="text-2xl font-extrabold text-[#5b21b6] tracking-tight"
                     style="font-family:'Brush Script MT',cursive; font-style:italic; font-size:28px;">
                     Giftify Bloom
                 </h1>
@@ -83,7 +83,7 @@
             @endif
 
             {{-- Form --}}
-            <form method="POST" action="{{ route('admin.login.post') }}" class="flex flex-col gap-4">
+            <form method="POST" action="{{ route('admin.login.post') }}" class="flex flex-col gap-4" data-ajax data-ajax-success="redirect">
                 @csrf
 
                 {{-- Email --}}
@@ -129,9 +129,9 @@
                 {{-- Submit --}}
                 <button type="submit"
                         class="w-full mt-2 py-3.5 rounded-2xl font-bold text-sm text-white tracking-wide
-                               bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#6d2857]
+                               bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#5b21b6]
                                hover:from-[#8b5cf6] hover:via-[#7c3aed] hover:to-[#55234a]
-                               shadow-[0_12px_28px_rgba(109,40,87,0.30)]
+                               shadow-[0_12px_28px_rgba(91,33,182,0.30)]
                                hover:-translate-y-0.5 active:translate-y-0
                                transition-all duration-200">
                     Masuk ke Dashboard
@@ -141,14 +141,14 @@
             {{-- Hint --}}
             <div class="mt-6 p-3.5 rounded-2xl bg-[#f5f0ff] border border-[#ede9fe]">
                 <p class="text-xs text-[#8b7aa0] text-center font-medium">
-                    🔑 Default: <span class="font-bold text-[#6d2857]">admin@giftifybloom.com</span>
-                    / <span class="font-bold text-[#6d2857]">admin123</span>
+                    🔑 Default: <span class="font-bold text-[#5b21b6]">admin@giftifybloom.com</span>
+                    / <span class="font-bold text-[#5b21b6]">admin123</span>
                 </p>
             </div>
 
             {{-- Back link --}}
             <div class="mt-4 text-center">
-                <a href="{{ url('/') }}" class="text-xs text-[#a18bb5] hover:text-[#6d2857] transition-colors">
+                <a href="{{ url('/') }}" class="text-xs text-[#a18bb5] hover:text-[#5b21b6] transition-colors">
                     ← Kembali ke website
                 </a>
             </div>

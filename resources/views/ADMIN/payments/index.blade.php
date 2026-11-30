@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Pembayaran')
 
 @section('content')
@@ -52,7 +52,7 @@
                           placeholder:text-[#c4b5fd] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50
                           focus:border-[#c4b5fd] transition-all"/>
         </div>
-        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857]
+        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6]
                        focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option>Semua Metode</option>
             <option>QRIS</option>
@@ -61,7 +61,7 @@
             <option>OVO</option>
             <option>Dana</option>
         </select>
-        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857]
+        <select class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6]
                        focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option>Semua Status</option>
             <option>Sukses</option>

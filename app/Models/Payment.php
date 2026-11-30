@@ -17,11 +17,14 @@ class Payment extends Model
         'transaction_id',
         'snap_token',
         'paid_at',
+        'bukti_bayar',
+        'bukti_dikirim_at',
     ];
 
     protected $casts = [
-        'jumlah'  => 'integer',
+        'jumlah' => 'integer',
         'paid_at' => 'datetime',
+        'bukti_dikirim_at' => 'datetime',
     ];
 
     public function order(): BelongsTo

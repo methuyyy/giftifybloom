@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="<?php echo e(str_replace('_', '-', app()->getLocale())); ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pick Your Greenery — Giftify Bloom</title>
+    <title><?php echo e(__('Pick Your Greenery')); ?> — Giftify Bloom</title>
     <?php if(file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot'))): ?>
         <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css', 'resources/js/app.js']); ?>
     <?php else: ?>
         <script src="https://cdn.tailwindcss.com"></script>
     <?php endif; ?>
 </head>
-<body class="bg-gradient-to-b from-[#f5eefc] via-[#f8f4ef] to-[#f5eefc] antialiased min-h-screen w-full overflow-x-hidden">
+<body class="bg-white antialiased min-h-screen w-full overflow-x-hidden">
 
     <?php if (isset($component)) { $__componentOriginala591787d01fe92c5706972626cdf7231 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginala591787d01fe92c5706972626cdf7231 = $attributes; } ?>
@@ -62,29 +62,31 @@
             <div class="w-full flex flex-col items-center text-center mb-10 sm:mb-12 lg:mb-16">
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#6d2857] mb-3"
                     style="font-family: 'Brush Script MT', 'Segoe Script', cursive; font-style: italic;">
-                    Pick Your Greenery
+                    <?php echo e(__('Pick Your Greenery')); ?>
+
                 </h2>
                 <p class="text-sm sm:text-base lg:text-lg text-[#6d2857] font-medium">
-                    Select the greenery for your bouquet (pick at least 1)
+                    <?php echo e(__('Select the greenery for your bouquet (pick at least 1)')); ?>
+
                 </p>
             </div>
 
             <div id="flower-grid"
                  class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-12 sm:mb-14 lg:mb-16 max-w-6xl mx-auto">
                 <?php $__currentLoopData = [
-                    ['key' => 'leafy',     'label' => 'Leafy',     'img' => 'leafy.png'],
-                    ['key' => 'ferm',     'label' => 'Fermata',     'img' => 'ferm.png'],
-                    ['key' => 'eucalyptus',    'label' => 'Eucalyptus',    'img' => 'eucalyptus.png'],
-                    ['key' => 'willow', 'label' => 'Willow', 'img' => 'willow.png'],
+                    ['key' => 'leafy',     'label' => __('Leafy'),     'img' => 'leafy.png'],
+                    ['key' => 'ferm',     'label' => __('Fermata'),     'img' => 'ferm.png'],
+                    ['key' => 'eucalyptus',    'label' => __('Eucalyptus'),    'img' => 'eucalyptus.png'],
+                    ['key' => 'willow', 'label' => __('Willow'), 'img' => 'willow.png'],
                 ]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $f): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div
                         class="flower-card group relative w-full aspect-[4/3] sm:aspect-[5/4] rounded-2xl border-2 border-[#f5f0c0] bg-white cursor-pointer
                                flex flex-col items-center justify-center p-4 sm:p-5
-                               hover:shadow-[0_8px_24px_rgba(109,40,87,0.18)] transition-all duration-300"
+                               hover:shadow-[0_8px_24px_rgba(91,33,182,0.18)] transition-all duration-300"
                         data-greenery="<?php echo e($f['key']); ?>"
                         role="button"
                         tabindex="0"
-                        aria-label="Pilih greenery <?php echo e($f['label']); ?>"
+                        aria-label="<?php echo e(__('Pilih greenery')); ?> <?php echo e($f['label']); ?>"
                     >
                         <div
                             class="check-badge absolute top-2 right-2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#8b5cf6]
@@ -116,21 +118,23 @@
                     id="btn-back"
                     type="button"
                     class="inline-flex items-center justify-center gap-2 px-10 sm:px-12 py-3 sm:py-[14px] rounded-full
-                           text-sm sm:text-base font-semibold text-[#6d2857]
-                           bg-white border-2 border-[#8b5cf6] hover:bg-[#ede9fe]
+                           text-sm sm:text-base font-semibold text-[#8b5cf6]
+                           bg-white border-2 border-[#c4b5fd] hover:bg-[#f5f3ff]
                            shadow-md hover:shadow-xl transition-all duration-200 tracking-wide"
                 >
-                    Back
+                    <?php echo e(__('Back')); ?>
+
                 </button>
                 <button
                     id="btn-next"
                     type="button"
                     class="inline-flex items-center justify-center gap-2 px-10 sm:px-12 py-3 sm:py-[14px] rounded-full
-                           text-sm sm:text-base font-semibold text-[#6d2857]
-                           bg-white border-2 border-[#8b5cf6] hover:bg-[#ede9fe]
-                           shadow-md hover:shadow-xl transition-all duration-200 tracking-wide"
+                           text-sm sm:text-base font-semibold text-white
+                           bg-[#8b5cf6] hover:bg-[#7c3aed]
+                           shadow-[0_8px_20px_rgba(139,92,246,0.28)] hover:-translate-y-0.5 transition-all duration-200 tracking-wide"
                 >
-                    Next →
+                    <?php echo e(__('Next →')); ?>
+
                 </button>
             </div>
 
@@ -171,12 +175,12 @@
                 const badge = card.querySelector('.check-badge');
                 if (isSelected) {
                     card.classList.remove('border-[#f5f0c0]');
-                    card.classList.add('border-[#8b5cf6]', 'bg-[#faf5ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
+                    card.classList.add('border-[#8b5cf6]', 'bg-[#f5f3ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
                     badge.classList.remove('hidden');
                     badge.classList.add('flex');
                 } else {
                     card.classList.add('border-[#f5f0c0]');
-                    card.classList.remove('border-[#8b5cf6]', 'bg-[#faf5ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
+                    card.classList.remove('border-[#8b5cf6]', 'bg-[#f5f3ff]', 'shadow-[0_10px_28px_rgba(139,92,246,0.28)]');
                     badge.classList.add('hidden');
                     badge.classList.remove('flex');
                 }
@@ -208,9 +212,10 @@
 
             btnNext.addEventListener('click', function () {
                 if (selected.size < 1) {
-                    alert('Please pick at least 1 greenery!');
+                    alert('<?php echo e(__("Please pick at least 1 greenery!")); ?>');
                     return;
                 }
+                sessionStorage.setItem('gb_greenery', Array.from(selected).join(', '));
                 window.location.href = nextUrl;
             });
         });

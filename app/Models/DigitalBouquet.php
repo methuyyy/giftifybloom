@@ -11,6 +11,7 @@ class DigitalBouquet extends Model
         'user_id',
         'slug',
         'flower',
+        'flowers',
         'flower_img',
         'greenery',
         'card_style',
@@ -24,5 +25,12 @@ class DigitalBouquet extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'flowers' => 'array',
+        ];
     }
 }

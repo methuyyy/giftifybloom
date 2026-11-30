@@ -11,13 +11,13 @@ return new class extends Migration
         Schema::create('product_images', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('id_product')
+            $table->foreignId('product_id')
                 ->constrained('products')
                 ->cascadeOnDelete();
 
-            $table->string('image');
+            $table->string('url');
 
-            $table->string('thumbnail')->nullable();
+            $table->unsignedTinyInteger('urutan')->default(0);
 
             $table->timestamps();
         });

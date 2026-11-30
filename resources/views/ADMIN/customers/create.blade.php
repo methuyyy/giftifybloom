@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Tambah Pelanggan')
 
 @section('content')
@@ -17,7 +17,7 @@
 </div>
 
 <div class="max-w-xl">
-    <form method="POST" action="{{ route('admin.customers.store') }}">
+    <form method="POST" action="{{ route('admin.customers.store') }}" data-ajax data-ajax-success="redirect">
         @csrf
 
         <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-6 flex flex-col gap-4">
@@ -26,7 +26,7 @@
 
             {{-- Nama --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Nama Lengkap <span class="text-red-400">*</span>
                 </label>
                 <input type="text" name="nama" value="{{ old('nama') }}"
@@ -39,7 +39,7 @@
 
             {{-- Username --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Username <span class="text-red-400">*</span>
                 </label>
                 <input type="text" name="username" value="{{ old('username') }}"
@@ -52,7 +52,7 @@
 
             {{-- Email --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Email <span class="text-red-400">*</span>
                 </label>
                 <input type="email" name="email" value="{{ old('email') }}"
@@ -65,7 +65,7 @@
 
             {{-- No HP --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     No. HP
                     <span class="text-[#b3a7c2] font-normal ml-1">(opsional)</span>
                 </label>
@@ -80,7 +80,7 @@
 
             {{-- Password --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Password <span class="text-red-400">*</span>
                 </label>
                 <input type="password" name="password"
@@ -93,7 +93,7 @@
 
             {{-- Konfirmasi Password --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Konfirmasi Password <span class="text-red-400">*</span>
                 </label>
                 <input type="password" name="password_confirmation"

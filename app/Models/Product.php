@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Product extends Model
 {
@@ -23,10 +23,15 @@ class Product extends Model
     ];
 
     protected $casts = [
-        'harga'      => 'decimal:2',
-        'harga_coret'=> 'decimal:2',
-        'stok'       => 'integer',
+        'harga' => 'decimal:2',
+        'harga_coret' => 'decimal:2',
+        'stok' => 'integer',
     ];
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', 'aktif');
+    }
 
     public function category(): BelongsTo
     {
@@ -40,21 +45,16 @@ class Product extends Model
 
     public function orderItems(): HasMany
     {
-        return $this->hasMany(OrderItem::class, 'id_product');
+        return $this->hasMany(OrderItem::class, 'product_id');
     }
 
-    public function carts(): HasMany
+    public function cartItems(): HasMany
     {
-        return $this->hasMany(Cart::class, 'id_product');
+        return $this->hasMany(CartItem::class, 'product_id');
     }
 
-    public function customBukets(): BelongsToMany
+    public function reviews(): HasMany
     {
-        return $this->belongsToMany(
-            CustomBucket::class,
-            'product_custom_bukets',
-            'id_product',
-            'id_custom_buket'
-        );
+        return $this->hasMany(Review::class);
     }
 }

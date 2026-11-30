@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿﻿@extends('admin.layouts.app')
 @section('title', 'Tambah Produk')
 
 @section('content')
@@ -17,7 +17,7 @@
     </div>
 </div>
 
-<form method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data">
+<form method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data" data-ajax data-ajax-success="redirect">
     @csrf
 
     <div class="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-5">
@@ -32,7 +32,7 @@
                 <div class="flex flex-col gap-4">
                     {{-- Nama --}}
                     <div>
-                        <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                        <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                             Nama Produk <span class="text-red-400">*</span>
                         </label>
                         <input type="text" name="nama" value="{{ old('nama') }}"
@@ -47,7 +47,7 @@
 
                     {{-- Kategori --}}
                     <div>
-                        <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                        <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                             Kategori <span class="text-red-400">*</span>
                         </label>
                         <select name="category_id"
@@ -69,7 +69,7 @@
                     {{-- Harga & Stok --}}
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                            <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                                 Harga (Rp) <span class="text-red-400">*</span>
                             </label>
                             <input type="number" name="harga" value="{{ old('harga') }}"
@@ -82,7 +82,7 @@
                             @enderror
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                            <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                                 Stok <span class="text-red-400">*</span>
                             </label>
                             <input type="number" name="stok" value="{{ old('stok', 0) }}"
@@ -98,7 +98,7 @@
 
                     {{-- Deskripsi --}}
                     <div>
-                        <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">Deskripsi</label>
+                        <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">Deskripsi</label>
                         <textarea name="deskripsi" rows="4"
                                   placeholder="Tuliskan deskripsi produk..."
                                   class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe]
@@ -117,7 +117,7 @@
 
             <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
                 <h2 class="text-sm font-bold text-gray-800 mb-1">Foto Produk</h2>
-                <p class="text-xs text-[#a18bb5] mb-4">Maksimal 5 foto. Format JPG, PNG, atau WebP. Maks. 2 MB per foto.</p>
+                <p class="text-xs text-[#a18bb5] mb-4">Maksimal 5 foto. Format JPG, PNG, atau WebP. Maks. 2 MB per foto. Setiap foto akan dipotong 1:1 (1000 × 1000 px).</p>
 
                 {{-- Drop zone --}}
                 <div id="dropzone"
@@ -174,9 +174,17 @@
     const MAX        = 5;
     let files        = [];
 
-    input.addEventListener('change', function () {
+    input.addEventListener('change', async function () {
         const selected = Array.from(this.files).slice(0, MAX - files.length);
-        files = files.concat(selected).slice(0, MAX);
+        this.value = '';
+        // Setiap foto dipotong 1:1 dulu sebelum ditambahkan
+        for (let i = 0; i < selected.length; i++) {
+            if (files.length >= MAX) { break; }
+            const cropped = window.GiftifyCropper
+                ? await window.GiftifyCropper.crop(selected[i], i, selected.length)
+                : selected[i];
+            if (cropped) { files.push(cropped); }
+        }
         renderPreviews();
         // Rebuild DataTransfer so the input always has the combined file list
         rebuildInput();
@@ -233,4 +241,8 @@
 })();
 </script>
 
+@endsection
+
+@section('body-modals')
+    <x-image-cropper />
 @endsection

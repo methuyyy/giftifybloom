@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Edit Pelanggan')
 
 @section('content')
@@ -17,7 +17,7 @@
 </div>
 
 <div class="max-w-xl">
-    <form method="POST" action="{{ route('admin.customers.update', $customer) }}">
+    <form method="POST" action="{{ route('admin.customers.update', $customer) }}" data-ajax data-ajax-success="redirect">
         @csrf
         @method('PUT')
 
@@ -27,7 +27,7 @@
 
             {{-- Nama --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Nama Lengkap <span class="text-red-400">*</span>
                 </label>
                 <input type="text" name="nama" value="{{ old('nama', $customer->nama) }}"
@@ -39,7 +39,7 @@
 
             {{-- Username --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Username <span class="text-red-400">*</span>
                 </label>
                 <input type="text" name="username" value="{{ old('username', $customer->username) }}"
@@ -51,7 +51,7 @@
 
             {{-- Email --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     Email <span class="text-red-400">*</span>
                 </label>
                 <input type="email" name="email" value="{{ old('email', $customer->email) }}"
@@ -63,7 +63,7 @@
 
             {{-- No HP --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">
                     No. HP <span class="text-[#b3a7c2] font-normal ml-1">(opsional)</span>
                 </label>
                 <input type="text" name="no_hp" value="{{ old('no_hp', $customer->no_hp) }}"
@@ -101,7 +101,7 @@
 
             {{-- Password --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">Password Baru</label>
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">Password Baru</label>
                 <input type="password" name="password"
                        placeholder="Minimal 8 karakter"
                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#faf5ff] border
@@ -112,7 +112,7 @@
 
             {{-- Konfirmasi Password --}}
             <div>
-                <label class="block text-xs font-semibold text-[#6d2857] mb-1.5">Konfirmasi Password Baru</label>
+                <label class="block text-xs font-semibold text-[#5b21b6] mb-1.5">Konfirmasi Password Baru</label>
                 <input type="password" name="password_confirmation"
                        placeholder="Ulangi password baru"
                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe]

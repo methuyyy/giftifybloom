@@ -8,25 +8,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('contacts', function (Blueprint $table) {
+        Schema::create('contact_messages', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('id_user')
-                ->constrained('users')
-                ->cascadeOnDelete();
-
-            $table->string('nama');
-
+            $table->string('name');
             $table->string('email');
-
             $table->text('message');
-
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('contacts');
+        Schema::dropIfExists('contact_messages');
     }
 };

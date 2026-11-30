@@ -19,7 +19,7 @@ class WishlistController extends Controller
         ]);
 
         $productId = (int) $request->product_id;
-        $userId    = Auth::id();
+        $userId = Auth::id();
 
         $existing = Wishlist::where('user_id', $userId)
             ->where('product_id', $productId)
@@ -30,7 +30,7 @@ class WishlistController extends Controller
             $inWishlist = false;
         } else {
             Wishlist::create([
-                'user_id'    => $userId,
+                'user_id' => $userId,
                 'product_id' => $productId,
             ]);
             $inWishlist = true;
@@ -39,7 +39,7 @@ class WishlistController extends Controller
         if ($request->expectsJson()) {
             return response()->json([
                 'in_wishlist' => $inWishlist,
-                'count'       => Wishlist::where('user_id', $userId)->count(),
+                'count' => Wishlist::where('user_id', $userId)->count(),
             ]);
         }
 

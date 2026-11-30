@@ -25,7 +25,13 @@ return new class extends Migration
 
             $table->string('no_hp', 20)->nullable();
 
+            $table->string('foto_profil')->nullable();
+
             $table->boolean('is_verified')->default(false);
+
+            $table->boolean('is_blocked')->default(false);
+
+            $table->rememberToken();
 
             $table->string('galeri_buket')->nullable();
 

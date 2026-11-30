@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Pesan')
 
 @section('content')
@@ -37,7 +37,7 @@
                 </div>
                 <p class="text-xs text-[#8b7aa0] truncate mb-0.5">{{ $msg->email }}</p>
                 @if ($msg->subject)
-                    <p class="text-xs font-semibold text-[#6d2857] truncate">{{ $msg->subject }}</p>
+                    <p class="text-xs font-semibold text-[#5b21b6] truncate">{{ $msg->subject }}</p>
                 @endif
                 <p class="text-xs text-gray-500 truncate mt-0.5">{{ $msg->message }}</p>
             </div>

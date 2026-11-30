@@ -1,72 +1,88 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Ulasan')
 
 @section('content')
-@php
-    $reviews = [
-        ['customer'=>'Aretha Putri', 'product'=>'Sweet Bloom Bouquet','rating'=>5,'comment'=>'Bunganya cantik banget! Suka sekali 🌸','date'=>'5 Sep 2025'],
-        ['customer'=>'Salsa Amelia', 'product'=>'Gift Box Couple',    'rating'=>5,'comment'=>'"Paketnya rapi dan bunga segar banget!"','date'=>'4 Sep 2025'],
-        ['customer'=>'Nabila Zahra', 'product'=>'Lavender Love',      'rating'=>4,'comment'=>'Bagus, tapi pengiriman sedikit lama.','date'=>'3 Sep 2025'],
-        ['customer'=>'Citra Dewi',   'product'=>'Sunshine Bouquet',   'rating'=>5,'comment'=>'"Sangat puas! Recommended"','date'=>'2 Sep 2025'],
-        ['customer'=>'Rani Lestari', 'product'=>'Couple Package',     'rating'=>4,'comment'=>'"Bunga indah, pasangan suka!"','date'=>'1 Sep 2025'],
-    ];
-@endphp
-
-<div class="mb-5">
-    <h1 class="text-lg font-bold text-gray-800">Ulasan</h1>
-    <p class="text-xs text-[#a18bb5] mt-0.5">Pantau ulasan pelanggan Giftify Bloom.</p>
+<div class="flex items-center justify-between mb-5">
+    <div>
+        <h1 class="text-lg font-bold text-gray-800">Ulasan</h1>
+        <p class="text-xs text-[#a18bb5] mt-0.5">Pilih maksimal 3 ulasan untuk ditampilkan di landing. Ulasan datang dari pelanggan di halaman produk.</p>
+    </div>
+    <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#f5f0ff] text-[#5b21b6]">
+        {{ $featuredCount }}/3 ditampilkan di landing
+    </span>
 </div>
 
-{{-- Rating summary --}}
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
-    @foreach ([['Total Ulasan','248','⭐'],['Rating Rata-rata','4.8','🏆'],['Bintang 5','198','💜'],['Perlu Respon','12','💬']] as $s)
-        <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-4 flex items-center gap-3">
-            <span class="text-2xl">{{ $s[2] }}</span>
-            <div>
-                <p class="text-xs text-[#a18bb5]">{{ $s[0] }}</p>
-                <p class="text-sm font-extrabold text-gray-800">{{ $s[1] }}</p>
-            </div>
-        </div>
-    @endforeach
+@if (session('success'))
+    <div class="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-4 py-3 rounded-xl">✓ {{ session('success') }}</div>
+@endif
+@if (session('error'))
+    <div class="mb-4 bg-red-50 border border-red-200 text-red-600 text-sm font-medium px-4 py-3 rounded-xl">⚠ {{ session('error') }}</div>
+@endif
+
+<div class="flex items-center gap-2 mb-4">
+    <a href="{{ route('admin.reviews') }}" class="text-xs font-semibold {{ request()->boolean('featured') ? 'text-[#8b7aa0]' : 'text-[#7c3aed] underline' }}">Semua</a>
+    <span class="text-[#e0d7f5]">|</span>
+    <a href="{{ route('admin.reviews', ['featured' => 1]) }}" class="text-xs font-semibold {{ request()->boolean('featured') ? 'text-[#7c3aed] underline' : 'text-[#8b7aa0]' }}">Yang ditampilkan di landing</a>
 </div>
 
-<div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
+<div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-[#f5f0ff]">
-                    <th class="text-left pb-3 pr-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Pelanggan</th>
-                    <th class="text-left pb-3 pr-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Produk</th>
-                    <th class="text-left pb-3 pr-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Rating</th>
-                    <th class="text-left pb-3 pr-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Komentar</th>
-                    <th class="text-left pb-3 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Tanggal</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Produk</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Pelanggan</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Rating</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Komentar</th>
+                    <th class="text-center py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Tampil</th>
+                    <th class="text-center py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Setujui</th>
+                    <th class="text-right py-3 px-4 text-xs font-semibold text-[#b3a7c2] uppercase tracking-wide">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-[#faf5ff]">
-                @foreach ($reviews as $r)
-                    <tr class="hover:bg-[#faf8ff] transition-colors">
-                        <td class="py-3 pr-4">
-                            <div class="flex items-center gap-2">
-                                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#c4b5fd] to-[#a78bfa] flex items-center justify-center shrink-0">
-                                    <span class="text-[9px] font-bold text-white">{{ substr($r['customer'],0,1) }}</span>
-                                </div>
-                                <span class="font-medium text-gray-700 text-xs">{{ $r['customer'] }}</span>
-                            </div>
+                @forelse ($reviews as $r)
+                    <tr class="hover:bg-[#faf8ff] transition-colors align-top">
+                        <td class="py-3 px-4 text-gray-700 font-medium max-w-[160px] truncate">{{ $r->product?->nama ?? '(dihapus)' }}</td>
+                        <td class="py-3 px-4 text-gray-600">{{ $r->user?->nama ?? $r->user?->username ?? 'Pelanggan' }}</td>
+                        <td class="py-3 px-4">
+                            <span class="text-amber-400 text-sm">
+                                @for ($i = 1; $i <= 5; $i++){{ $i <= $r->rating ? '★' : '☆' }}@endfor
+                            </span>
                         </td>
-                        <td class="py-3 pr-4 text-gray-500 text-xs">{{ $r['product'] }}</td>
-                        <td class="py-3 pr-4">
-                            <div class="flex gap-0.5">
-                                @for ($i=1; $i<=5; $i++)
-                                    <span class="text-sm {{ $i <= $r['rating'] ? 'text-amber-400' : 'text-gray-200' }}">★</span>
-                                @endfor
-                            </div>
+                        <td class="py-3 px-4 text-gray-600 max-w-[260px]">{{ $r->komentar }}</td>
+                        <td class="py-3 px-4 text-center">
+                            <form method="POST" action="{{ route('admin.reviews.feature', $r) }}" data-ajax data-ajax-success="reload">
+                                @csrf
+                                <button class="px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors {{ $r->is_featured ? 'bg-[#8b5cf6] text-white' : 'bg-[#f5f0ff] text-[#8b7aa0] hover:bg-[#ede9fe]' }}">
+                                    {{ $r->is_featured ? '✓ Landing' : 'Tampilkan' }}
+                                </button>
+                            </form>
                         </td>
-                        <td class="py-3 pr-4 text-gray-600 text-xs max-w-[200px] truncate">{{ $r['comment'] }}</td>
-                        <td class="py-3 text-xs text-[#b3a7c2]">{{ $r['date'] }}</td>
+                        <td class="py-3 px-4 text-center">
+                            <form method="POST" action="{{ route('admin.reviews.approve', $r) }}" data-ajax data-ajax-success="reload">
+                                @csrf
+                                <button class="px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors {{ $r->is_verified ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-400' }}">
+                                    {{ $r->is_verified ? 'Tampil' : 'Sembunyi' }}
+                                </button>
+                            </form>
+                        </td>
+                        <td class="py-3 px-4 text-right">
+                            <form method="POST" action="{{ route('admin.reviews.destroy', $r) }}" class="inline" data-ajax data-confirm="Hapus ulasan ini?" data-ajax-remove="tr">
+                                @csrf
+                                @method('DELETE')
+                                <button class="text-red-400 hover:underline text-xs font-semibold">Hapus</button>
+                            </form>
+                        </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="7" class="py-10 text-center text-[#b3a7c2]">Belum ada ulasan. Pelanggan dapat mengulas dari halaman detail produk.</td></tr>
+                @endforelse
             </tbody>
         </table>
     </div>
 </div>
+
+@if ($reviews->hasPages())
+    <div class="mt-5">{{ $reviews->links() }}</div>
+@endif
 @endsection

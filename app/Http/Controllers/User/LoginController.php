@@ -13,15 +13,25 @@ class LoginController extends Controller
 {
     public function __construct(private CartService $cartService) {}
 
-    public function showLoginForm(): View
+    public function showLoginForm(Request $request): View
     {
+        // Simpan URL tujuan ke session agar redirect()->intended() bisa bekerja
+        // setelah login berhasil (misalnya dari tombol "Login untuk Checkout").
+        if ($request->filled('redirect')) {
+            $redirect = $request->query('redirect');
+            // Pastikan URL masih di domain yang sama (hindari open redirect)
+            if (str_starts_with($redirect, url('/'))) {
+                session()->put('url.intended', $redirect);
+            }
+        }
+
         return view('user.login');
     }
 
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email'    => ['required', 'email'],
+            'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
@@ -31,7 +41,10 @@ class LoginController extends Controller
             // Merge cart session ke DB setelah login
             $this->cartService->mergeSessionToDb(Auth::id());
 
-            // Redirect admin ke dashboard, user ke home
+            // Redirect admin/super_admin ke dashboard, user ke home
+            if (Auth::user()->role === 'super_admin') {
+                return redirect()->route('super_admin.dashboard');
+            }
             if (Auth::user()->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }
@@ -49,6 +62,7 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/');
     }
 }

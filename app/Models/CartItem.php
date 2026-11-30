@@ -15,7 +15,7 @@ class CartItem extends Model
     ];
 
     protected $casts = [
-        'qty'               => 'integer',
+        'qty' => 'integer',
         'harga_saat_tambah' => 'decimal:2',
     ];
 

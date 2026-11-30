@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -9,319 +9,283 @@
     @else
         <script src="https://cdn.tailwindcss.com"></script>
     @endif
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        .material-symbols-rounded { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; user-select: none; }
+        .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
 </head>
-<body class="bg-gradient-to-br from-[#f7efff] via-[#fbf6ff] to-[#fff5f0] antialiased min-h-screen w-full overflow-x-hidden relative"
-      data-ongkir="{{ $ongkir }}">
-
-    {{-- Decorative SVG --}}
-    <svg xmlns="http://www.w3.org/2000/svg"
-         class="absolute top-24 left-2 w-16 sm:w-24 lg:w-36 opacity-30 pointer-events-none"
-         viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.3"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2c1.5 3.5 4 4 4 7a4 4 0 0 1-8 0c0-3 2.5-3.5 4-7z"/>
-        <path d="M12 9v13"/>
-        <path d="M5 12c1-1.5 2.5-1.5 3.5 0M19 12c-1-1.5-2.5-1.5-3.5 0"/>
-        <path d="M7.5 14c1-1.5 2-1 2.5 0M16.5 14c-1-1.5-2-1-2.5 0"/>
-    </svg>
+<body class="bg-white antialiased min-h-screen w-full overflow-x-hidden" data-ongkir="{{ $ongkir }}">
 
     <x-navbar />
-    <div class="mt-40"></div>
+    <div class="mt-[74px]"></div>
 
-    {{-- Flash --}}
+
+{{-- Beri padding atas yang cukup agar teks "Keranjang Belanja" tidak tertutup --}}
+<main class="mx-auto max-w-6xl px-4 pt-28 pb-16">
+</main>
+
     @if (session('success'))
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-4">
-            <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-4 py-3 rounded-xl">
-                <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 mb-4">
+            <div class="flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-4 py-3 rounded-xl">
+                <span class="material-symbols-rounded icon-filled text-xl shrink-0">check_circle</span>
                 {{ session('success') }}
             </div>
         </div>
     @endif
 
-    {{-- Guest notice --}}
     @guest
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-5">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 mb-4">
             <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-700 text-sm font-medium px-4 py-3 rounded-xl">
-                <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
-                </svg>
+                <span class="material-symbols-rounded icon-filled text-xl shrink-0">warning</span>
                 <span>
-                    Kamu belum login. Keranjang ini hanya tersimpan sementara.
-                    <a href="{{ route('login') }}" class="underline font-bold hover:text-amber-900">Login</a>
-                    agar keranjang tersimpan permanen.
+                    {{ __('Kamu belum login. Keranjang ini hanya tersimpan sementara.') }}
+                    <a href="{{ route('login') }}" class="underline font-bold hover:text-amber-900">{{ __('Login') }}</a>
+                    {{ __('agar keranjang tersimpan permanen.') }}
                 </span>
             </div>
         </div>
     @endguest
 
-    <section class="w-full relative py-8 sm:py-10 lg:py-14 z-10">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-            <div class="w-full grid grid-cols-1 lg:grid-cols-[1.4fr_0.9fr] gap-6 sm:gap-8 lg:gap-10 items-start">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pb-20">
 
-                {{-- ══ KIRI: DAFTAR ITEM ══ --}}
-                <div class="w-full flex flex-col gap-6">
+        {{-- Page Header --}}
+        <div class="flex items-center gap-3 mb-8">
+            <a href="{{ route('shop') }}" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors shrink-0">
+                <span class="material-symbols-rounded text-xl">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">{{ __('Keranjang Belanja') }}</h1>
+                <p class="text-sm text-gray-400 mt-0.5">{{ $items->sum('qty') }} {{ __('item dalam keranjang') }}</p>
+            </div>
+        </div>
 
-                    <div id="cart-items" class="w-full flex flex-col gap-5 sm:gap-6">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6 items-start">
 
-                        @forelse ($items as $item)
-                            <article
-                                class="cart-item group w-full bg-white/80 backdrop-blur-sm border border-[#ecdfff]
-                                       rounded-3xl p-4 sm:p-5 lg:p-6
-                                       shadow-[0_14px_36px_rgba(109,40,87,0.08)] transition-all duration-200"
-                                data-id="{{ $item['id'] }}"
-                                data-price="{{ $item['price'] }}"
-                            >
-                                <div class="w-full flex items-start gap-4 sm:gap-5 lg:gap-6">
+            {{-- LEFT: Item list --}}
+            <div id="cart-items" class="w-full flex flex-col gap-3">
 
-                                    {{-- Gambar --}}
-                                    <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 shrink-0 rounded-2xl
-                                                bg-gradient-to-b from-[#8c52a5] to-[#6e3787] p-2.5 sm:p-3
-                                                shadow-[0_10px_22px_rgba(109,40,87,0.22)] overflow-hidden">
-                                        @if ($item['img'])
-                                            <img src="{{ $item['img'] }}"
-                                                 alt="{{ $item['name'] }}"
-                                                 class="w-full h-full object-contain drop-shadow-md"/>
-                                        @else
-                                            <div class="w-full h-full flex items-center justify-center">
-                                                <svg class="h-10 w-10 text-white/60" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                                                </svg>
-                                            </div>
-                                        @endif
-                                    </div>
+                @forelse ($items as $item)
+                    <article
+                        class="cart-item w-full bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 transition-all hover:shadow-md"
+                        data-id="{{ $item['id'] }}"
+                        data-price="{{ $item['price'] }}"
+                    >
+                        <div class="flex items-start gap-4">
 
-                                    <div class="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4">
-                                        <div class="w-full flex items-start justify-between gap-3">
-                                            <div class="flex flex-col gap-1 min-w-0">
-                                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#6d2857] tracking-tight leading-tight">
-                                                    {{ $item['name'] }}
-                                                </h3>
-                                                @if ($item['tag'])
-                                                    <p class="text-sm sm:text-base text-[#8b5cf6] font-medium">
-                                                        {{ $item['tag'] }}
-                                                    </p>
-                                                @endif
-                                            </div>
-
-                                            {{-- Hapus item --}}
-                                            <form method="POST"
-                                                  action="{{ route('cart.remove', $item['id']) }}"
-                                                  class="shrink-0">
-                                                @csrf
-                                                <button type="submit"
-                                                        class="mt-1 w-8 h-8 rounded-full inline-flex items-center justify-center
-                                                               text-gray-400 hover:text-[#b91c1c] hover:bg-red-50 transition-colors"
-                                                        aria-label="Hapus item">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                                         stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                                                    </svg>
-                                                </button>
-                                            </form>
-                                        </div>
-
-                                        <div class="w-full flex flex-wrap items-center justify-between gap-4 sm:gap-5">
-                                            <p class="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#6d2857] tracking-wide leading-none">
-                                                Rp {{ number_format($item['price'], 0, ',', '.') }}
-                                            </p>
-
-                                            {{-- Qty control --}}
-                                            <form method="POST"
-                                                  action="{{ route('cart.update', $item['id']) }}"
-                                                  class="qty-form">
-                                                @csrf
-                                                <input type="hidden" name="qty" class="qty-hidden" value="{{ $item['qty'] }}"/>
-                                                <div class="qty-control flex items-center border-2 border-[#d9c7ee] rounded-full bg-white overflow-hidden shadow-sm">
-                                                    <button type="button"
-                                                            class="qty-minus w-11 h-10 sm:w-12 sm:h-11 inline-flex items-center justify-center
-                                                                   text-[#6d2857] hover:bg-[#f5edff] transition-colors text-xl sm:text-2xl font-bold
-                                                                   disabled:opacity-40 disabled:cursor-not-allowed"
-                                                            aria-label="Kurang"
-                                                            {{ $item['qty'] <= 1 ? 'disabled' : '' }}>
-                                                        &minus;
-                                                    </button>
-                                                    <span class="qty-value w-10 sm:w-12 h-10 sm:h-11 inline-flex items-center justify-center
-                                                                  text-base sm:text-lg font-bold text-[#3d1f48] tabular-nums select-none">
-                                                        {{ $item['qty'] }}
-                                                    </span>
-                                                    <button type="button"
-                                                            class="qty-plus w-11 h-10 sm:w-12 sm:h-11 inline-flex items-center justify-center
-                                                                   text-[#6d2857] hover:bg-[#f5edff] transition-colors text-xl sm:text-2xl font-bold"
-                                                            aria-label="Tambah">
-                                                        +
-                                                    </button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="mt-5 pt-4 border-t border-[#ecdfff] flex items-end justify-between">
-                                    <div class="flex flex-col gap-1">
-                                        <span class="text-xs sm:text-sm font-semibold text-gray-700 tracking-wide">
-                                            Estimasi Total
-                                        </span>
-                                        <p class="item-estimate text-xl sm:text-2xl font-extrabold text-[#6d2857] tracking-wide leading-none">
-                                            Rp {{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}
-                                        </p>
-                                    </div>
-                                </div>
-                            </article>
-                        @empty
-                            <div class="w-full flex flex-col items-center justify-center py-16 text-center gap-4">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-[#d9c7ee]" fill="none"
-                                     stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
-                                </svg>
-                                <p class="text-lg font-bold text-[#6d2857]">Keranjangmu masih kosong 🌸</p>
-                                <p class="text-sm text-gray-500">Yuk pilih buket favoritmu!</p>
-                                <a href="{{ route('shop') }}"
-                                   class="mt-2 inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed]
-                                          text-white font-bold text-sm px-6 py-3 transition-all">
-                                    Shop Now
-                                </a>
+                            {{-- Image --}}
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl bg-[#f5f3ff] overflow-hidden flex items-center justify-center">
+                                @if ($item['img'])
+                                    <img src="{{ $item['img'] }}" alt="{{ $item['name'] }}" class="w-full h-full object-contain p-2"/>
+                                @else
+                                    <span class="material-symbols-rounded text-4xl text-[#c4b5fd]">local_florist</span>
+                                @endif
                             </div>
-                        @endforelse
 
+                            {{-- Info --}}
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-tight truncate">{{ $item['name'] }}</h3>
+                                        @if ($item['tag'])
+                                            <p class="text-sm text-[#8b5cf6] font-medium mt-0.5">{{ $item['tag'] }}</p>
+                                        @endif
+                                        <p class="text-base font-bold text-gray-900 mt-2">@currency($item['price'])</p>
+                                    </div>
+
+                                    {{-- Delete --}}
+                                    <form method="POST" action="{{ route('cart.remove', $item['id']) }}" class="shrink-0"
+                                          data-ajax
+                                          data-cart-remove
+                                          data-ajax-message="{{ __('Item dihapus dari keranjang.') }}"
+                                          data-confirm="{{ __('Hapus item ini dari keranjang?') }}">
+                                        @csrf
+                                        <button type="submit"
+                                                class="w-8 h-8 rounded-full inline-flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
+                                                aria-label="{{ __('Hapus item') }}">
+                                            <span class="material-symbols-rounded text-lg">close</span>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                {{-- Bottom: subtotal + qty --}}
+                                <div class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-gray-50">
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-medium mb-0.5">{{ __('Subtotal') }}</p>
+                                        <p class="item-estimate text-sm font-bold text-[#8b5cf6]">@currency($item['price'] * $item['qty'])</p>
+                                    </div>
+
+                                    <form method="POST" action="{{ route('cart.update', $item['id']) }}" class="qty-form" data-ajax>
+                                        @csrf
+                                        <input type="hidden" name="qty" class="qty-hidden" value="{{ $item['qty'] }}"/>
+                                        <div class="qty-control flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-full p-1">
+                                            <button type="button"
+                                                    class="qty-minus w-8 h-8 inline-flex items-center justify-center rounded-full text-gray-500 hover:bg-white hover:text-gray-900 hover:shadow-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                                    aria-label="{{ __('Kurang') }}"
+                                                    {{ $item['qty'] <= 1 ? 'disabled' : '' }}>
+                                                <span class="material-symbols-rounded text-lg">remove</span>
+                                            </button>
+                                            <span class="qty-value w-9 text-center text-sm font-bold text-gray-900 tabular-nums select-none">{{ $item['qty'] }}</span>
+                                            <button type="button"
+                                                    class="qty-plus w-8 h-8 inline-flex items-center justify-center rounded-full text-gray-500 hover:bg-white hover:text-gray-900 hover:shadow-sm transition-all"
+                                                    aria-label="{{ __('Tambah') }}">
+                                                <span class="material-symbols-rounded text-lg">add</span>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                @empty
+                    <div class="w-full bg-white rounded-2xl border border-gray-100 p-16 flex flex-col items-center justify-center text-center gap-4">
+                        <div class="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center">
+                            <span class="material-symbols-rounded text-5xl text-gray-300">shopping_cart</span>
+                        </div>
+                        <div>
+                            <p class="text-lg font-semibold text-gray-700">{{ __('Keranjang masih kosong') }}</p>
+                            <p class="text-sm text-gray-400 mt-1">{{ __('Yuk pilih buket favoritmu!') }}</p>
+                        </div>
+                        <a href="{{ route('shop') }}"
+                           class="mt-1 inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-semibold text-sm px-6 py-2.5 transition-all shadow-sm">
+                            <span class="material-symbols-rounded text-lg">storefront</span>
+                            {{ __('Lihat Produk') }}
+                        </a>
+                    </div>
+                @endforelse
+
+            </div>
+
+            {{-- RIGHT: Summary --}}
+            <aside class="w-full flex flex-col gap-4 lg:sticky lg:top-24">
+
+                <div class="w-full bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
+
+                    <h2 class="text-base font-bold text-gray-900 mb-5 flex items-center gap-2">
+                        <span class="material-symbols-rounded text-xl text-[#8b5cf6]">receipt_long</span>
+                        {{ __('Ringkasan Pesanan') }}
+                    </h2>
+
+                    <div class="space-y-3 pb-4 mb-4 border-b border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">{{ __('Subtotal') }} (<span id="count-items">{{ $items->sum('qty') }}</span> {{ __('item') }})</span>
+                            <span id="subtotal" class="text-sm font-semibold text-gray-900">@currency($subtotal)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">{{ __('Ongkos Kirim GoSend') }}</span>
+                            <span id="shipping-cost" class="text-right text-sm font-semibold {{ $items->isEmpty() ? 'text-gray-400' : 'text-amber-600' }}">
+                                {{ $items->isEmpty() ? '—' : __('Dibayar terpisah') }}
+                            </span>
+                        </div>
                     </div>
 
-                    {{-- Footer dekoratif --}}
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-sm font-bold text-gray-900">{{ __('Total Produk') }}</span>
+                        <span id="grand-total" class="text-xl font-bold text-[#8b5cf6] tabular-nums">@currency($grand)</span>
+                    </div>
+
+                    {{-- Catatan --}}
+                    <form method="POST" action="{{ route('cart.catatan') }}" id="form-catatan" class="mb-5">
+                        @csrf
+                        <label class="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mb-2">
+                            <span class="material-symbols-rounded text-base text-gray-400">notes</span>
+                            {{ __('Catatan Pesanan') }}
+                        </label>
+                        <textarea name="catatan" id="catatan" rows="3" maxlength="500"
+                                  placeholder="{{ __('Tulis catatan untuk pesanan ini...') }}"
+                                  class="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/30 focus:border-[#8b5cf6] transition-all resize-none leading-relaxed">{{ $catatan }}</textarea>
+                        <p id="catatan-status" class="text-[11px] text-gray-400 mt-1 h-4"></p>
+                    </form>
+
+                    {{-- Metode Pembayaran --}}
+                    <div class="mb-5">
+                        <p class="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mb-3">
+                            <span class="material-symbols-rounded text-base text-gray-400">credit_card</span>
+                            {{ __('Metode Pembayaran') }}
+                        </p>
+                        <div class="flex flex-col gap-2">
+                            @foreach ([
+                                ['value' => 'voucher',  'label' => __('Voucher'),       'icon' => 'confirmation_number'],
+                                ['value' => 'transfer', 'label' => __('Transfer Bank'), 'icon' => 'account_balance'],
+                                ['value' => 'ewallet',  'label' => __('E-Wallet'),      'icon' => 'account_balance_wallet'],
+                            ] as $i => $pm)
+                                <label class="payment-label flex items-center gap-3 rounded-xl border px-3.5 py-2.5 cursor-pointer transition-all
+                                              {{ $i === 0 ? 'border-[#8b5cf6] bg-[#f5f3ff]' : 'border-gray-200 bg-white hover:border-[#c4b5fd] hover:bg-[#fffaf2]' }}">
+                                    <input type="radio" name="payment" value="{{ $pm['value'] }}" class="payment-radio sr-only" {{ $i === 0 ? 'checked' : '' }}/>
+                                    <span class="pay-ring w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-all {{ $i === 0 ? 'border-[#8b5cf6]' : 'border-gray-300' }}">
+                                        <span class="pay-dot w-2 h-2 rounded-full transition-all {{ $i === 0 ? 'bg-[#8b5cf6]' : 'bg-transparent' }}"></span>
+                                    </span>
+                                    <span class="pay-icon material-symbols-rounded text-lg {{ $i === 0 ? 'text-[#8b5cf6]' : 'text-gray-400' }}">{{ $pm['icon'] }}</span>
+                                    <span class="pay-text text-sm font-medium {{ $i === 0 ? 'text-[#6d2857]' : 'text-gray-600' }}">{{ $pm['label'] }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    {{-- CTA Button --}}
                     @if ($items->isNotEmpty())
-                        <footer class="w-full bg-white/60 backdrop-blur-sm rounded-3xl border border-[#ecdfff] px-4 sm:px-8 py-5 sm:py-6 mt-2">
-                            <div class="w-full flex items-center justify-center gap-3 sm:gap-5 text-[#6d2857]">
-                                <span class="h-px bg-[#d9c7ee] flex-1 max-w-[220px]"></span>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/>
-                                </svg>
-                                <p class="text-base sm:text-xl lg:text-[26px] font-semibold italic leading-snug text-center"
-                                   style="font-family:'Brush Script MT','Segoe Script',cursive;">
-                                    Perfect Gift for Loved Ones
+                        @auth
+                            <a href="{{ route('checkout') }}"
+                               class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] text-white font-semibold text-sm py-3.5 px-6 shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:shadow-[0_10px_24px_rgba(139,92,246,0.4)] transition-all duration-200">
+                                <span class="material-symbols-rounded text-lg">shopping_bag</span>
+                                {{ __('Lanjut ke Checkout') }}
+                                <span class="material-symbols-rounded text-base ml-auto opacity-70">chevron_right</span>
+                            </a>
+                        @else
+                            <div class="w-full flex flex-col gap-2">
+                                <a href="{{ route('login') }}?redirect={{ urlencode(route('checkout')) }}"
+                                   class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] text-white font-semibold text-sm py-3.5 px-6 shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:shadow-[0_10px_24px_rgba(139,92,246,0.4)] transition-all duration-200">
+                                    <span class="material-symbols-rounded text-lg">login</span>
+                                    {{ __('Login untuk Checkout') }}
+                                    <span class="material-symbols-rounded text-base ml-auto opacity-70">chevron_right</span>
+                                </a>
+                                <p class="text-center text-xs text-[#a89588]">
+                                    {{ __('Belum punya akun?') }}
+                                    <a href="{{ route('register') }}" class="text-[#8b5cf6] font-semibold hover:underline">{{ __('Daftar gratis') }}</a>
                                 </p>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/>
-                                </svg>
-                                <span class="h-px bg-[#d9c7ee] flex-1 max-w-[220px]"></span>
                             </div>
-                        </footer>
+                        @endauth
+                    @else
+                        <button disabled class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gray-200 text-gray-400 font-semibold text-sm py-3.5 px-6 cursor-not-allowed">
+                            <span class="material-symbols-rounded text-lg">shopping_bag</span>
+                            {{ __('Lanjut ke Checkout') }}
+                        </button>
                     @endif
 
                 </div>
 
-                {{-- ══ KANAN: RINGKASAN ══ --}}
-                <aside class="w-full flex flex-col gap-6 lg:sticky lg:top-6">
-                    <div class="w-full bg-[#f3e9ff]/80 backdrop-blur-sm rounded-3xl border border-[#eaddf9]
-                                shadow-[0_14px_34px_rgba(109,40,87,0.08)] p-5 sm:p-6 lg:p-7">
-
-                        <h2 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#6d2857] mb-5 tracking-tight">
-                            Ringkasan Pesanan
-                        </h2>
-
-                        <div class="w-full space-y-4 border-b border-[#d9c7ee] pb-5">
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-sm sm:text-base text-gray-700 font-medium">
-                                    Subtotal (<span id="count-items">{{ $items->sum('qty') }}</span> item)
-                                </span>
-                                <span id="subtotal" class="text-sm sm:text-base font-bold text-[#6d2857] tabular-nums">
-                                    Rp {{ number_format($subtotal, 0, ',', '.') }}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-sm sm:text-base text-gray-700 font-medium">Ongkos Kirim</span>
-                                <span class="text-sm sm:text-base font-bold text-[#6d2857] tabular-nums">
-                                    Rp {{ number_format($ongkir, 0, ',', '.') }}
-                                </span>
-                            </div>
+                {{-- Trust badges --}}
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-rounded icon-filled text-xl text-[#8b5cf6]">verified_user</span>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700">{{ __('Transaksi Aman') }}</p>
+                            <p class="text-[11px] text-gray-400">{{ __('Data Anda dilindungi') }}</p>
                         </div>
-
-                        <div class="flex items-end justify-between gap-4 mt-5 mb-7">
-                            <span class="text-base sm:text-lg font-bold text-[#6d2857] tracking-wide">Total Estimasi</span>
-                            <span id="grand-total" class="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#6d2857] tracking-wide leading-none tabular-nums">
-                                Rp {{ number_format($grand, 0, ',', '.') }}
-                            </span>
-                        </div>
-
-                        {{-- Catatan --}}
-                        <form method="POST" action="{{ route('cart.catatan') }}" id="form-catatan" class="mb-6">
-                            @csrf
-                            <div class="flex items-center gap-2 mb-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#6d2857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
-                                </svg>
-                                <h3 class="text-base sm:text-lg font-bold text-[#6d2857]">Catatan Pesanan</h3>
-                            </div>
-                            <textarea name="catatan" id="catatan" rows="4" maxlength="500"
-                                      placeholder="Tulis catatan untuk pesanan ini..."
-                                      class="w-full px-4 sm:px-5 py-3.5 rounded-2xl bg-white/90 border border-[#eaddf9]
-                                             text-[#2d1532] text-xs sm:text-sm placeholder:text-[#b3a7c2]
-                                             focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 focus:border-[#8b5cf6]
-                                             transition-all resize-y shadow-sm leading-relaxed">{{ $catatan }}</textarea>
-                            <p id="catatan-status" class="text-[11px] text-[#a18bb5] mt-1 h-4"></p>
-                        </form>
-
-                        {{-- Metode pembayaran --}}
-                        <div class="w-full flex flex-col gap-3 mb-7">
-                            <div class="flex items-center gap-2 mb-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#6d2857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
-                                </svg>
-                                <h3 class="text-base sm:text-lg font-bold text-[#6d2857]">Metode Pembayaran</h3>
-                            </div>
-
-                            @foreach ([
-                                ['value' => 'voucher',  'label' => 'Voucher'],
-                                ['value' => 'transfer', 'label' => 'Transfer Bank'],
-                                ['value' => 'ewallet',  'label' => 'E-Wallet'],
-                            ] as $i => $pm)
-                                <label class="payment-label w-full flex items-center gap-3 rounded-2xl border-2 px-4 sm:px-5 py-3.5 cursor-pointer transition-colors shadow-sm
-                                              {{ $i === 0 ? 'border-[#d9c7ee] bg-[#efe4ff]' : 'border-[#e8dff5] bg-white/60 hover:bg-[#f5edff]' }}">
-                                    <input type="radio" name="payment" value="{{ $pm['value'] }}"
-                                           class="payment-radio sr-only" {{ $i === 0 ? 'checked' : '' }}/>
-                                    <span class="relative inline-flex w-5 h-5 rounded-full border-2 items-center justify-center shrink-0
-                                                  {{ $i === 0 ? 'border-[#8b5cf6]' : 'border-[#c6b6e1]' }}">
-                                        <span class="inline-block w-2.5 h-2.5 rounded-full transition-colors
-                                                      {{ $i === 0 ? 'bg-[#6d2857]' : 'bg-transparent' }}"></span>
-                                    </span>
-                                    <span class="text-sm sm:text-base font-semibold {{ $i === 0 ? 'text-[#6d2857]' : 'text-[#6b5a76]' }}">
-                                        {{ $pm['label'] }}
-                                    </span>
-                                </label>
-                            @endforeach
-                        </div>
-
-                        {{-- Checkout button --}}
-                        @if ($items->isNotEmpty())
-                            <a href="{{ route('checkout') }}"
-                               class="w-full inline-flex items-center justify-center gap-2 rounded-full
-                                      bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#7c50b3]
-                                      text-white font-bold text-base sm:text-lg tracking-wide
-                                      py-4 sm:py-[18px] px-6 sm:px-8
-                                      shadow-[0_18px_38px_rgba(109,40,87,0.32)]
-                                      hover:shadow-[0_22px_44px_rgba(109,40,87,0.42)]
-                                      hover:-translate-y-0.5 active:translate-y-0
-                                      transition-all duration-200">
-                                <span>Check Out</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none"
-                                     stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                                </svg>
-                            </a>
-                        @else
-                            <button disabled
-                                    class="w-full inline-flex items-center justify-center gap-2 rounded-full
-                                           bg-[#d4c5f0] text-white font-bold text-base sm:text-lg tracking-wide
-                                           py-4 sm:py-[18px] px-6 sm:px-8 cursor-not-allowed opacity-60">
-                                <span>Check Out</span>
-                            </button>
-                        @endif
-
                     </div>
-                </aside>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-rounded icon-filled text-xl text-[#8b5cf6]">local_shipping</span>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700">{{ __('Pengiriman Cepat') }}</p>
+                            <p class="text-[11px] text-gray-400">{{ __('GoSend & Pickup tersedia') }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-rounded icon-filled text-xl text-[#8b5cf6]">support_agent</span>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700">{{ __('Customer Support') }}</p>
+                            <p class="text-[11px] text-gray-400">{{ __('Siap membantu Anda') }}</p>
+                        </div>
+                    </div>
+                </div>
 
-            </div>
+            </aside>
+
         </div>
-    </section>
+    </div>
+
+    <x-footer />
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -331,95 +295,105 @@
         const subtotalEl   = document.getElementById('subtotal');
         const grandEl      = document.getElementById('grand-total');
 
-        function formatRp(v) {
-            return 'Rp ' + Number(v).toLocaleString('id-ID');
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('{{ app()->getLocale() === "en" ? "en-US" : "id-ID" }}', {
+                style: 'currency', currency: 'IDR', maximumFractionDigits: 0,
+            }).format(v);
         }
 
         function recompute() {
             let subtotal = 0, totalQty = 0;
             cartWrap.querySelectorAll('.cart-item').forEach(function (art) {
-                const price   = Number(art.dataset.price) || 0;
-                const qtyEl   = art.querySelector('.qty-value');
-                const estEl   = art.querySelector('.item-estimate');
-                const qty     = parseInt(qtyEl.textContent.trim(), 10) || 1;
-                estEl.textContent = formatRp(price * qty);
-                subtotal  += price * qty;
-                totalQty  += qty;
+                const price = Number(art.dataset.price) || 0;
+                const qtyEl = art.querySelector('.qty-value');
+                const estEl = art.querySelector('.item-estimate');
+                const qty   = parseInt(qtyEl.textContent.trim(), 10) || 1;
+                estEl.textContent = formatCurrency(price * qty);
+                subtotal += price * qty;
+                totalQty += qty;
             });
             if (countItemsEl) countItemsEl.textContent = totalQty;
-            if (subtotalEl)   subtotalEl.textContent   = formatRp(subtotal);
-            if (grandEl)      grandEl.textContent      = formatRp(subtotal + ongkir);
+            if (subtotalEl)   subtotalEl.textContent   = formatCurrency(subtotal);
+            if (grandEl)      grandEl.textContent      = formatCurrency(subtotal);
         }
 
-        // Qty +/- → update hidden input dan submit form
         cartWrap.addEventListener('click', function (e) {
-            const art = e.target.closest('.cart-item');
+            const art      = e.target.closest('.cart-item');
             if (!art) return;
-
             const minusBtn = e.target.closest('.qty-minus');
             const plusBtn  = e.target.closest('.qty-plus');
+            if (!minusBtn && !plusBtn) return;
 
-            if (minusBtn || plusBtn) {
-                const qtyEl    = art.querySelector('.qty-value');
-                const minusEl  = art.querySelector('.qty-minus');
-                const hiddenEl = art.querySelector('.qty-hidden');
-                const form     = art.querySelector('.qty-form');
+            const qtyEl    = art.querySelector('.qty-value');
+            const minusEl  = art.querySelector('.qty-minus');
+            const hiddenEl = art.querySelector('.qty-hidden');
+            const form     = art.querySelector('.qty-form');
+            let qty = parseInt(qtyEl.textContent.trim(), 10) || 1;
+            qty = minusBtn ? Math.max(1, qty - 1) : qty + 1;
+            qtyEl.textContent = qty;
+            hiddenEl.value    = qty;
+            minusEl.disabled  = qty <= 1;
+            recompute();
+            clearTimeout(art._debounce);
+            art._debounce = setTimeout(function () { form.requestSubmit(); }, 600);
+        });
 
-                let qty = parseInt(qtyEl.textContent.trim(), 10) || 1;
-                qty = minusBtn ? Math.max(1, qty - 1) : qty + 1;
+        // Sinkronisasi ringkasan setelah aksi AJAX (ubah qty / hapus item) berhasil.
+        cartWrap.addEventListener('ajax:success', function (e) {
+            const data = e.detail && e.detail.data;
+            if (data && data.success === false) { return; }
 
-                qtyEl.textContent  = qty;
-                hiddenEl.value     = qty;
-                minusEl.disabled   = qty <= 1;
-
-                recompute();
-
-                // Debounce server update 600 ms
-                clearTimeout(art._debounce);
-                art._debounce = setTimeout(function () {
-                    form.submit();
-                }, 600);
+            const form = e.target;
+            if (form.hasAttribute('data-cart-remove')) {
+                const art = form.closest('.cart-item');
+                if (art) { art.remove(); }
+            }
+            recompute();
+            if (!cartWrap.querySelector('.cart-item')) {
+                window.location.reload();
             }
         });
 
         recompute();
 
-        // Payment radio styling
         document.querySelectorAll('.payment-radio').forEach(function (radio) {
             radio.addEventListener('change', function () {
                 document.querySelectorAll('.payment-label').forEach(function (lbl) {
-                    const r   = lbl.querySelector('.payment-radio');
-                    const dot = lbl.querySelector('span span');
-                    const txt = lbl.querySelector('span:last-child');
+                    const r    = lbl.querySelector('.payment-radio');
+                    const ring = lbl.querySelector('.pay-ring');
+                    const dot  = lbl.querySelector('.pay-dot');
+                    const icon = lbl.querySelector('.pay-icon');
+                    const txt  = lbl.querySelector('.pay-text');
                     if (r.checked) {
-                        lbl.classList.replace('bg-white/60', 'bg-[#efe4ff]');
-                        lbl.classList.replace('border-[#e8dff5]', 'border-[#d9c7ee]');
-                        dot.classList.replace('bg-transparent', 'bg-[#6d2857]');
-                        txt.classList.replace('text-[#6b5a76]', 'text-[#6d2857]');
+                        lbl.classList.remove('border-gray-200','bg-white'); lbl.classList.add('border-[#8b5cf6]','bg-[#f5f3ff]');
+                        ring.classList.remove('border-gray-300'); ring.classList.add('border-[#8b5cf6]');
+                        dot.classList.remove('bg-transparent');   dot.classList.add('bg-[#8b5cf6]');
+                        icon.classList.remove('text-gray-400');   icon.classList.add('text-[#8b5cf6]');
+                        txt.classList.remove('text-gray-600');    txt.classList.add('text-[#6d2857]');
                     } else {
-                        lbl.classList.replace('bg-[#efe4ff]', 'bg-white/60');
-                        lbl.classList.replace('border-[#d9c7ee]', 'border-[#e8dff5]');
-                        dot.classList.replace('bg-[#6d2857]', 'bg-transparent');
-                        txt.classList.replace('text-[#6d2857]', 'text-[#6b5a76]');
+                        lbl.classList.remove('border-[#8b5cf6]','bg-[#f5f3ff]'); lbl.classList.add('border-gray-200','bg-white');
+                        ring.classList.remove('border-[#8b5cf6]'); ring.classList.add('border-gray-300');
+                        dot.classList.remove('bg-[#8b5cf6]');      dot.classList.add('bg-transparent');
+                        icon.classList.remove('text-[#8b5cf6]');   icon.classList.add('text-gray-400');
+                        txt.classList.remove('text-[#6d2857]');    txt.classList.add('text-gray-600');
                     }
                 });
             });
         });
 
-        // Auto-save catatan (debounce 1s)
-        const catatanEl = document.getElementById('catatan');
+        const catatanEl     = document.getElementById('catatan');
         const catatanStatus = document.getElementById('catatan-status');
         if (catatanEl) {
             catatanEl.addEventListener('input', function () {
                 clearTimeout(catatanEl._save);
-                catatanStatus.textContent = 'Mengetik...';
+                catatanStatus.textContent = '{{ __("Mengetik...") }}';
                 catatanEl._save = setTimeout(function () {
                     const form = document.getElementById('form-catatan');
                     const data = new FormData(form);
                     fetch(form.action, { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-                        .then(function (r) { return r.json(); })
-                        .then(function () { catatanStatus.textContent = '✓ Tersimpan'; })
-                        .catch(function () { catatanStatus.textContent = ''; });
+                        .then(r => r.json())
+                        .then(() => { catatanStatus.textContent = '{{ __("✓ Tersimpan") }}'; })
+                        .catch(() => { catatanStatus.textContent = ''; });
                 }, 1000);
             });
         }

@@ -20,29 +20,29 @@ class RegisterController extends Controller
     {
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:50'],
-            'last_name'  => ['required', 'string', 'max:50'],
-            'email'      => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password'   => ['required', 'string', 'min:8', 'confirmed'],
+            'last_name' => ['required', 'string', 'max:50'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $namaLengkap  = trim($validated['first_name'] . ' ' . $validated['last_name']);
+        $namaLengkap = trim($validated['first_name'].' '.$validated['last_name']);
         $emailUsername = explode('@', $validated['email'])[0];
-        $baseUsername  = preg_replace('/[^a-zA-Z0-9]/', '', strtolower($emailUsername))
+        $baseUsername = preg_replace('/[^a-zA-Z0-9]/', '', strtolower($emailUsername))
                         ?: strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $validated['first_name']));
         $username = $baseUsername;
-        $counter  = 1;
+        $counter = 1;
         while (User::where('username', $username)->exists()) {
-            $username = $baseUsername . $counter++;
+            $username = $baseUsername.$counter++;
         }
 
         $user = User::create([
-            'username'     => $username,
-            'password'     => $validated['password'],
-            'role'         => 'customer',
-            'nama'         => $namaLengkap,
-            'email'        => $validated['email'],
-            'no_hp'        => null,
-            'is_verified'  => false,
+            'username' => $username,
+            'password' => $validated['password'],
+            'role' => 'customer',
+            'nama' => $namaLengkap,
+            'email' => $validated['email'],
+            'no_hp' => null,
+            'is_verified' => false,
             'galeri_buket' => null,
         ]);
 

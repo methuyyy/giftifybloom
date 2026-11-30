@@ -13,11 +13,11 @@ class CartController extends Controller
     // ── Tampilkan halaman cart ────────────────────────────────────────
     public function index()
     {
-        $items    = $this->cart->items();
+        $items = $this->cart->items();
         $subtotal = $this->cart->subtotal();
-        $catatan  = $this->cart->catatan();
-        $ongkir   = 15000;
-        $grand    = $subtotal + $ongkir;
+        $catatan = $this->cart->catatan();
+        $ongkir = $items->isNotEmpty() ? 15000 : 0;
+        $grand = $subtotal;
 
         return view('user.cart', compact('items', 'subtotal', 'catatan', 'ongkir', 'grand'));
     }
@@ -27,14 +27,14 @@ class CartController extends Controller
     {
         $request->validate([
             'product_id' => 'required|integer|exists:products,id',
-            'qty'        => 'required|integer|min:1|max:99',
+            'qty' => 'required|integer|min:1|max:99',
         ]);
 
         $this->cart->add((int) $request->product_id, (int) $request->qty);
 
         if ($request->expectsJson()) {
             return response()->json([
-                'success'    => true,
+                'success' => true,
                 'cart_count' => $this->cart->totalQty(),
             ]);
         }
@@ -47,7 +47,7 @@ class CartController extends Controller
     {
         $request->validate([
             'product_id' => 'required|integer|exists:products,id',
-            'qty'        => 'required|integer|min:1|max:99',
+            'qty' => 'required|integer|min:1|max:99',
         ]);
 
         $this->cart->add((int) $request->product_id, (int) $request->qty);
@@ -64,9 +64,9 @@ class CartController extends Controller
 
         if ($request->expectsJson()) {
             return response()->json([
-                'success'    => true,
+                'success' => true,
                 'cart_count' => $this->cart->totalQty(),
-                'subtotal'   => $this->cart->subtotal(),
+                'subtotal' => $this->cart->subtotal(),
             ]);
         }
 
@@ -80,9 +80,9 @@ class CartController extends Controller
 
         if ($request->expectsJson()) {
             return response()->json([
-                'success'    => true,
+                'success' => true,
                 'cart_count' => $this->cart->totalQty(),
-                'subtotal'   => $this->cart->subtotal(),
+                'subtotal' => $this->cart->subtotal(),
             ]);
         }
 

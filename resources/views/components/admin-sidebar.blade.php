@@ -1,8 +1,8 @@
-{{-- Admin Sidebar Component --}}
+﻿{{-- Admin Sidebar Component --}}
 <aside x-cloak
        :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
        class="fixed inset-y-0 left-0 z-50 w-[220px] bg-white border-r border-[#ede9fe] flex flex-col
-              shadow-[4px_0_24px_rgba(109,40,87,0.06)] transition-transform duration-300 lg:translate-x-0">
+              shadow-[4px_0_24px_rgba(91,33,182,0.06)] transition-transform duration-300 lg:translate-x-0">
 
     {{-- Brand --}}
     <div class="flex items-center gap-5 px-5 py-5 border-b border-[#f0e8ff]">
@@ -40,6 +40,12 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
             </svg>
             Produk
+            @if (!empty($sidebarLowStockCount) && $sidebarLowStockCount > 0)
+                <span class="ml-auto inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full
+                             bg-red-500 text-white text-[10px] font-bold leading-none" title="Stok hampir habis">
+                    {{ $sidebarLowStockCount }}
+                </span>
+            @endif
         </a>
 
         <a href="{{ route('admin.categories.index') }}"
@@ -134,7 +140,7 @@
     </nav>
 
     {{-- Promo card --}}
-    <div class="mx-3 mb-3 rounded-2xl bg-gradient-to-br from-[#ede9fe] to-[#fce7f3] p-4 text-center">
+    <div class="mx-3 mb-3 rounded-2xl bg-gradient-to-br from-[#ede9fe] to-[#ede9fe] p-4 text-center">
         <p class="text-xs font-bold text-[#6d2857] leading-snug">Hadiah kecil, bahagia besar ✨</p>
         <p class="text-[10px] text-[#8b7aa0] mt-0.5">Buat setiap pesanan terasa spesial.</p>
     </div>

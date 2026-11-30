@@ -11,8 +11,8 @@ class ShopController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Product::with(['images' => fn ($q) => $q->orderBy('urutan'), 'category'])
-                    ->where('stok', '>', 0);
+        $query = Product::active()->with(['images' => fn ($q) => $q->orderBy('urutan'), 'category'])
+            ->where('stok', '>', 0);
 
         // Filter kategori
         if ($request->filled('category')) {
@@ -21,19 +21,19 @@ class ShopController extends Controller
 
         // Filter search
         if ($request->filled('search')) {
-            $query->where('nama', 'like', '%' . $request->search . '%');
+            $query->where('nama', 'like', '%'.$request->search.'%');
         }
 
         // Sort
         match ($request->sort) {
-            'price_asc'  => $query->orderBy('harga', 'asc'),
+            'price_asc' => $query->orderBy('harga', 'asc'),
             'price_desc' => $query->orderBy('harga', 'desc'),
-            'oldest'     => $query->oldest(),
-            default      => $query->latest(),
+            'oldest' => $query->oldest(),
+            default => $query->latest(),
         };
 
-        $products   = $query->paginate(12)->withQueryString();
-        $categories = Category::orderBy('nama')->get();
+        $products = $query->paginate(12)->withQueryString();
+        $categories = Category::where('is_aktif', true)->orderBy('nama')->get();
 
         return view('user.shop', compact('products', 'categories'));
     }

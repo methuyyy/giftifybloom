@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+﻿@extends('admin.layouts.app')
 @section('title', 'Pelanggan')
 
 @section('content')
@@ -29,13 +29,14 @@
 @endif
 
 {{-- Stat cards --}}
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-5">
     @php
         $stats = [
             ['label'=>'Total Pelanggan',  'value'=> $total,      'bg'=>'bg-[#ede9fe]', 'tc'=>'text-[#7c3aed]',  'icon'=>'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'],
             ['label'=>'Baru Bulan Ini',   'value'=> $thisMonth,  'bg'=>'bg-[#dbeafe]', 'tc'=>'text-[#2563eb]',  'icon'=>'M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z'],
             ['label'=>'Terverifikasi',    'value'=> $verified,   'bg'=>'bg-[#dcfce7]', 'tc'=>'text-[#16a34a]',  'icon'=>'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
             ['label'=>'Belum Verifikasi', 'value'=> $unverified, 'bg'=>'bg-[#fef3c7]', 'tc'=>'text-[#d97706]',  'icon'=>'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z'],
+            ['label'=>'Diblokir',         'value'=> $blocked,    'bg'=>'bg-[#fee2e2]', 'tc'=>'text-[#dc2626]',  'icon'=>'M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636'],
         ];
     @endphp
     @foreach ($stats as $s)
@@ -56,7 +57,7 @@
 <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
 
     {{-- Filter toolbar --}}
-    <form method="GET" action="{{ route('admin.customers.index') }}" class="flex flex-wrap items-center gap-3 mb-5">
+    <form method="GET" action="{{ route('admin.customers.index') }}" data-live-search data-live-target="#customers-results" class="flex flex-wrap items-center gap-3 mb-5">
         <div class="relative flex-1 min-w-[200px]">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#c4b5fd]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
@@ -67,10 +68,11 @@
         </div>
 
         <select name="status"
-                class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
+                class="text-sm rounded-xl bg-[#faf5ff] border border-[#ede9fe] px-3 py-2 text-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 transition-all">
             <option value="">Semua Status</option>
             <option value="verified"   {{ request('status') === 'verified'   ? 'selected' : '' }}>Terverifikasi</option>
             <option value="unverified" {{ request('status') === 'unverified' ? 'selected' : '' }}>Belum Verifikasi</option>
+            <option value="blocked"    {{ request('status') === 'blocked'    ? 'selected' : '' }}>Diblokir</option>
         </select>
 
         <button type="submit"
@@ -85,6 +87,7 @@
         @endif
     </form>
 
+    <div id="customers-results">
     {{-- Table --}}
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
@@ -111,7 +114,7 @@
                                 </div>
                                 <div>
                                     <p class="font-semibold text-gray-800 leading-tight">{{ $customer->nama ?? '—' }}</p>
-                                    <p class="text-[10px] text-[#b3a7c2]">@{{ $customer->username }}</p>
+                                    <p class="text-[10px] text-[#b3a7c2]">{{ $customer->username ? '@'.$customer->username : '' }}</p>
                                 </div>
                             </div>
                         </td>
@@ -123,16 +126,22 @@
                             {{ $customer->created_at->format('d M Y') }}
                         </td>
                         <td class="py-3 pr-4">
-                            @if ($customer->is_verified)
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">
-                                    <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
-                                    Verified
-                                </span>
-                            @else
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">
-                                    Pending
-                                </span>
-                            @endif
+                            @php
+                                $acctStatus = $customer->is_blocked ? 'blocked' : ($customer->is_verified ? 'verified' : 'unverified');
+                            @endphp
+                            <form method="POST" action="{{ route('admin.customers.status', $customer) }}" class="flex items-center gap-1.5" data-ajax>
+                                @csrf
+                                <select name="account_status"
+                                        onchange="this.form.requestSubmit()"
+                                        class="text-[11px] font-bold rounded-lg px-2 py-1 border focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 cursor-pointer transition-colors
+                                            {{ $acctStatus === 'verified'   ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : '' }}
+                                            {{ $acctStatus === 'unverified' ? 'bg-amber-50 text-amber-700 border-amber-200' : '' }}
+                                            {{ $acctStatus === 'blocked'    ? 'bg-red-50 text-red-600 border-red-200' : '' }}">
+                                    <option value="verified"   {{ $acctStatus === 'verified'   ? 'selected' : '' }}>✓ Terverifikasi</option>
+                                    <option value="unverified" {{ $acctStatus === 'unverified' ? 'selected' : '' }}>⏳ Pending</option>
+                                    <option value="blocked"    {{ $acctStatus === 'blocked'    ? 'selected' : '' }}>🚫 Diblokir</option>
+                                </select>
+                            </form>
                         </td>
                         <td class="py-3">
                             <div class="flex items-center gap-1.5">
@@ -154,7 +163,9 @@
                                 </a>
                                 {{-- Hapus --}}
                                 <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}"
-                                      onsubmit="return confirm('Hapus pelanggan \'{{ addslashes($customer->nama) }}\'?')">
+                                      data-ajax
+                                      data-confirm="Hapus pelanggan '{{ $customer->nama }}'?"
+                                      data-ajax-remove="tr">
                                     @csrf @method('DELETE')
                                     <button type="submit"
                                             class="w-7 h-7 rounded-lg bg-red-50 hover:bg-red-100 flex items-center justify-center text-red-400 transition-colors"
@@ -213,6 +224,7 @@
             <p class="text-xs text-[#b3a7c2]">Total {{ $customers->total() }} pelanggan</p>
         </div>
     @endif
+    </div>
 
 </div>
 @endsection

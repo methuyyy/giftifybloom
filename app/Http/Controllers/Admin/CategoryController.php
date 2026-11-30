@@ -4,72 +4,96 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $query = Category::withCount('products');
+        $search = $request->string('search')->trim()->toString();
+        $status = $request->string('status')->toString();
 
-        if ($request->filled('search')) {
-            $query->where('nama', 'like', '%' . $request->search . '%');
+        if ($search !== '') {
+            $query->where(function (Builder $query) use ($search): void {
+                $query->where('nama', 'like', '%'.$search.'%')
+                    ->orWhere('slug', 'like', '%'.$search.'%');
+            });
         }
 
-        $categories = $query->orderBy('nama')->paginate(10)->withQueryString();
+        if (in_array($status, ['aktif', 'nonaktif'], true)) {
+            $query->where('is_aktif', $status === 'aktif');
+        }
 
-        return view('admin.categories.index', compact('categories'));
+        $categories = $query->orderBy('nama')->paginate(15)->withQueryString();
+        $totalCategories = Category::count();
+        $activeCategories = Category::where('is_aktif', true)->count();
+
+        return view('admin.categories.manage', compact(
+            'categories',
+            'totalCategories',
+            'activeCategories'
+        ));
     }
 
-    public function create()
+    public function create(): RedirectResponse
     {
-        return view('admin.categories.create');
+        // Redirect ke index — form sekarang ada di modal
+        return redirect()->route('admin.categories.index');
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'nama' => 'required|string|max:100|unique:categories,nama',
-            'icon' => 'nullable|string|max:10',
+            'nama' => ['required', 'string', 'max:100', 'unique:categories,nama'],
+            'icon' => ['nullable', 'string', 'max:50'],
+            'deskripsi' => ['nullable', 'string', 'max:500'],
+            'is_aktif' => ['required', 'boolean'],
         ]);
 
-        $validated['slug'] = Str::slug($validated['nama']) . '-' . Str::random(5);
+        $validated['slug'] = Str::slug($validated['nama']).'-'.Str::random(5);
 
-        Category::create($validated);
+        $category = Category::create($validated);
 
         return redirect()->route('admin.categories.index')
-            ->with('success', 'Kategori "' . $validated['nama'] . '" berhasil ditambahkan.');
+            ->with('success', 'Kategori "'.$category->nama.'" berhasil ditambahkan.');
     }
 
-    public function edit(Category $category)
+    public function edit(Category $category): RedirectResponse
     {
-        return view('admin.categories.edit', compact('category'));
+        // Redirect ke index — edit sekarang ada di modal
+        return redirect()->route('admin.categories.index');
     }
 
-    public function update(Request $request, Category $category)
+    public function update(Request $request, Category $category): RedirectResponse
     {
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:100', Rule::unique('categories', 'nama')->ignore($category->id)],
-            'icon' => 'nullable|string|max:10',
+            'icon' => 'nullable|string|max:50',
+            'deskripsi' => 'nullable|string|max:500',
+            'is_aktif' => ['required', 'boolean'],
         ]);
 
         if ($category->nama !== $validated['nama']) {
-            $validated['slug'] = Str::slug($validated['nama']) . '-' . Str::random(5);
+            $validated['slug'] = Str::slug($validated['nama']).'-'.Str::random(5);
         }
 
         $category->update($validated);
 
         return redirect()->route('admin.categories.index')
-            ->with('success', 'Kategori "' . $category->nama . '" berhasil diperbarui.');
+            ->with('success', 'Kategori "'.$category->nama.'" berhasil diperbarui.');
     }
 
-    public function destroy(Category $category)
+    public function destroy(Category $category): RedirectResponse
     {
         if ($category->products()->exists()) {
             return redirect()->route('admin.categories.index')
-                ->with('error', 'Kategori "' . $category->nama . '" tidak bisa dihapus karena masih memiliki produk.');
+                ->with('error', 'Kategori "'.$category->nama.'" tidak bisa dihapus karena masih memiliki produk.');
         }
 
         $category->delete();

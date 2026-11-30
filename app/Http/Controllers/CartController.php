@@ -12,12 +12,12 @@ class CartController extends Controller
     public function add(Request $request)
     {
         $request->validate([
-            'product_id'   => 'required|integer',
+            'product_id' => 'required|integer',
             'product_name' => 'required|string|max:255',
-            'product_img'  => 'required|string|max:255',
-            'product_tag'  => 'nullable|string|max:100',
-            'product_price'=> 'required|integer|min:0',
-            'qty'          => 'required|integer|min:1|max:99',
+            'product_img' => 'required|string|max:255',
+            'product_tag' => 'nullable|string|max:100',
+            'product_price' => 'required|integer|min:0',
+            'qty' => 'required|integer|min:1|max:99',
         ]);
 
         $cart = session()->get('cart', []);
@@ -29,12 +29,12 @@ class CartController extends Controller
             $cart[$id]['qty'] += (int) $request->qty;
         } else {
             $cart[$id] = [
-                'id'    => $id,
-                'name'  => $request->product_name,
-                'tag'   => $request->product_tag ?? '',
+                'id' => $id,
+                'name' => $request->product_name,
+                'tag' => $request->product_tag ?? '',
                 'price' => (int) $request->product_price,
-                'img'   => $request->product_img,
-                'qty'   => (int) $request->qty,
+                'img' => $request->product_img,
+                'qty' => (int) $request->qty,
             ];
         }
 
@@ -43,7 +43,7 @@ class CartController extends Controller
         // AJAX request → return JSON
         if ($request->expectsJson()) {
             return response()->json([
-                'success'    => true,
+                'success' => true,
                 'cart_count' => array_sum(array_column($cart, 'qty')),
             ]);
         }
@@ -57,6 +57,7 @@ class CartController extends Controller
     public function buyNow(Request $request)
     {
         $this->add($request);
+
         return redirect()->route('checkout');
     }
 
@@ -94,6 +95,7 @@ class CartController extends Controller
     public function clear()
     {
         session()->forget('cart');
+
         return redirect()->route('cart');
     }
 }

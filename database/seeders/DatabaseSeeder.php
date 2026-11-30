@@ -15,15 +15,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->environment('local')) {
+            return;
+        }
 
-        User::factory()->create([
-            'nama' => 'Test User',
-            'email' => 'test@example.com',
-            'username' => 'testuser',
-            'password' => 'password',
-            'role' => 'customer',
-            'is_verified' => false,
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'nama' => 'Test User',
+                'username' => 'testuser',
+                'password' => 'password',
+                'role' => 'customer',
+                'is_verified' => false,
+            ]
+        );
+
+        $this->call([
+            AdminSeeder::class,
+            SuperAdminSeeder::class,
         ]);
     }
 }

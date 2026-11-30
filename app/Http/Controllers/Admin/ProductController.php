@@ -6,18 +6,23 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    private const MAX_IMAGES = 5;
+
     public function index(Request $request)
     {
         $query = Product::with(['category', 'images'])->latest();
 
         if ($request->filled('search')) {
-            $query->where('nama', 'like', '%' . $request->search . '%');
+            $query->where('nama', 'like', '%'.$request->search.'%');
         }
 
         if ($request->filled('category')) {
@@ -26,13 +31,17 @@ class ProductController extends Controller
 
         if ($request->filled('status')) {
             if ($request->status === 'aktif') {
-                $query->where('stok', '>', 0);
+                $query->where('status', 'aktif')->where('stok', '>', 0);
             } elseif ($request->status === 'habis') {
-                $query->where('stok', 0);
+                $query->where('status', '!=', 'nonaktif')->where('stok', 0);
+            } elseif ($request->status === 'nonaktif') {
+                $query->where('status', 'nonaktif');
+            } elseif ($request->status === 'pending') {
+                $query->where('status', 'pending');
             }
         }
 
-        $products   = $query->paginate(10)->withQueryString();
+        $products = $query->paginate(10)->withQueryString();
         $categories = Category::orderBy('nama')->get();
 
         return view('admin.products.index', compact('products', 'categories'));
@@ -48,19 +57,19 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama'        => 'required|string|max:255',
+            'nama' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'harga'       => 'required|numeric|min:0',
+            'harga' => 'required|numeric|min:0',
             'harga_coret' => 'nullable|numeric|min:0',
-            'stok'        => 'required|integer|min:0',
-            'deskripsi'   => 'nullable|string',
-            'berat_gram'  => 'nullable|integer|min:0',
-            'images'      => 'nullable|array',
-            'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:2048',
-            'thumbnail'   => 'nullable|integer',
+            'stok' => 'required|integer|min:0',
+            'deskripsi' => 'nullable|string',
+            'berat_gram' => 'nullable|integer|min:0',
+            'images' => 'nullable|array',
+            'images.*' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
+            'thumbnail' => 'nullable|integer',
         ]);
 
-        $validated['slug']   = Str::slug($validated['nama']) . '-' . Str::random(6);
+        $validated['slug'] = Str::slug($validated['nama']).'-'.Str::random(6);
         $validated['status'] = 'aktif';
 
         $product = Product::create($validated);
@@ -68,19 +77,19 @@ class ProductController extends Controller
         // Simpan gambar
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $i => $file) {
-                $path        = $file->store('products', 'public');
+                $path = $file->store('products', 'public');
                 $isThumbnail = ($request->input('thumbnail', 0) == $i);
 
                 ProductImage::create([
                     'product_id' => $product->id,
-                    'url'        => $path,
-                    'urutan'     => $isThumbnail ? 0 : $i + 1,
+                    'url' => $path,
+                    'urutan' => $isThumbnail ? 0 : $i + 1,
                 ]);
             }
         }
 
         return redirect()->route('admin.products.index')
-            ->with('success', 'Produk "' . $product->nama . '" berhasil ditambahkan.');
+            ->with('success', 'Produk "'.$product->nama.'" berhasil ditambahkan.');
     }
 
     public function edit(Product $product)
@@ -94,76 +103,190 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $validated = $request->validate([
-            'nama'            => 'required|string|max:255',
-            'category_id'     => 'required|exists:categories,id',
-            'harga'           => 'required|numeric|min:0',
-            'harga_coret'     => 'nullable|numeric|min:0',
-            'stok'            => 'required|integer|min:0',
-            'deskripsi'       => 'nullable|string',
-            'berat_gram'      => 'nullable|integer|min:0',
-            'images'          => 'nullable|array',
-            'images.*'        => 'image|mimes:jpeg,png,jpg,webp|max:2048',
-            'thumbnail'       => 'nullable|integer',
-            'delete_images'   => 'nullable|array',
-            'delete_images.*' => 'exists:product_images,id',
+            'nama' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'harga' => 'required|numeric|min:0',
+            'harga_coret' => 'nullable|numeric|min:0',
+            'stok' => 'required|integer|min:0',
+            'deskripsi' => 'nullable|string',
+            'berat_gram' => 'nullable|integer|min:0',
         ]);
 
         if ($product->nama !== $validated['nama']) {
-            $validated['slug'] = Str::slug($validated['nama']) . '-' . Str::random(6);
+            $validated['slug'] = Str::slug($validated['nama']).'-'.Str::random(6);
         }
 
         $product->update($validated);
 
-        // Hapus gambar yang dipilih
-        if ($request->filled('delete_images')) {
-            $toDelete = ProductImage::whereIn('id', $request->delete_images)
-                ->where('product_id', $product->id)
-                ->get();
+        $message = 'Produk "'.$product->nama.'" berhasil diperbarui.';
 
-            foreach ($toDelete as $img) {
-                Storage::disk('public')->delete($img->url);
-                $img->delete();
-            }
+        if ($request->wantsJson()) {
+            return response()->json(['success' => true, 'message' => $message]);
         }
 
-        // Tambah gambar baru
-        if ($request->hasFile('images')) {
-            $existingCount = $product->images()->count();
-
-            foreach ($request->file('images') as $i => $file) {
-                $path        = $file->store('products', 'public');
-                $isThumbnail = ($request->input('thumbnail', -1) == ($existingCount + $i));
-
-                ProductImage::create([
-                    'product_id' => $product->id,
-                    'url'        => $path,
-                    'urutan'     => $isThumbnail ? 0 : $existingCount + $i + 1,
-                ]);
-            }
-        }
-
-        // Set thumbnail dari gambar existing (urutan = 0 berarti thumbnail utama)
-        if ($request->filled('existing_thumbnail')) {
-            // Geser semua urutan existing agar tidak ada yang 0
-            $product->images()->where('urutan', 0)->increment('urutan', 100);
-            $product->images()
-                ->where('id', $request->existing_thumbnail)
-                ->update(['urutan' => 0]);
-        }
-
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Produk "' . $product->nama . '" berhasil diperbarui.');
+        return redirect()->route('admin.products.index')->with('success', $message);
     }
 
-    public function destroy(Product $product)
+    public function storeImage(Request $request, Product $product): JsonResponse
     {
-        foreach ($product->images as $img) {
-            Storage::disk('public')->delete($img->url);
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
+
+        if ($product->images()->count() >= self::MAX_IMAGES) {
+            return response()->json([
+                'message' => 'Maksimal '.self::MAX_IMAGES.' foto per produk.',
+            ], 422);
         }
 
-        $product->delete();
+        $isFirst = ! $product->images()->exists();
+        $path = $request->file('image')->store('products', 'public');
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Produk berhasil dihapus.');
+        $image = ProductImage::create([
+            'product_id' => $product->id,
+            'url' => $path,
+            'urutan' => $isFirst ? 0 : max((int) $product->images()->max('urutan') + 1, 1),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'image' => $this->serializeImage($image),
+        ]);
+    }
+
+    public function replaceImage(Request $request, Product $product, ProductImage $image): JsonResponse
+    {
+        abort_unless((int) $image->product_id === $product->id, 404);
+
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
+
+        $oldPath = $image->url;
+        $newPath = $request->file('image')->store('products', 'public');
+
+        $image->update(['url' => $newPath]);
+        Storage::disk('public')->delete($oldPath);
+
+        return response()->json([
+            'success' => true,
+            'image' => $this->serializeImage($image),
+        ]);
+    }
+
+    public function setThumbnail(Product $product, ProductImage $image): JsonResponse
+    {
+        abort_unless((int) $image->product_id === $product->id, 404);
+
+        $product->images()
+            ->where('id', '!=', $image->getKey())
+            ->where('urutan', 0)
+            ->increment('urutan', 100);
+
+        $image->update(['urutan' => 0]);
+
+        return response()->json([
+            'success' => true,
+            'thumbnail_id' => $image->id,
+        ]);
+    }
+
+    public function destroyImage(Product $product, ProductImage $image): JsonResponse
+    {
+        abort_unless((int) $image->product_id === $product->id, 404);
+
+        $wasThumbnail = (int) $image->urutan === 0;
+
+        Storage::disk('public')->delete($image->url);
+        $image->delete();
+
+        if ($wasThumbnail) {
+            $product->images()->orderBy('urutan')->first()?->update(['urutan' => 0]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'thumbnail_id' => $product->images()->where('urutan', 0)->value('id'),
+        ]);
+    }
+
+    /**
+     * @return array{id: int, url: string, is_thumbnail: bool}
+     */
+    private function serializeImage(ProductImage $image): array
+    {
+        return [
+            'id' => $image->id,
+            'url' => Storage::url($image->url),
+            'is_thumbnail' => (int) $image->urutan === 0,
+        ];
+    }
+
+    public function destroy(Product $product): RedirectResponse
+    {
+        $result = DB::transaction(function () use ($product): array {
+            $lockedProduct = Product::query()
+                ->whereKey($product->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedProduct->orderItems()->exists() || $lockedProduct->reviews()->exists()) {
+                $lockedProduct->update(['status' => 'nonaktif']);
+
+                return [
+                    'archived' => true,
+                    'name' => $lockedProduct->nama,
+                    'image_paths' => [],
+                ];
+            }
+
+            $imagePaths = $lockedProduct->images()->pluck('url')->all();
+            $lockedProduct->delete();
+
+            return [
+                'archived' => false,
+                'name' => $lockedProduct->nama,
+                'image_paths' => $imagePaths,
+            ];
+        });
+
+        if ($result['archived']) {
+            $indexRoute = request()->routeIs('super_admin.products.destroy')
+                ? 'super_admin.products.index'
+                : 'admin.products.index';
+
+            return redirect()->route($indexRoute)->with(
+                'warning',
+                'Produk "'.$result['name'].'" memiliki riwayat pesanan atau ulasan, jadi produk diarsipkan dan tidak ditampilkan di toko.'
+            );
+        }
+
+        foreach ($result['image_paths'] as $imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
+        $indexRoute = request()->routeIs('super_admin.products.destroy')
+            ? 'super_admin.products.index'
+            : 'admin.products.index';
+
+        return redirect()->route($indexRoute)
+            ->with('success', 'Produk "'.$result['name'].'" berhasil dihapus.');
+    }
+
+    public function updateStatus(Request $request, Product $product): RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:aktif,pending,nonaktif',
+        ]);
+
+        $product->update(['status' => $validated['status']]);
+
+        $labels = [
+            'aktif' => 'diaktifkan',
+            'pending' => 'dijadikan pending',
+            'nonaktif' => 'diarsipkan',
+        ];
+
+        return back()->with('success', 'Produk "'.$product->nama.'" berhasil '.$labels[$validated['status']].'.');
     }
 }

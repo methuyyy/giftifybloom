@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class UserAddress extends Model
 {
@@ -12,9 +11,12 @@ class UserAddress extends Model
 
     protected $fillable = [
         'id_user',
+        'nama_penerima',
+        'no_hp',
         'alamat',
         'kota',
         'provinsi',
+        'kode_pos',
         'catatan_khusus',
         'is_default',
     ];
@@ -26,10 +28,5 @@ class UserAddress extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user');
-    }
-
-    public function orders(): HasMany
-    {
-        return $this->hasMany(Order::class, 'address_id');
     }
 }

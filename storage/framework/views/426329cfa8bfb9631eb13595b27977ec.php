@@ -1,3 +1,11 @@
+﻿<head>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+/>
+</head>
+
+
 <?php $__env->startSection('title', 'Pelanggan'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -19,14 +27,64 @@
 </div>
 
 
+<?php
+    $userStats = [
+        [
+            'label' => 'Total Pelanggan',
+            'value' => '932',
+            'bg'    => 'bg-[#ede9fe]',
+            'ic'    => 'text-[#7c3aed]',
+            'icon'  => 'groups',
+        ],
+        [
+            'label' => 'Pelanggan Baru',
+            'value' => '45',
+            'bg'    => 'bg-[#dbeafe]',
+            'ic'    => 'text-[#2563eb]',
+            'icon'  => 'person_add',
+        ],
+        [
+            'label' => 'Pelanggan Aktif',
+            'value' => '712',
+            'bg'    => 'bg-[#dcfce7]',
+            'ic'    => 'text-[#16a34a]',
+            'icon'  => 'verified',
+        ],
+        [
+            'label' => 'Total Spending',
+            'value' => 'Rp 48,7 jt',
+            'bg'    => 'bg-[#fef3c7]',
+            'ic'    => 'text-[#d97706]',
+            'icon'  => 'attach_money',
+        ],
+    ];
+?>
+
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
-    <?php $__currentLoopData = [['Total Pelanggan','932','👥'],['Pelanggan Baru','45','🆕'],['Pelanggan Aktif','712','✅'],['Total Spending','Rp 48,7 jt','💰']]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+    <?php $__currentLoopData = $userStats; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
         <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-4 flex items-center gap-3">
-            <span class="text-2xl"><?php echo e($s[2]); ?></span>
-            <div>
-                <p class="text-xs text-[#a18bb5]"><?php echo e($s[0]); ?></p>
-                <p class="text-sm font-extrabold text-gray-800"><?php echo e($s[1]); ?></p>
+
+            
+            <div class="w-10 h-10 rounded-xl <?php echo e($s['bg']); ?> flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined <?php echo e($s['ic']); ?> text-[22px] leading-none">
+                    <?php echo e($s['icon']); ?>
+
+                </span>
             </div>
+
+            
+            <div>
+                <p class="text-xs text-[#a18bb5]">
+                    <?php echo e($s['label']); ?>
+
+                </p>
+
+                <p class="text-sm font-extrabold text-gray-800">
+                    <?php echo e($s['value']); ?>
+
+                </p>
+            </div>
+
         </div>
     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 </div>
@@ -69,7 +127,7 @@
                         </td>
                         <td class="py-3 pr-4 text-gray-500 text-xs"><?php echo e($u->email); ?></td>
                         <td class="py-3 pr-4 font-semibold text-gray-800">0</td>
-                        <td class="py-3 pr-4 font-semibold text-[#6d2857]">Rp 0</td>
+                        <td class="py-3 pr-4 font-semibold text-[#5b21b6]">Rp 0</td>
                         <td class="py-3">
                             <div class="flex gap-2">
                                 <button class="w-7 h-7 rounded-lg bg-[#ede9fe] hover:bg-[#ddd6fe] flex items-center justify-center text-[#7c3aed] transition-colors">
@@ -92,7 +150,7 @@
                             </td>
                             <td class="py-3 pr-4 text-gray-500 text-xs"><?php echo e($tc['email']); ?></td>
                             <td class="py-3 pr-4 font-semibold text-gray-800"><?php echo e($tc['orders']); ?></td>
-                            <td class="py-3 pr-4 font-semibold text-[#6d2857]">Rp <?php echo e(number_format($tc['spending'],0,',','.')); ?></td>
+                            <td class="py-3 pr-4 font-semibold text-[#5b21b6]">Rp <?php echo e(number_format($tc['spending'],0,',','.')); ?></td>
                             <td class="py-3">
                                 <button class="w-7 h-7 rounded-lg bg-[#ede9fe] hover:bg-[#ddd6fe] flex items-center justify-center text-[#7c3aed] transition-colors">
                                     <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('id_user')
-                  ->constrained('users')
-                  ->cascadeOnDelete();
+                ->constrained('users')
+                ->cascadeOnDelete();
 
             $table->text('alamat');
 

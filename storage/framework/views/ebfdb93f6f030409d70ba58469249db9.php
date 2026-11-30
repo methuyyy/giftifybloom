@@ -1,3 +1,4 @@
+﻿
 <?php $__env->startSection('title', 'Detail Pesan'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -44,7 +45,7 @@
 
             
             <?php if($message->subject): ?>
-                <p class="text-xs font-bold text-[#6d2857] mb-2"><?php echo e($message->subject); ?></p>
+                <p class="text-xs font-bold text-[#5b21b6] mb-2"><?php echo e($message->subject); ?></p>
             <?php endif; ?>
 
             
@@ -57,14 +58,14 @@
         <?php if($message->isReplied()): ?>
             <div class="bg-white rounded-2xl border border-[#f0e8ff] shadow-sm p-5">
                 <div class="flex items-center gap-2 mb-4">
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#8b5cf6] to-[#6d2857]
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#8b5cf6] to-[#5b21b6]
                                 flex items-center justify-center shrink-0">
                         <svg class="h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <circle cx="12" cy="8" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 20.25a7.5 7.5 0 0115 0"/>
                         </svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-[#6d2857]">Admin</p>
+                        <p class="text-xs font-bold text-[#5b21b6]">Admin</p>
                         <p class="text-[10px] text-[#b3a7c2]"><?php echo e($message->replied_at?->format('d M Y, H:i')); ?></p>
                     </div>
                 </div>
@@ -94,7 +95,7 @@
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="<?php echo e(route('admin.messages.reply', $message)); ?>" class="flex flex-col gap-3">
+            <form method="POST" action="<?php echo e(route('admin.messages.reply', $message)); ?>" class="flex flex-col gap-3" data-ajax data-ajax-success="reload">
                 <?php echo csrf_field(); ?>
                 <textarea
                     name="reply"
@@ -117,30 +118,32 @@ unset($__errorArgs, $__bag); ?>
                 <div class="flex items-center gap-3">
                     <button type="submit"
                             class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl
-                                   bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#6d2857]
+                                   bg-gradient-to-r from-[#9f7aea] via-[#8b5cf6] to-[#5b21b6]
                                    hover:from-[#8b5cf6] hover:via-[#7c3aed] hover:to-[#55234a]
-                                   text-white font-bold text-sm shadow-[0_8px_20px_rgba(109,40,87,0.25)]
+                                   text-white font-bold text-sm shadow-[0_8px_20px_rgba(91,33,182,0.25)]
                                    hover:-translate-y-0.5 transition-all duration-200">
                         <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
                         </svg>
                         Kirim Balasan
                     </button>
-
-                    
-                    <form method="POST" action="<?php echo e(route('admin.messages.destroy', $message)); ?>" class="inline"
-                          onsubmit="return confirm('Hapus pesan ini?')">
-                        <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
-                        <button type="submit"
-                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl
-                                       bg-red-50 hover:bg-red-100 text-red-500 font-semibold text-sm transition-colors">
-                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
-                            </svg>
-                            Hapus
-                        </button>
-                    </form>
                 </div>
+            </form>
+
+            
+            <form method="POST" action="<?php echo e(route('admin.messages.destroy', $message)); ?>" class="mt-3"
+                  data-ajax
+                  data-confirm="Hapus pesan ini?"
+                  data-ajax-success="redirect">
+                <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
+                <button type="submit"
+                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl
+                               bg-red-50 hover:bg-red-100 text-red-500 font-semibold text-sm transition-colors">
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                    </svg>
+                    Hapus Pesan
+                </button>
             </form>
         </div>
 
