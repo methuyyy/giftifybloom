@@ -3,6 +3,8 @@
     $isSuperAdmin = auth()->user()?->role === 'super_admin';
     $prefix = $isSuperAdmin ? 'super_admin' : 'admin';
     $is = fn(string ...$patterns) => collect($patterns)->some(fn($p) => request()->routeIs($p));
+    $store = $isSuperAdmin ? null : auth()->user()?->store;
+    $storeLogo = $store?->logoUrl();
 @endphp
 
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet">
@@ -72,14 +74,20 @@
     {{-- Brand --}}
     <div class="flex items-center gap-3.5 px-5 py-[17px] shrink-0"
          style="border-bottom: 1px solid #f0e8ff;">
-        <img src="{{ asset('images/admin/sidebar/logo-bunga.png') }}"
-             alt="Giftify Bloom Logo"
-             class="h-10 w-9 object-contain shrink-0"/>
-        <div>
-            <p style="font-family:'Dancing Script',cursive; font-size:20px; font-weight:700; line-height:1.2; color:#1e1b4b;">
-                <span style="color:#7c3aed;">Giftify</span><span style="color:#d97706;"> Bloom</span>
-            </p>
+        @if ($storeLogo)
+            <img src="{{ $storeLogo }}"
+                 alt="Logo {{ $store->nama }}"
+                 class="h-10 w-10 rounded-xl object-cover shrink-0 border border-[#ede9fe]"/>
+        @else
+            <img src="{{ asset('images/admin/sidebar/logo-bunga.png') }}"
+                 alt="Giftify Bloom Logo"
+                 class="h-10 w-9 object-contain shrink-0"/>
+        @endif
+        <div style="flex:1; min-width:0;">
             @if ($isSuperAdmin)
+                <p style="font-family:'Dancing Script',cursive; font-size:20px; font-weight:700; line-height:1.2; color:#1e1b4b;">
+                    <span style="color:#7c3aed;">Giftify</span><span style="color:#d97706;"> Bloom</span>
+                </p>
                 <div style="display:inline-flex; align-items:center; gap:4px; margin-top:5px;
                             padding:2px 8px; border-radius:20px;
                             background:linear-gradient(90deg,#fef3c7,#ede9fe); border:1px solid #fcd34d;">
@@ -87,11 +95,18 @@
                     <span style="font-size:9px; font-weight:800; color:#7c3aed; text-transform:uppercase; letter-spacing:.1em;">Super Admin</span>
                 </div>
             @else
+                <p style="font-family:'Poppins',system-ui,sans-serif; font-size:14px; font-weight:700; line-height:1.25; color:#1e1b4b;
+                          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                   title="{{ $store?->nama ?? 'Toko Saya' }}">
+                    {{ $store?->nama ?? 'Toko Saya' }}
+                </p>
                 <div style="display:inline-flex; align-items:center; gap:4px; margin-top:5px;
                             padding:2px 8px; border-radius:20px;
                             background:#f3eeff; border:1px solid #ddd6fe;">
-                    <span class="material-symbols-rounded" style="font-size:11px; color:#7c3aed; font-variation-settings:'FILL' 1,'wght' 600,'OPSZ' 20;">manage_accounts</span>
-                    <span style="font-size:9px; font-weight:800; color:#7c3aed; text-transform:uppercase; letter-spacing:.1em;">Admin</span>
+                    <span class="material-symbols-rounded" style="font-size:11px; color:#7c3aed; font-variation-settings:'FILL' 1,'wght' 600,'OPSZ' 20;">storefront</span>
+                    <span style="font-size:9px; font-weight:800; color:#7c3aed; text-transform:uppercase; letter-spacing:.1em;">
+                        {{ $store?->username ?? 'Toko' }}
+                    </span>
                 </div>
             @endif
         </div>
@@ -129,7 +144,7 @@
             </a>
         @endif
 
-        <span class="section-label">Operasional Toko</span>
+        <span class="section-label">Kategori Produk</span>
 
         <a href="{{ route($isSuperAdmin ? 'super_admin.products.index' : 'admin.products.index') }}"
            class="nav-link {{ $is($prefix.'.products.*') ? 'active' : '' }}">
@@ -144,10 +159,20 @@
         </a>
 
         @if (! $isSuperAdmin)
+            <span class="section-label">Pelanggan Baru</span>
+
             <a href="{{ route('admin.customers.index') }}"
                class="nav-link {{ $is('admin.customers.*') ? 'active' : '' }}">
                 <span class="material-symbols-rounded">people</span>
                 Pelanggan
+            </a>
+
+            <span class="section-label">Digital Buket</span>
+
+            <a href="{{ route('admin.bouquet-flowers.index') }}"
+               class="nav-link {{ $is('admin.bouquet-flowers.*') ? 'active' : '' }}">
+                <span class="material-symbols-rounded">local_florist</span>
+                Bunga Buket
             </a>
         @endif
 

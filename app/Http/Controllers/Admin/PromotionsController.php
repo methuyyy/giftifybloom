@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ScopesToStore;
 use App\Http\Controllers\Controller;
 use App\Models\Promotion;
 use Illuminate\Http\RedirectResponse;
@@ -11,9 +12,11 @@ use Illuminate\View\View;
 
 class PromotionsController extends Controller
 {
+    use ScopesToStore;
+
     public function index(): View
     {
-        $promotions = Promotion::latest()->get();
+        $promotions = $this->scopeToStore(Promotion::query())->latest()->get();
 
         return view('admin.promotions.index', compact('promotions'));
     }
@@ -37,6 +40,7 @@ class PromotionsController extends Controller
 
         $data['slug'] = $this->uniqueSlug($data['nama']);
         $data['is_aktif'] = $request->boolean('is_aktif');
+        $data['store_id'] = $this->currentStoreId();
 
         Promotion::create($data);
 
@@ -46,11 +50,15 @@ class PromotionsController extends Controller
 
     public function edit(Promotion $promotion): View
     {
+        $this->ensureOwnedByStore($promotion);
+
         return view('admin.promotions.edit', compact('promotion'));
     }
 
     public function update(Request $request, Promotion $promotion): RedirectResponse
     {
+        $this->ensureOwnedByStore($promotion);
+
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
             'deskripsi' => ['nullable', 'string', 'max:500'],
@@ -70,6 +78,8 @@ class PromotionsController extends Controller
 
     public function destroy(Promotion $promotion): RedirectResponse
     {
+        $this->ensureOwnedByStore($promotion);
+
         $promotion->delete();
 
         return back()->with('success', 'Promo/Event dihapus.');
@@ -82,7 +92,7 @@ class PromotionsController extends Controller
         $candidate = $base;
         $i = 1;
 
-        while (Promotion::where('slug', $candidate)->exists()) {
+        while ($this->scopeToStore(Promotion::query())->where('slug', $candidate)->exists()) {
             $candidate = $base.'-'.$i++;
         }
 

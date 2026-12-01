@@ -1,4 +1,4 @@
-﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="id" class="notranslate" translate="no">
 <head>
     <meta charset="utf-8">
@@ -100,6 +100,22 @@
 
     {{-- Main Container with generous top clearance for floating navbar --}}
     <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 sm:pt-40 lg:pt-44 pb-24">
+
+        @if (session('success'))
+            <div class="mb-5 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-700">
+                {{ session('success') }}
+            </div>
+        @endif
+        @if (session('error'))
+            <div class="mb-5 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-sm font-semibold text-red-600">
+                {{ session('error') }}
+            </div>
+        @endif
+        @if ($errors->any())
+            <div class="mb-5 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-sm font-semibold text-red-600">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
         @if ($items->isEmpty())
             {{-- Empty Cart State --}}
@@ -693,8 +709,39 @@
                             </div>
                         @endif
 
+                        {{-- Voucher / Kupon --}}
+                        <div class="mt-5 pt-5 border-t border-gray-100">
+                            @if ($promotion)
+                                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-extrabold text-emerald-700 truncate">
+                                            {{ $promotion->kode_voucher }} · {{ $promotion->diskon }}%
+                                        </p>
+                                        <p class="text-[11px] text-emerald-600 truncate">{{ $promotion->nama }}</p>
+                                    </div>
+                                    <form method="POST" action="{{ route('checkout.voucher.remove') }}">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-[11px] font-bold text-red-500 hover:text-red-600 shrink-0">
+                                            {{ __('Hapus') }}
+                                        </button>
+                                    </form>
+                                </div>
+                            @else
+                                <form method="POST" action="{{ route('checkout.voucher.apply') }}" class="flex items-center gap-2">
+                                    @csrf
+                                    <input type="text" name="kode_voucher" value="{{ old('kode_voucher') }}" maxlength="50"
+                                           placeholder="{{ __('Punya kode voucher?') }}"
+                                           class="flex-1 min-w-0 px-4 py-2.5 text-sm rounded-full border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#8b5cf6] focus:ring-2 focus:ring-[#8b5cf6]/30 transition"/>
+                                    <button type="submit" class="px-4 py-2.5 text-xs font-bold rounded-full bg-[#8b5cf6] text-white hover:bg-[#7c3aed] transition shrink-0">
+                                        {{ __('Pakai') }}
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+
                         {{-- Calculation Breakdown --}}
-                        <div class="mt-6 pt-5 border-t border-gray-100 space-y-3 text-sm">
+                        <div class="mt-5 pt-5 border-t border-gray-100 space-y-3 text-sm">
                             <div class="flex justify-between items-center text-gray-600">
                                 <span>{{ __('Subtotal Produk') }}</span>
                                 <span class="font-bold text-gray-800 tabular-nums">@currency($subtotal)</span>
@@ -702,9 +749,10 @@
                             <div class="flex justify-between items-center text-gray-600">
                                 <span>{{ __('Biaya GoSend') }}</span>
                                 <span id="sidebar-ongkir" class="text-right font-bold text-amber-600">{{ __('Dibayar terpisah') }}</span>
-                            </div>                            <div class="flex justify-between items-center text-gray-600 text-xs">
-                                <span class="text-gray-400">{{ __('Diskon Promo') }}</span>
-                                <span class="font-semibold text-emerald-600">- Rp 0</span>
+                            </div>
+                            <div class="flex justify-between items-center text-gray-600 text-xs">
+                                <span class="text-gray-400">{{ __('Diskon Voucher') }}</span>
+                                <span id="sidebar-diskon" class="font-semibold {{ $diskon > 0 ? 'text-emerald-600' : 'text-gray-400' }}">- @currency($diskon)</span>
                             </div>
                         </div>
 
@@ -767,6 +815,7 @@
         const checkoutUrl     = @json(route('checkout.store'));
         const costUrl         = @json(route('shipping.cost'));
         const subtotal        = @json((int) $subtotal);
+        const diskon          = @json((int) $diskon);
         const csrfToken       = document.querySelector('meta[name="csrf-token"]').content;
 
         // State
@@ -920,10 +969,11 @@
                     el.textContent = '-';
                 }
             }
+            const grandTotal = Math.max(0, subtotal - diskon + currentOngkir);
             const totalEl = document.getElementById('sidebar-total');
-            if (totalEl) totalEl.textContent = formatIDR(subtotal + currentOngkir);
+            if (totalEl) totalEl.textContent = formatIDR(grandTotal);
             const btnPayText = document.getElementById('btn-pay-text');
-            if (btnPayText) btnPayText.textContent = '{{ __("Bayar Sekarang") }} (' + formatIDR(subtotal + currentOngkir) + ')';
+            if (btnPayText) btnPayText.textContent = '{{ __("Bayar Sekarang") }} (' + formatIDR(grandTotal) + ')';
         }
 
         function hideKurirSection() {

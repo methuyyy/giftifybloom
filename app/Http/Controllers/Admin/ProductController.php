@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ScopesToStore;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
@@ -12,14 +13,19 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 class ProductController extends Controller
 {
+    use ScopesToStore;
+
     private const MAX_IMAGES = 5;
 
     public function index(Request $request)
     {
         $query = Product::with(['category', 'images'])->latest();
+        $this->scopeToStore($query);
 
         if ($request->filled('search')) {
             $query->where('nama', 'like', '%'.$request->search.'%');
@@ -42,14 +48,14 @@ class ProductController extends Controller
         }
 
         $products = $query->paginate(10)->withQueryString();
-        $categories = Category::orderBy('nama')->get();
+        $categories = $this->scopeToStore(Category::query())->orderBy('nama')->get();
 
         return view('admin.products.index', compact('products', 'categories'));
     }
 
     public function create()
     {
-        $categories = Category::orderBy('nama')->get();
+        $categories = $this->scopeToStore(Category::query())->orderBy('nama')->get();
 
         return view('admin.products.create', compact('categories'));
     }
@@ -58,7 +64,7 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => ['required', $this->categoryExistsRule()],
             'harga' => 'required|numeric|min:0',
             'harga_coret' => 'nullable|numeric|min:0',
             'stok' => 'required|integer|min:0',
@@ -71,6 +77,7 @@ class ProductController extends Controller
 
         $validated['slug'] = Str::slug($validated['nama']).'-'.Str::random(6);
         $validated['status'] = 'aktif';
+        $validated['store_id'] = $this->currentStoreId();
 
         $product = Product::create($validated);
 
@@ -94,7 +101,9 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        $categories = Category::orderBy('nama')->get();
+        $this->ensureOwnedByStore($product);
+
+        $categories = $this->scopeToStore(Category::query())->orderBy('nama')->get();
         $product->load('images');
 
         return view('admin.products.edit', compact('product', 'categories'));
@@ -102,9 +111,11 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
+        $this->ensureOwnedByStore($product);
+
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => ['required', $this->categoryExistsRule()],
             'harga' => 'required|numeric|min:0',
             'harga_coret' => 'nullable|numeric|min:0',
             'stok' => 'required|integer|min:0',
@@ -129,6 +140,8 @@ class ProductController extends Controller
 
     public function storeImage(Request $request, Product $product): JsonResponse
     {
+        $this->ensureOwnedByStore($product);
+
         $request->validate([
             'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
@@ -156,6 +169,7 @@ class ProductController extends Controller
 
     public function replaceImage(Request $request, Product $product, ProductImage $image): JsonResponse
     {
+        $this->ensureOwnedByStore($product);
         abort_unless((int) $image->product_id === $product->id, 404);
 
         $request->validate([
@@ -176,6 +190,7 @@ class ProductController extends Controller
 
     public function setThumbnail(Product $product, ProductImage $image): JsonResponse
     {
+        $this->ensureOwnedByStore($product);
         abort_unless((int) $image->product_id === $product->id, 404);
 
         $product->images()
@@ -193,6 +208,7 @@ class ProductController extends Controller
 
     public function destroyImage(Product $product, ProductImage $image): JsonResponse
     {
+        $this->ensureOwnedByStore($product);
         abort_unless((int) $image->product_id === $product->id, 404);
 
         $wasThumbnail = (int) $image->urutan === 0;
@@ -224,6 +240,8 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
+        $this->ensureOwnedByStore($product);
+
         $result = DB::transaction(function () use ($product): array {
             $lockedProduct = Product::query()
                 ->whereKey($product->getKey())
@@ -275,6 +293,8 @@ class ProductController extends Controller
 
     public function updateStatus(Request $request, Product $product): RedirectResponse
     {
+        $this->ensureOwnedByStore($product);
+
         $validated = $request->validate([
             'status' => 'required|in:aktif,pending,nonaktif',
         ]);
@@ -288,5 +308,20 @@ class ProductController extends Controller
         ];
 
         return back()->with('success', 'Produk "'.$product->nama.'" berhasil '.$labels[$validated['status']].'.');
+    }
+
+    /**
+     * Rule "exists" untuk kategori, dibatasi ke toko admin.
+     */
+    private function categoryExistsRule(): Exists
+    {
+        $rule = Rule::exists('categories', 'id');
+        $storeId = $this->currentStoreId();
+
+        if ($storeId !== null) {
+            $rule->where('store_id', $storeId);
+        }
+
+        return $rule;
     }
 }

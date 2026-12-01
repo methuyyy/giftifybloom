@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -27,7 +27,7 @@
                     {{ __('Pick Your Greenery') }}
                 </h2>
                 <p class="text-sm sm:text-base lg:text-lg text-[#6d2857] font-medium">
-                    {{ __('Select the greenery for your bouquet (pick at least 1)') }}
+                    {{ __('Select one greenery for your bouquet') }}
                 </p>
             </div>
 
@@ -130,6 +130,13 @@
                     selected.delete(key);
                     applySelection(card, false);
                 } else {
+                    cards.forEach(function (otherCard) {
+                        const selectedKey = otherCard.getAttribute('data-greenery');
+                        if (selected.has(selectedKey)) {
+                            selected.delete(selectedKey);
+                            applySelection(otherCard, false);
+                        }
+                    });
                     selected.add(key);
                     applySelection(card, true);
                 }
@@ -150,7 +157,7 @@
 
             btnNext.addEventListener('click', function () {
                 if (selected.size < 1) {
-                    alert('{{ __("Please pick at least 1 greenery!") }}');
+                    alert('{{ __("Please pick one greenery!") }}');
                     return;
                 }
                 sessionStorage.setItem('gb_greenery', Array.from(selected).join(', '));

@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -25,6 +25,12 @@
                                 <span class="text-3xl sm:text-4xl" style="color: #d4a574;">&nbsp;Bloom</span>
                             </span>
                         </div>
+
+                        @if (session('success'))
+                            <div class="w-full mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-2xl">
+                                <p class="text-sm text-emerald-700">{{ session('success') }}</p>
+                            </div>
+                        @endif
 
                         @if ($errors->any())
                             <div class="w-full mb-4 p-3 bg-red-50 border border-red-200 rounded-2xl">
@@ -77,7 +83,7 @@
                             </div>
 
                             <div class="flex justify-end w-full">
-                                <a href="#" class="text-sm font-medium text-gray-900 hover:underline transition-colors duration-150">
+                                <a href="{{ route('password.request') }}" class="text-sm font-medium text-gray-900 hover:underline transition-colors duration-150">
                                     {{ __('Forgot Password ?') }}
                                 </a>
                             </div>

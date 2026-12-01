@@ -91,7 +91,8 @@ class ProductDeletionTest extends TestCase
             ->assertOk()
             ->assertSee('Produk "Rose Bouquet" memiliki riwayat pesanan atau ulasan');
 
-        $this->get(route('shop'))
+        $this->actingAs($customer)
+            ->get(route('shop'))
             ->assertOk()
             ->assertDontSee('Rose Bouquet');
     }

@@ -44,6 +44,10 @@
         <a href="{{ url('/') }}" class="transition-colors hover:text-[#7c3aed]">{{ __('Home') }}</a>
         <span>/</span>
         <a href="{{ route('shop') }}" class="transition-colors hover:text-[#7c3aed]">{{ __('Shop') }}</a>
+        @if ($product->store)
+            <span>/</span>
+            <a href="{{ route('store.show', $product->store->username) }}" class="transition-colors hover:text-[#7c3aed]">{{ $product->store->nama }}</a>
+        @endif
         @if ($product->category)
             <span>/</span>
             <a href="{{ route('shop', ['category' => $product->category_id]) }}" class="transition-colors hover:text-[#7c3aed]">{{ $product->category->nama }}</a>
@@ -121,6 +125,27 @@
                     <span class="rounded-full bg-[#8b5cf6] px-2.5 py-1 text-[11px] font-semibold text-white">{{ __('Hemat') }} {{ $discount }}%</span>
                 @endif
             </div>
+
+            @if ($product->store)
+                <a href="{{ route('store.show', $product->store->username) }}"
+                   class="mt-6 flex items-center gap-3 rounded-2xl border border-[#ede9fe] bg-[#faf7ff] px-4 py-3 transition-colors hover:border-[#c4b5fd]">
+                    @if ($product->store->logoUrl())
+                        <img src="{{ $product->store->logoUrl() }}" alt="Logo {{ $product->store->nama }}"
+                             class="h-11 w-11 rounded-xl object-cover border border-[#ede9fe] shrink-0"/>
+                    @else
+                        <span class="h-11 w-11 rounded-xl bg-[#ede9fe] flex items-center justify-center shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#7c3aed]" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 001.423-5.546A3 3 0 013 4.5a3 3 0 013-3h.008a3 3 0 013 3 3 3 0 01-2.173 2.803A3 3 0 0110.5 10.5h3a3 3 0 013-3 3 3 0 01-2.173-2.803A3 3 0 0117.335 3h.006a3 3 0 013 3 3 3 0 01-2.173 2.803A3.001 3.001 0 0119.5 9.349"/>
+                            </svg>
+                        </span>
+                    @endif
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-[#a1a1aa]">{{ __('Dijual oleh') }}</p>
+                        <p class="text-[15px] font-semibold text-[#3b1a4a] truncate">{{ $product->store->nama }}</p>
+                    </div>
+                    <span class="text-[13px] font-medium text-[#8b5cf6] shrink-0">{{ __('Kunjungi Toko') }} &rarr;</span>
+                </a>
+            @endif
 
             @if ($product->deskripsi)
                 <p class="mt-6 max-w-[52ch] text-[15px] leading-relaxed text-[#52525b]">{{ $product->deskripsi }}</p>
@@ -224,6 +249,16 @@
                         <dt class="text-[14px] text-[#71717a]">{{ __('Kategori') }}</dt>
                         <dd class="text-[14px] font-medium text-[#3b1a4a]">{{ $product->category?->nama ?? '—' }}</dd>
                     </div>
+                    @if ($product->store)
+                        <div class="flex items-center justify-between gap-4 py-4">
+                            <dt class="text-[14px] text-[#71717a]">{{ __('Toko') }}</dt>
+                            <dd class="text-[14px] font-medium text-[#3b1a4a]">
+                                <a href="{{ route('store.show', $product->store->username) }}" class="text-[#8b5cf6] hover:text-[#7c3aed] hover:underline">
+                                    {{ $product->store->nama }}
+                                </a>
+                            </dd>
+                        </div>
+                    @endif
                     @if (! empty($product->berat_gram))
                         <div class="flex items-center justify-between gap-4 py-4">
                             <dt class="text-[14px] text-[#71717a]">{{ __('Berat') }}</dt>

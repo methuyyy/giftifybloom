@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ScopesToStore;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Contracts\View\View;
@@ -10,12 +11,16 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Unique;
 
 class CategoryController extends Controller
 {
+    use ScopesToStore;
+
     public function index(Request $request): View
     {
         $query = Category::withCount('products');
+        $this->scopeToStore($query);
         $search = $request->string('search')->trim()->toString();
         $status = $request->string('status')->toString();
 
@@ -31,8 +36,8 @@ class CategoryController extends Controller
         }
 
         $categories = $query->orderBy('nama')->paginate(15)->withQueryString();
-        $totalCategories = Category::count();
-        $activeCategories = Category::where('is_aktif', true)->count();
+        $totalCategories = $this->scopeToStore(Category::query())->count();
+        $activeCategories = $this->scopeToStore(Category::query())->where('is_aktif', true)->count();
 
         return view('admin.categories.manage', compact(
             'categories',
@@ -50,13 +55,14 @@ class CategoryController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:100', 'unique:categories,nama'],
+            'nama' => ['required', 'string', 'max:100', $this->uniqueNamaRule()],
             'icon' => ['nullable', 'string', 'max:50'],
             'deskripsi' => ['nullable', 'string', 'max:500'],
             'is_aktif' => ['required', 'boolean'],
         ]);
 
         $validated['slug'] = Str::slug($validated['nama']).'-'.Str::random(5);
+        $validated['store_id'] = $this->currentStoreId();
 
         $category = Category::create($validated);
 
@@ -72,8 +78,10 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category): RedirectResponse
     {
+        $this->ensureOwnedByStore($category);
+
         $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:100', Rule::unique('categories', 'nama')->ignore($category->id)],
+            'nama' => ['required', 'string', 'max:100', $this->uniqueNamaRule($category->id)],
             'icon' => 'nullable|string|max:50',
             'deskripsi' => 'nullable|string|max:500',
             'is_aktif' => ['required', 'boolean'],
@@ -91,6 +99,8 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
+        $this->ensureOwnedByStore($category);
+
         if ($category->products()->exists()) {
             return redirect()->route('admin.categories.index')
                 ->with('error', 'Kategori "'.$category->nama.'" tidak bisa dihapus karena masih memiliki produk.');
@@ -100,5 +110,24 @@ class CategoryController extends Controller
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori berhasil dihapus.');
+    }
+
+    /**
+     * Rule unik nama kategori, dibatasi per toko (nama sama boleh antar toko).
+     */
+    private function uniqueNamaRule(?int $ignoreId = null): Unique
+    {
+        $rule = Rule::unique('categories', 'nama');
+        $storeId = $this->currentStoreId();
+
+        if ($storeId !== null) {
+            $rule->where('store_id', $storeId);
+        }
+
+        if ($ignoreId !== null) {
+            $rule->ignore($ignoreId);
+        }
+
+        return $rule;
     }
 }

@@ -1,4 +1,4 @@
-﻿﻿﻿﻿<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+﻿﻿﻿﻿﻿﻿<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 <nav
     class="w-full px-3 sm:px-6 lg:px-12 pt-2.5 sm:pt-3.5 pb-1
@@ -176,6 +176,89 @@
                                   d="M4.5 20.25a7.5 7.5 0 0115 0"/>
                         </svg>
                     </a>
+                <?php endif; ?>
+
+                
+                <?php if(auth()->guard()->check()): ?>
+                    <?php
+                        $navbarUnread = Auth::user()->unreadNotifications()->count();
+                        $navbarNotifs = Auth::user()->notifications()->take(5)->get();
+                    ?>
+                    <div
+                        class="relative"
+                        x-data="{ notifOpen: false }"
+                        @click.outside="notifOpen = false"
+                    >
+                        <button
+                            type="button"
+                            @click="notifOpen = !notifOpen"
+                            aria-label="Notifikasi"
+                            class="relative p-1 sm:p-2 text-gray-700
+                                   hover:text-[#8b5cf6] transition-colors"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="h-7 w-7 sm:h-8 sm:w-8"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.6"
+                                 viewBox="0 0 24 24">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+                            </svg>
+
+                            <span
+                                class="<?php echo e($navbarUnread > 0 ? '' : 'hidden'); ?>
+
+                                       absolute -top-0.5 -right-0 sm:-top-1 sm:-right-0.5
+                                       inline-flex items-center justify-center
+                                       min-w-[18px] h-[18px] sm:min-w-[20px] sm:h-[20px]
+                                       px-1 rounded-full bg-[#8b5cf6]
+                                       text-white text-[11px] sm:text-xs font-bold
+                                       leading-none shadow border border-white"
+                            >
+                                <?php echo e($navbarUnread > 99 ? '99+' : $navbarUnread); ?>
+
+                            </span>
+                        </button>
+
+                        <div
+                            x-show="notifOpen"
+                            x-transition
+                            class="absolute right-0 mt-2 w-80 max-w-[85vw] bg-white rounded-2xl
+                                   shadow-lg border border-[#eee9f7] py-2 z-[10000]"
+                            style="display:none;"
+                        >
+                            <div class="flex items-center justify-between px-4 py-2 border-b border-gray-100">
+                                <span class="text-sm font-bold text-[#2d1532]">Notifikasi</span>
+                                <a href="<?php echo e(route('notifications.index')); ?>"
+                                   class="text-xs font-semibold text-[#7c3aed] hover:text-[#6d2857] transition-colors">
+                                    Lihat semua
+                                </a>
+                            </div>
+
+                            <?php $__empty_1 = true; $__currentLoopData = $navbarNotifs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $notif): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                                <form method="POST" action="<?php echo e(route('notifications.read', $notif->id)); ?>">
+                                    <?php echo csrf_field(); ?>
+                                    <button type="submit"
+                                            class="w-full text-left px-4 py-2.5 hover:bg-[#f5f3ff] transition-colors
+                                                   <?php echo e($notif->read_at === null ? 'bg-[#faf9ff]' : ''); ?>">
+                                        <span class="flex items-start gap-2">
+                                            <span class="mt-1.5 w-2 h-2 rounded-full shrink-0
+                                                         <?php echo e($notif->read_at === null ? 'bg-[#8b5cf6]' : 'bg-transparent'); ?>"></span>
+                                            <span class="flex-1 min-w-0">
+                                                <span class="block text-xs font-semibold text-[#2d1532]"><?php echo e($notif->data['kode_order'] ?? ''); ?></span>
+                                                <span class="block text-xs text-[#8b7aa0]"><?php echo e($notif->data['message'] ?? ''); ?></span>
+                                                <span class="block text-[10px] text-[#a89588] mt-0.5"><?php echo e($notif->created_at->diffForHumans()); ?></span>
+                                            </span>
+                                        </span>
+                                    </button>
+                                </form>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                                <p class="px-4 py-6 text-center text-xs text-[#8b7aa0]">Belum ada notifikasi.</p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                 <?php endif; ?>
 
                 

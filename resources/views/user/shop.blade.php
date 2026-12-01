@@ -23,19 +23,6 @@
 
 <div class="mt-[126px]"></div>
 
-    @php
-        $catsBottom = [
-            ['key' => 'mawar',      'name' => __('Mawar'),        'img' => 'mawar.png',     'desc' => __('Simbol cinta yang abadi dan penuh makna')],
-            ['key' => 'lily',       'name' => __('Lily'),         'img' => 'lily.png',      'desc' => __('Elegan & penuh keanggunan di setiap momen')],
-            ['key' => 'tulip',      'name' => __('Tulip'),        'img' => 'tulip.png',     'desc' => __('Warna-warni ceria untuk momen bahagia')],
-            ['key' => 'matahari',   'name' => __('Matahari'),     'img' => 'matahari.png',  'desc' => __('Cerah, hangat, dan penuh semangat')],
-            ['key' => 'anyelir',    'name' => __('Anyelir'),      'img' => 'anyelir.png',   'desc' => __('Kekaguman dan kasih sayang yang tulus')],
-            ['key' => 'hydrangea',  'name' => __('Hydrangea'),    'img' => 'hydrangea.png', 'desc' => __('Pastel manis dengan sentuhan mewah')],
-            ['key' => 'babysbreath','name' => __("Baby's Breath"), 'img' => 'daisy.png',    'desc' => __('Kesederhanaan yang memikat hati')],
-            ['key' => 'daisy',      'name' => __('Daisy'),        'img' => 'daisy.png',     'desc' => __('Keceriaan yang murni dan menyenangkan')],
-        ];
-    @endphp
-
     <section class="w-full relative bg-[#fdf5be] overflow-hidden">
         <div class="relative w-full overflow-hidden min-h-[360px] sm:min-h-[420px] lg:min-h-[480px] flex items-center justify-center">
 
@@ -151,6 +138,21 @@
                         </span>
                     </a>
 
+                    {{-- Bunga digital (katalog admin) --}}
+                    <a href="{{ route('shop.digital') }}"
+                       class="group flex flex-col items-center gap-2 shrink-0">
+                        <span class="w-16 h-16 sm:h-[72px] sm:w-[72px] rounded-full flex items-center justify-center
+                                     border-2 shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:shadow-md
+                                     {{ request()->routeIs('shop.digital') ? 'ring-4 ring-[#f0b4cd] scale-110 shadow-md' : '' }}"
+                              style="background-color: #fdf2f8; border-color: #f9a8d4;">
+                            <span class="text-2xl sm:text-3xl leading-none select-none">💐</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs font-semibold text-center leading-tight max-w-[72px]
+                                     {{ request()->routeIs('shop.digital') ? 'text-[#8b5cf6] font-bold' : 'text-[#6d2857]' }}">
+                            {{ __('Digital') }}
+                        </span>
+                    </a>
+
                     @foreach ($categories as $cat)
                         @php
                             $slugName = \Illuminate\Support\Str::slug($cat->nama);
@@ -203,6 +205,16 @@
                         </option>
                     @endforeach
                 </select>
+                {{-- Toko --}}
+                <select name="store"
+                        class="px-4 py-2.5 text-sm rounded-full border-2 border-[#ddd6fe] bg-white text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/40 focus:border-[#8b5cf6] transition-all">
+                    <option value="">{{ __('Semua Toko') }}</option>
+                    @foreach ($stores as $st)
+                        <option value="{{ $st->id }}" {{ request('store') == $st->id ? 'selected' : '' }}>
+                            {{ $st->nama }}
+                        </option>
+                    @endforeach
+                </select>
                 {{-- Sort --}}
                 <select name="sort"
                         class="px-4 py-2.5 text-sm rounded-full border-2 border-[#ddd6fe] bg-white text-[#6d2857] focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/40 focus:border-[#8b5cf6] transition-all">
@@ -214,7 +226,7 @@
                         class="px-5 py-2.5 bg-[#8b5cf6] text-white text-sm font-semibold rounded-full hover:bg-[#5a1f46] transition-colors">
                     {{ __('Cari') }}
                 </button>
-                @if (request()->hasAny(['search','category','sort']))
+                @if (request()->hasAny(['search','category','sort','store']))
                     <a href="{{ route('shop') }}"
                        class="px-5 py-2.5 bg-[#f5f3ff] text-[#8b5cf6] text-sm font-semibold rounded-full hover:bg-[#f7dce6] transition-colors">
                         {{ __('Reset') }}
@@ -238,7 +250,7 @@
                     @endphp
                     <a href="{{ route('product.detail', $p->id) }}"
                        class="group w-full flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
-                        <div class="w-full aspect-square relative flex items-center justify-center">
+                        <div class="relative w-full max-w-[224px] sm:max-w-[256px] aspect-square mx-auto flex items-center justify-center">
                             <div class="absolute inset-0 rounded-full"
                                  style="background: radial-gradient(ellipse at center, rgba(139,92,246,0.35) 0%, rgba(196,181,253,0.22) 50%, transparent 75%);"></div>
                             @if ($thumb)
@@ -259,6 +271,11 @@
                         <p class="text-[12px] sm:text-sm text-[#8b5cf6] mt-0.5 font-medium">
                             {{ $p->category?->nama ?? '' }}
                         </p>
+                        @if ($p->store)
+                            <p class="text-[11px] sm:text-xs text-[#a18bb5] mt-0.5">
+                                {{ $p->store->nama }}
+                            </p>
+                        @endif
                         <p class="text-[12px] sm:text-sm text-[#3b1a4a] mt-0.5 font-medium">
                             @currency($p->harga)
                         </p>
@@ -334,23 +351,25 @@
             </h2>
 
             <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7 lg:gap-8">
-                @foreach ($catsBottom as $c)
-                    <article class="group w-full bg-white rounded-2xl border-2 border-[#d4e157]
-                                    flex flex-col items-center text-center aspect-square justify-center p-4 sm:p-5
-                                    transition-transform duration-300 hover:scale-105">
+                @forelse ($digitalFlowers as $flower)
+                    <a href="{{ route('pick.flowers') }}"
+                       class="group w-full bg-white rounded-2xl border-2 border-[#d4e157]
+                              flex flex-col items-center text-center aspect-square justify-center p-4 sm:p-5
+                              transition-transform duration-300 hover:scale-105">
                         <img
-                            src="{{ asset('images/pickflower/' . $c['img']) }}"
-                            alt="{{ $c['name'] }}"
+                            src="{{ $flower->imageUrl() }}"
+                            alt="{{ $flower->label }}"
                             class="w-3/4 max-w-[128px] h-auto aspect-square object-contain drop-shadow-md mb-3"
                         />
                         <h3 class="text-sm sm:text-base font-extrabold text-[#4a1a5c] tracking-tight">
-                            {{ $c['name'] }}
+                            {{ __($flower->label) }}
                         </h3>
-                        <p class="mt-1 text-[10px] sm:text-xs text-gray-500 leading-relaxed">
-                            {{ $c['desc'] }}
-                        </p>    
-                    </article>
-                @endforeach
+                    </a>
+                @empty
+                    <p class="col-span-2 sm:col-span-3 lg:col-span-4 text-center text-gray-400 text-sm py-8">
+                        {{ __('Belum ada bunga digital yang tersedia.') }}
+                    </p>
+                @endforelse
             </div>
 
         </div>

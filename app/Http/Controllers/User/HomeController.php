@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\BouquetFlower;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Promotion;
@@ -53,12 +54,16 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
+        // Katalog bunga digital yang dikelola admin — dipakai section "Digital Flowers"
+        $digitalFlowers = BouquetFlower::query()->active()->ordered()->get();
+
         return view('user.welcome', compact(
             'products',
             'categories',
             'settings',
             'activePromotions',
             'featuredReviews',
+            'digitalFlowers',
         ));
     }
 }

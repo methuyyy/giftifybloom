@@ -1,16 +1,8 @@
 @props(['bouquet'])
+@use('App\Models\BouquetFlower')
 
 @php
-    $flowerMap = [
-        'rose' => 'mawar.png',
-        'lily' => 'lily.png',
-        'tulip' => 'tulip.png',
-        'matahari' => 'matahari.png',
-        'anyelir' => 'anyelir.png',
-        'hydrangea' => 'hydrangea.png',
-        'orchid' => 'orchid.png',
-        'daisy' => 'daisy.png',
-    ];
+    $flowerMap = BouquetFlower::imageUrlMap();
     $greeneryMap = [
         'leafy' => 'leafy.png',
         'ferm' => 'ferm.png',
@@ -50,7 +42,7 @@
     @foreach ($flowers as $index => $flowerKey)
         @php($position = $positions[$index % count($positions)])
         @if (isset($flowerMap[$flowerKey]))
-            <img src="{{ '/images/pickflower/' . $flowerMap[$flowerKey] }}" alt="{{ $flowerKey }} flower"
+            <img src="{{ $flowerMap[$flowerKey] }}" alt="{{ $flowerKey }} flower"
                  class="absolute object-contain drop-shadow-md"
                  style="left: {{ $position['left'] }}; top: {{ $position['top'] }}; width: {{ $position['size'] }}; height: {{ $position['size'] }}; transform: rotate({{ $position['rotate'] }}); z-index: {{ $position['z'] }};">
         @endif

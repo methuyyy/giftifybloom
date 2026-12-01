@@ -17,6 +17,7 @@ class ProductController extends Controller
         $product = Product::active()->with([
             'images' => fn ($q) => $q->orderBy('urutan'),
             'category',
+            'store',
             'reviews' => fn ($q) => $q->where('is_verified', true)->with('user')->latest(),
         ])->findOrFail($id);
 

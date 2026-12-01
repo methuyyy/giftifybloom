@@ -27,7 +27,7 @@
     </div>
 @endif
 
-<form method="POST" action="{{ route('admin.settings.update') }}" data-ajax>
+<form method="POST" action="{{ route('admin.settings.update') }}" data-ajax data-ajax-success="reload" enctype="multipart/form-data">
     @csrf
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -111,34 +111,72 @@
                 <span class="w-8 h-8 rounded-xl bg-[#fef3c7] flex items-center justify-center shrink-0">
                     <span class="material-symbols-rounded text-[#d97706]" style="font-size:17px;">storefront</span>
                 </span>
-                <h3 class="text-sm font-bold text-gray-800">Profil &amp; Kontak Toko</h3>
+                <div>
+                    <h3 class="text-sm font-bold text-gray-800">Profil &amp; Kontak Toko</h3>
+                    <p class="text-[10px] text-[#a18bb5]">Identitas toko Anda di halaman publik.</p>
+                </div>
             </div>
+
+            @if ($store)
             <div class="flex flex-col gap-4">
 
-                <div class="flex flex-col gap-1.5">
-                    <label class="text-xs font-bold text-[#504068]">Nama Toko</label>
-                    <input type="text" name="store_name" value="{{ $settings['store_name'] ?? '' }}"
-                           placeholder="Giftify Bloom"
-                           class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
+                {{-- Logo Toko --}}
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl border border-[#ede9fe] bg-[#faf5ff] flex items-center justify-center overflow-hidden shrink-0">
+                        @if ($store->logoUrl())
+                            <img src="{{ $store->logoUrl() }}" alt="Logo {{ $store->nama }}" class="w-full h-full object-cover">
+                        @else
+                            <span class="material-symbols-rounded text-[#c4b5fd]" style="font-size:28px;">storefront</span>
+                        @endif
+                    </div>
+                    <div class="flex-1">
+                        <label class="text-xs font-bold text-[#504068]">Logo Toko</label>
+                        <input type="file" name="store_logo" accept="image/png,image/jpeg,image/webp"
+                               class="mt-1 block w-full text-xs text-[#504068] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#ede9fe] file:text-[#7c3aed] hover:file:bg-[#ddd6fe]"/>
+                        <p class="text-[10px] text-[#a18bb5] mt-1">PNG/JPG/WEBP maks 2MB.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-[#504068]">Nama Toko</label>
+                        <input type="text" name="store_name" value="{{ old('store_name', $store->nama) }}"
+                               placeholder="Giftify Bloom"
+                               class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-[#504068]">Username Toko</label>
+                        <input type="text" name="store_username" value="{{ old('store_username', $store->username) }}"
+                               placeholder="giftifybloom"
+                               class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
+                        <p class="text-[10px] text-[#a18bb5]">Nama unik toko (tanpa spasi).</p>
+                    </div>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                     <label class="text-xs font-bold text-[#504068]">Tagline</label>
-                    <input type="text" name="store_tagline" value="{{ $settings['store_tagline'] ?? '' }}"
+                    <input type="text" name="store_tagline" value="{{ old('store_tagline', $store->tagline ?: ($settings['store_tagline'] ?? '')) }}"
                            placeholder="Where Every Gift Blooms with Joy"
                            class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-bold text-[#504068]">Deskripsi Toko</label>
+                    <textarea name="store_deskripsi" rows="2"
+                              placeholder="Toko bunga & gift terlengkap di kotamu."
+                              class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all">{{ old('store_deskripsi', $store->deskripsi) }}</textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="flex flex-col gap-1.5">
                         <label class="text-xs font-bold text-[#504068]">Email Kontak</label>
-                        <input type="email" name="contact_email" value="{{ $settings['contact_email'] ?? '' }}"
+                        <input type="email" name="contact_email" value="{{ old('contact_email', $store->email ?: ($settings['contact_email'] ?? '')) }}"
                                placeholder="giftifybloom@gmail.com"
                                class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
                     </div>
                     <div class="flex flex-col gap-1.5">
                         <label class="text-xs font-bold text-[#504068]">WhatsApp / Telepon</label>
-                        <input type="text" name="contact_phone" value="{{ $settings['contact_phone'] ?? '' }}"
+                        <input type="text" name="contact_phone" value="{{ old('contact_phone', $store->no_hp ?: ($settings['contact_phone'] ?? '')) }}"
                                placeholder="+62 881-0366-24551"
                                class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
                     </div>
@@ -148,13 +186,13 @@
                     <label class="text-xs font-bold text-[#504068]">Alamat Lengkap Toko</label>
                     <textarea name="contact_address" rows="2"
                               placeholder="Timoho Raya No.23, Kecamatan Klojen, Kota Malang, Jawa Timur 65137"
-                              class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all">{{ $settings['contact_address'] ?? '' }}</textarea>
+                              class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all">{{ old('contact_address', $store->alamat ?: ($settings['contact_address'] ?? '')) }}</textarea>
                     <p class="text-[10px] text-[#a18bb5]">Ditampilkan di halaman Tentang Kami, detail produk, dan checkout.</p>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                     <label class="text-xs font-bold text-[#504068]">Jam Buka Toko</label>
-                    <input type="text" name="store_open_hours" value="{{ $settings['store_open_hours'] ?? '' }}"
+                    <input type="text" name="store_open_hours" value="{{ old('store_open_hours', $store->jam_buka ?: ($settings['store_open_hours'] ?? '')) }}"
                            placeholder="Senin–Sabtu: 08.00–20.00 | Minggu: 09.00–17.00"
                            class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
                 </div>
@@ -165,6 +203,12 @@
                     Simpan Profil
                 </button>
             </div>
+            @else
+            <div class="flex items-center gap-2 bg-[#faf5ff] border border-dashed border-[#ede9fe] text-[#a18bb5] text-xs px-4 py-6 rounded-xl">
+                <span class="material-symbols-rounded" style="font-size:18px;">info</span>
+                Akun ini tidak terhubung ke toko. Profil toko hanya tersedia untuk akun admin toko.
+            </div>
+            @endif
         </div>
 
         {{-- ── Lokasi & Google Maps ── --}}
@@ -182,7 +226,7 @@
                 <div class="flex flex-col gap-4">
                     <div class="flex flex-col gap-1.5">
                         <label class="text-xs font-bold text-[#504068]">Link Google Maps (share link)</label>
-                        <input type="url" name="store_gmaps_link" value="{{ $settings['store_gmaps_link'] ?? '' }}"
+                        <input type="url" name="store_gmaps_link" value="{{ old('store_gmaps_link', $store?->gmaps_link ?: ($settings['store_gmaps_link'] ?? '')) }}"
                                placeholder="https://maps.google.com/?q=..."
                                class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all"/>
                         <p class="text-[10px] text-[#a18bb5]">Link "Buka di Google Maps" yang diklik pelanggan.</p>
@@ -192,7 +236,7 @@
                         <label class="text-xs font-bold text-[#504068]">Google Maps Embed URL</label>
                         <textarea name="store_gmaps_embed" rows="4"
                                   placeholder="https://www.google.com/maps/embed?pb=..."
-                                  class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all font-mono text-[11px]">{{ $settings['store_gmaps_embed'] ?? '' }}</textarea>
+                                  class="w-full px-4 py-2.5 rounded-xl bg-[#faf5ff] border border-[#ede9fe] text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c4b5fd]/50 focus:border-[#c4b5fd] transition-all font-mono text-[11px]">{{ old('store_gmaps_embed', $store?->gmaps_embed ?: ($settings['store_gmaps_embed'] ?? '')) }}</textarea>
                         <p class="text-[10px] text-[#a18bb5]">
                             Cara dapat URL: Google Maps → Bagikan → Sematkan peta → salin URL dari <code>src="..."</code>.
                         </p>
@@ -208,8 +252,9 @@
                 {{-- Preview peta --}}
                 <div class="flex flex-col gap-2">
                     <p class="text-xs font-bold text-[#504068]">Preview Peta</p>
-                    @if (!empty($settings['store_gmaps_embed']))
-                        <iframe src="{{ $settings['store_gmaps_embed'] }}"
+                    @php $gmapsEmbed = $store?->gmaps_embed ?: ($settings['store_gmaps_embed'] ?? ''); @endphp
+                    @if (!empty($gmapsEmbed))
+                        <iframe src="{{ $gmapsEmbed }}"
                                 width="100%" height="260" style="border:0; border-radius:12px;"
                                 allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                                 title="Lokasi Toko"></iframe>
@@ -234,8 +279,8 @@
       data-ajax-success="reload">
     @csrf
     <div>
-        <p class="text-xs font-bold text-gray-700">Kembalikan ke Default</p>
-        <p class="text-[10px] text-[#a18bb5]">Menghapus semua kustomisasi; landing dan toko kembali ke tampilan bawaan.</p>
+        <p class="text-xs font-bold text-gray-700">Kembalikan Tampilan Landing ke Default</p>
+        <p class="text-[10px] text-[#a18bb5]">Menghapus kustomisasi teks &amp; section landing; profil toko tidak terpengaruh.</p>
     </div>
     <button type="submit"
             class="inline-flex items-center gap-2 border border-red-200 text-red-500 hover:bg-red-50 text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">

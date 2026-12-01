@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BouquetFlowerController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -36,6 +37,11 @@ Route::prefix('admin')
 
         // Categories CRUD
         Route::resource('categories', CategoryController::class)->except(['show']);
+
+        // Bunga Digital Bouquet — admin toko bisa menambah/mengubah katalog bunga
+        Route::resource('bouquet-flowers', BouquetFlowerController::class)
+            ->except(['show'])
+            ->parameters(['bouquet-flowers' => 'bouquetFlower']);
 
         // Customers CRUD (role=user)
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');

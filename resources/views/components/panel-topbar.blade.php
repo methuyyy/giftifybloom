@@ -3,6 +3,7 @@
     $isSuperAdmin = auth()->user()?->role === 'super_admin';
     $userName = auth()->user()?->nama ?? auth()->user()?->name ?? 'Admin';
     $initials  = strtoupper(substr($userName, 0, 2));
+    $store = $isSuperAdmin ? null : auth()->user()?->store;
 @endphp
 
 <style>
@@ -65,12 +66,14 @@
         @else
             <div class="hidden md:inline-flex"
                  style="align-items:center; gap:6px; padding:6px 12px; border-radius:10px;
-                        background:rgba(124,58,237,.06); border:1px solid rgba(124,58,237,.2);">
+                        background:rgba(124,58,237,.06); border:1px solid rgba(124,58,237,.2); max-width:220px;">
                 <span class="material-symbols-rounded"
                       style="font-size:15px; color:#7c3aed; font-variation-settings:'FILL' 1,'wght' 500,'OPSZ' 20;">
-                    manage_accounts
+                    storefront
                 </span>
-                <span style="font-size:12px; font-weight:700; color:#7c3aed;">Admin</span>
+                <span style="font-size:12px; font-weight:700; color:#7c3aed; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                    {{ $store?->nama ?? 'Toko Saya' }}
+                </span>
             </div>
         @endif
 
@@ -90,8 +93,9 @@
             </div>
             <div class="hidden sm:block">
                 <p style="font-size:13.5px; font-weight:600; color:#111827; line-height:1.3;">{{ $userName }}</p>
-                <p style="font-size:10.5px; font-weight:500; color:{{ $isSuperAdmin ? '#7c3aed' : '#9ca3af' }}; line-height:1.2;">
-                    {{ $isSuperAdmin ? 'Super Administrator' : 'Administrator' }}
+                <p style="font-size:10.5px; font-weight:500; color:{{ $isSuperAdmin ? '#7c3aed' : '#9ca3af' }}; line-height:1.2;
+                          white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:160px;">
+                    {{ $isSuperAdmin ? 'Super Administrator' : ($store?->nama ?? 'Administrator') }}
                 </p>
             </div>
         </div>

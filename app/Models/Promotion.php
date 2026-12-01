@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Promotion extends Model
 {
     protected $fillable = [
+        'store_id',
         'nama',
         'slug',
         'deskripsi',
@@ -34,6 +36,11 @@ class Promotion extends Model
         return $query->where('is_aktif', true)
             ->where('tanggal_mulai', '<=', $today)
             ->where('tanggal_selesai', '>=', $today);
+    }
+
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(Store::class);
     }
 
     public function isOngoing(): bool

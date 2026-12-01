@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -51,6 +52,32 @@ class Order extends Model
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);
+    }
+
+    /**
+     * Batasi pesanan ke toko tertentu (berdasarkan produk pada item pesanannya).
+     * Null berarti tanpa batasan (super admin).
+     */
+    public function scopeForStore(Builder $query, ?int $storeId): Builder
+    {
+        if ($storeId === null) {
+            return $query;
+        }
+
+        return $query->whereHas('items.product', fn (Builder $q) => $q->where('store_id', $storeId));
+    }
+
+    /** Label status pesanan untuk ditampilkan ke user. */
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            'pending' => 'Menunggu Bayar',
+            'processing' => 'Diproses',
+            'shipping' => 'Dikirim',
+            'completed' => 'Selesai',
+            'cancelled' => 'Dibatalkan',
+            default => ucfirst($this->status),
+        };
     }
 
     /**

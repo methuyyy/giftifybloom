@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -12,9 +12,28 @@
     @endif
     <style>
         /* â”€â”€ Animated bg â”€â”€ */
-        @keyframes bgShift {
-            0%,100% { background-position: 0% 50%; }
+        @keyframes bgShiftX {
+            0%, 100% { background-position: 0% 50%; }
             50%      { background-position: 100% 50%; }
+        }
+        @keyframes bgShiftY {
+            0%, 100% { background-position: 50% 0%; }
+            50%      { background-position: 50% 100%; }
+        }
+        @keyframes bgLoop {
+            0%   { background-position: 0% 0%; }
+            25%  { background-position: 100% 0%; }
+            50%  { background-position: 100% 100%; }
+            75%  { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        @keyframes bgBreathe {
+            0%, 100% { background-position: 25% 25%; }
+            50%      { background-position: 75% 75%; }
+        }
+        @keyframes bgDiagonal {
+            0%, 100% { background-position: 0% 100%; }
+            50%      { background-position: 100% 0%; }
         }
         #preview-body {
             min-height: 100vh;
@@ -22,7 +41,6 @@
         }
         #preview-body.animated-theme {
             background-size: 300% 300% !important;
-            animation: bgShift 7s ease infinite;
         }
 
         /* â”€â”€ Float-up animations â”€â”€ */
@@ -193,17 +211,13 @@
     <script>
     (function () {
         var base = window.location.origin;
-        var FP   = base + '/images/pickflower/';
         var GP   = base + '/images/grocery/';
 
         var scene = document.getElementById('bouquet-scene');
         var CX = 240;   // horizontal centre of 480px canvas
 
-        var flowerMap = {
-            rose:'mawar.png', lily:'lily.png', tulip:'tulip.png',
-            matahari:'matahari.png', anyelir:'anyelir.png',
-            hydrangea:'hydrangea.png', orchid:'orchid.png', daisy:'daisy.png',
-        };
+        /* Peta key => URL gambar bunga aktif, dikelola admin toko. */
+        var flowerMap = @json($flowerImages);
 
         var flower   = sessionStorage.getItem('gb_flower');
         var flowers  = JSON.parse(sessionStorage.getItem('gb_flowers') || '[]');
@@ -253,22 +267,16 @@
          *   eucalyptus  : lebih lebar
          *   willow      : droopy, putar lebih besar
          */
-        var greenSizes = {
-            leafy:      { w: 130, h: 200 },
-            ferm:       { w: 100, h: 220 },
-            eucalyptus: { w: 160, h: 160 },
-            willow:     { w: 140, h: 190 },
+        // Each greenery asset already contains a complete foliage arrangement.
+        var greeneryMap = {
+            leafy: 'leafy.png',
+            ferm: 'ferm.png',
+            eucalyptus: 'eucalyptus.png',
+            willow: 'willow.png',
         };
-        var gs0 = greenSizes[gKeys[0]] || greenSizes.leafy;
-        var gs1 = greenSizes[gKeys[1] || gKeys[0]] || greenSizes.leafy;
+        var greeneryImage = greeneryMap[gKeys[0]] || greeneryMap.leafy;
+        place(GP + greeneryImage, { x: CX, y: 175, w: 360, h: 360, z: 2 });
 
-        // 2 tegak V-shape (back)
-        place(GP + gKeys[0] + '.png',              { x: 175, y: 148, w: gs0.w, h: gs0.h, r: -15, z: 2 });
-        place(GP + (gKeys[1]||gKeys[0]) + '.png',  { x: 305, y: 148, w: gs1.w, h: gs1.h, r:  15, z: 2 });
-
-        // Alas horizontal (z 1 â†’ deepest back)
-        place(GP + gKeys[0] + '.png', { x: 160, y: 258, w: gs0.w * 1.1, h: gs0.h * .6, r: -38, z: 1 });
-        place(GP + (gKeys[1]||gKeys[0]) + '.png', { x: 320, y: 258, w: gs1.w * 1.1, h: gs1.h * .6, r: 38, z: 1 });
 
         /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
          * 2. BUNGA â€” di DEPAN daun (z 10-18)
@@ -348,7 +356,7 @@
         arr.slice(0, n).forEach(function(key, i) {
             if (!flowerMap[key]) return;
             var p = layout[i];
-            place(FP + flowerMap[key], { x: p.x, y: p.y, w: p.w, h: p.w, r: p.r, z: p.z });
+            place(flowerMap[key], { x: p.x, y: p.y, w: p.w, h: p.w, r: p.r, z: p.z });
         });
 
         /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -357,10 +365,26 @@
         var body     = document.getElementById('preview-body');
         var themeBg  = sessionStorage.getItem('gb_theme_bg');
         var themeKey = sessionStorage.getItem('gb_theme') || '';
-        var animated = ['midnight-garden','spring-meadow','starlit-night','rose-mist','ocean-breeze','cherry-blossom'];
 
-        if (themeBg) body.style.background = themeBg;
-        if (animated.indexOf(themeKey) !== -1) body.classList.add('animated-theme');
+        /* Setiap tema punya pola gerak berbeda agar background terasa bervariasi */
+        var themeAnim = {
+            'soft-blush':      'bgShiftX 9s ease-in-out infinite',
+            'midnight-garden': 'bgLoop 18s ease-in-out infinite',
+            'golden-hour':     'bgDiagonal 10s ease-in-out infinite',
+            'lavender-dream':  'bgBreathe 12s ease-in-out infinite',
+            'spring-meadow':   'bgShiftY 13s ease-in-out infinite',
+            'starlit-night':   'bgLoop 20s ease-in-out infinite',
+            'rose-mist':       'bgBreathe 11s ease-in-out infinite',
+            'ocean-breeze':    'bgShiftX 12s ease-in-out infinite',
+            'sunset-glow':     'bgDiagonal 9s ease-in-out infinite',
+            'cherry-blossom':  'bgShiftX 10s ease-in-out infinite',
+        };
+
+        if (themeBg) {
+            body.style.background = themeBg;
+            body.classList.add('animated-theme');
+            body.style.animation = themeAnim[themeKey] || 'bgLoop 16s ease-in-out infinite';
+        }
 
         /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
          * 4. CARD STYLE
@@ -412,7 +436,7 @@
                 body: JSON.stringify({
                     flower:     flower,
                     flowers:    arr,
-                    flower_img: flowerMap[flower] || 'mawar.png',
+                    flower_img: flowerMap[flower] || '',
                     greenery:   greenery,
                     card_style: sessionStorage.getItem('gb_card_style') || '',
                     theme:      themeKey,

@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -288,6 +288,22 @@
                                         <button type="submit"
                                                 class="text-xs text-red-400 hover:text-red-600 hover:underline transition-colors">
                                             {{ __('Hapus foto profil') }}
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
+
+                            {{-- Peringatan verifikasi email --}}
+                            @if (! $user->hasVerifiedEmail())
+                                <div class="mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                                    <p class="text-xs font-bold text-amber-800">{{ __('Email belum diverifikasi') }}</p>
+                                    <p class="mt-1 text-[11px] text-amber-700 leading-relaxed">
+                                        {{ __('Verifikasi email Anda untuk mengamankan akun. Cek inbox, atau kirim ulang link verifikasi di bawah.') }}
+                                    </p>
+                                    <form method="POST" action="{{ route('verification.send') }}" class="mt-3">
+                                        @csrf
+                                        <button type="submit" class="px-4 py-2 text-[11px] font-bold rounded-full bg-[#8b5cf6] text-white hover:bg-[#7c3aed] transition">
+                                            {{ __('Kirim ulang link verifikasi') }}
                                         </button>
                                     </form>
                                 </div>
@@ -729,6 +745,11 @@
                                                     </p>
                                                 </div>
                                                 <div class="flex items-center gap-2">
+                                                    <a href="{{ route('orders.show', $order->kode_order) }}"
+                                                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                                                              ring-1 ring-[#ddd6fe] text-[#7c3aed] text-xs font-bold hover:bg-[#f5f3ff] transition-colors">
+                                                        {{ __('Lacak') }}
+                                                    </a>
                                                     {{-- Jika pending & punya snap token, tampilkan tombol bayar --}}
                                                     @if ($order->status === 'pending' && $order->payment?->snap_token)
                                                         <button type="button"

@@ -138,7 +138,7 @@
                         <a href="{{ route('product.detail', $product->id) }}"
                            class="group flex flex-col items-center text-center cursor-pointer transition-transform duration-300 ease-out hover:scale-105">
                             <div class="relative w-full max-w-[224px] sm:max-w-[256px] aspect-square mx-auto flex items-center justify-center">
-                                <div class="absolute inset-0 rounded-full" style="background: radial-gradient(ellipse at center, rgba(245,243,250,0.6) 0%, rgba(250,248,252,0.2) 60%, transparent 80%);"></div>
+                                <div class="absolute inset-0 rounded-full" style="background: radial-gradient(ellipse at center, rgba(139,92,246,0.35) 0%, rgba(196,181,253,0.22) 50%, transparent 75%);"></div>
                                 @if ($thumb)
                                     <img src="{{ Storage::url($thumb->url) }}"
                                          alt="{{ $product->nama }}"
@@ -227,62 +227,29 @@
                     </p>
                 </div>
 
-                {{-- Baris 1: 4 bunga --}}
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 lg:gap-7 mb-5 sm:mb-6 lg:mb-7">
-                    @foreach ([
-                        ['img' => 'mawar.png',     'dir' => 'landing',    'name' => __('Mawar'),     'desc' => __('Simbol cinta yang abadi dan penuh makna')],
-                        ['img' => 'lily.png',      'dir' => 'landing',    'name' => __('Lily'),      'desc' => __('Elegan & penuh keanggunan di setiap momen')],
-                        ['img' => 'tulip.png',     'dir' => 'landing',    'name' => __('Tulip'),     'desc' => __('Warna-warni ceria untuk momen bahagia')],
-                        ['img' => 'matahari.png',  'dir' => 'landing',    'name' => __('Matahari'),  'desc' => __('Cerah, hangat, dan penuh semangat')],
-                    ] as $f)
+                {{-- Daftar bunga digital dari katalog yang dikelola admin --}}
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
+                    @forelse ($digitalFlowers as $flower)
                         <a href="{{ route('pick.flowers') }}"
                            class="group flex flex-col items-center text-center bg-white rounded-2xl
                                   border-2 border-[#e7e59d] hover:border-[#c4b5fd] hover:shadow-lg
                                   px-4 py-6 sm:px-5 sm:py-7 transition-all duration-300 hover:scale-[1.03]">
                             <div class="w-full flex-1 flex items-center justify-center mb-4"
                                  style="min-height: 120px;">
-                                <img src="{{ asset('images/' . $f['dir'] . '/' . $f['img']) }}"
-                                     alt="{{ $f['name'] }}"
+                                <img src="{{ $flower->imageUrl() }}"
+                                     alt="{{ $flower->label }}"
                                      class="w-[65%] h-auto max-h-[130px] object-contain drop-shadow-sm
                                             group-hover:scale-105 transition-transform duration-300"/>
                             </div>
-                            <h3 class="text-sm sm:text-base font-extrabold text-[#8b5cf6] leading-tight mb-1.5">
-                                {{ $f['name'] }}
+                            <h3 class="text-sm sm:text-base font-extrabold text-[#8b5cf6] leading-tight">
+                                {{ __($flower->label) }}
                             </h3>
-                            <p class="text-[11px] sm:text-xs text-gray-500 leading-relaxed">
-                                {{ $f['desc'] }}
-                            </p>
                         </a>
-                    @endforeach
-                </div>
-
-                {{-- Baris 2: 4 bunga --}}
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
-                    @foreach ([
-                        ['img' => 'anyelir.png',   'dir' => 'pickflower', 'name' => __('Anyelir'),      'desc' => __('Kekaguman dan kasih sayang yang tulus')],
-                        ['img' => 'hydrangea.png', 'dir' => 'pickflower', 'name' => __('Hydrangea'),    'desc' => __('Pastel manis dengan sentuhan mewah')],
-                        ['img' => 'daisy.png',     'dir' => 'pickflower', 'name' => __("Baby's Breath"), 'desc' => __('Kesederhanaan yang memikat hati')],
-                        ['img' => 'daisy.png',     'dir' => 'pickflower', 'name' => __('Daisy'),        'desc' => __('Keceriaan yang murni dan menyenangkan')],
-                    ] as $f)
-                        <a href="{{ route('pick.flowers') }}"
-                           class="group flex flex-col items-center text-center bg-white rounded-2xl
-                                  border-2 border-[#e7e59d] hover:border-[#c4b5fd] hover:shadow-lg
-                                  px-4 py-6 sm:px-5 sm:py-7 transition-all duration-300 hover:scale-[1.03]">
-                            <div class="w-full flex-1 flex items-center justify-center mb-4"
-                                 style="min-height: 120px;">
-                                <img src="{{ asset('images/' . $f['dir'] . '/' . $f['img']) }}"
-                                     alt="{{ $f['name'] }}"
-                                     class="w-[65%] h-auto max-h-[130px] object-contain drop-shadow-sm
-                                            group-hover:scale-105 transition-transform duration-300"/>
-                            </div>
-                            <h3 class="text-sm sm:text-base font-extrabold text-[#8b5cf6] leading-tight mb-1.5">
-                                {{ $f['name'] }}
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-gray-500 leading-relaxed">
-                                {{ $f['desc'] }}
-                            </p>
-                        </a>
-                    @endforeach
+                    @empty
+                        <p class="col-span-2 sm:col-span-3 lg:col-span-4 text-center text-gray-400 text-sm py-8">
+                            {{ __('Belum ada bunga digital yang tersedia.') }}
+                        </p>
+                    @endforelse
                 </div>
 
                 {{-- CTA --}}

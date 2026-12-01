@@ -7,6 +7,7 @@ use App\Models\DigitalBouquet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class DigitalBouquetController extends Controller
@@ -31,9 +32,9 @@ class DigitalBouquetController extends Controller
     public function save(Request $request)
     {
         $request->validate([
-            'flower' => 'required|string|max:50',
+            'flower' => ['required', 'string', 'max:50', Rule::exists('bouquet_flowers', 'key')],
             'flowers' => 'nullable|array|max:8',
-            'flowers.*' => 'string|in:rose,lily,tulip,matahari,anyelir,hydrangea,orchid,daisy',
+            'flowers.*' => ['string', Rule::exists('bouquet_flowers', 'key')],
             'flower_img' => 'nullable|string|max:255',
             'greenery' => 'nullable|string|max:50',
             'card_style' => 'nullable|string|max:50',

@@ -2,20 +2,27 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ScopesToStore;
 use App\Http\Controllers\Controller;
 use App\Mail\OrderPaid;
 use App\Mail\OrderShipped;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Notifications\OrderStatusChanged;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
+    use ScopesToStore;
+
     public function index(Request $request)
     {
-        $query = Order::with(['user', 'items', 'payment'])
+        $storeId = $this->currentStoreId();
+
+        $query = Order::forStore($storeId)
+            ->with(['user', 'items', 'payment'])
             ->latest();
 
         if ($request->filled('status') && $request->status !== 'semua') {
@@ -42,12 +49,12 @@ class OrderController extends Controller
         $orders = $query->paginate(15)->withQueryString();
 
         $counts = [
-            'semua' => Order::count(),
-            'pending' => Order::where('status', 'pending')->count(),
-            'processing' => Order::where('status', 'processing')->count(),
-            'shipping' => Order::where('status', 'shipping')->count(),
-            'completed' => Order::where('status', 'completed')->count(),
-            'cancelled' => Order::where('status', 'cancelled')->count(),
+            'semua' => Order::forStore($storeId)->count(),
+            'pending' => Order::forStore($storeId)->where('status', 'pending')->count(),
+            'processing' => Order::forStore($storeId)->where('status', 'processing')->count(),
+            'shipping' => Order::forStore($storeId)->where('status', 'shipping')->count(),
+            'completed' => Order::forStore($storeId)->where('status', 'completed')->count(),
+            'cancelled' => Order::forStore($storeId)->where('status', 'cancelled')->count(),
         ];
 
         return view('admin.orders.index', compact('orders', 'counts'));
@@ -55,6 +62,8 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
+        $this->ensureOrderOwnedByStore($order);
+
         $order->load(['user', 'items.product', 'payment', 'address']);
 
         return view('admin.orders.show', compact('order'));
@@ -62,6 +71,8 @@ class OrderController extends Controller
 
     public function updateStatus(Request $request, Order $order)
     {
+        $this->ensureOrderOwnedByStore($order);
+
         $request->validate([
             'status' => 'required|in:pending,processing,shipping,completed,cancelled',
             'kurir' => 'nullable|string|max:50',
@@ -79,6 +90,11 @@ class OrderController extends Controller
         }
 
         $order->update($data);
+
+        // Notifikasi in-app ke pelanggan saat status berubah
+        if ($previousStatus !== $request->status) {
+            $this->notifyCustomer($order, $request->status);
+        }
 
         // Kirim email notifikasi pengiriman saat status berubah ke 'shipping'
         if ($previousStatus !== 'shipping' && $request->status === 'shipping') {
@@ -102,6 +118,8 @@ class OrderController extends Controller
      */
     public function confirmPayment(Request $request, Payment $payment)
     {
+        $this->ensurePaymentOwnedByStore($payment);
+
         $wasPaid = $payment->status === 'sukses';
 
         $payment->update([
@@ -117,6 +135,10 @@ class OrderController extends Controller
 
         if (! $wasPaid) {
             $payment->order?->reduceProductStock();
+
+            if ($payment->order) {
+                $this->notifyCustomer($payment->order, 'processing');
+            }
         }
 
         // Kirim email konfirmasi pembayaran
@@ -138,9 +160,29 @@ class OrderController extends Controller
      */
     public function rejectPayment(Payment $payment)
     {
+        $this->ensurePaymentOwnedByStore($payment);
+
         $payment->update(['status' => 'gagal']);
+
+        if ($order = $payment->order) {
+            $this->notifyCustomer(
+                $order,
+                $order->status,
+                'Pembayaran pesanan '.$order->kode_order.' ditolak. Silakan unggah ulang bukti pembayaran.'
+            );
+        }
 
         return redirect()->back()
             ->with('success', 'Pembayaran '.$payment->kode_payment.' ditolak.');
+    }
+
+    /** Kirim notifikasi in-app (database) ke pemilik pesanan. */
+    private function notifyCustomer(Order $order, string $status, ?string $message = null): void
+    {
+        try {
+            $order->user?->notify(new OrderStatusChanged($order, $status, $message));
+        } catch (\Throwable $e) {
+            Log::warning('Notifikasi in-app gagal dikirim: '.$e->getMessage());
+        }
     }
 }

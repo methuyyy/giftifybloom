@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -16,15 +16,32 @@
         .theme-card.selected { border-color: #8b5cf6 !important; box-shadow: 0 0 0 3px rgba(139,92,246,.25); }
         .theme-card.selected .check-badge { display: flex !important; }
 
-        /* Animated gradient */
-        @keyframes gradientShift {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* Animated gradient — varied motion per theme */
+        @keyframes bgShiftX {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        @keyframes bgShiftY {
+            0%, 100% { background-position: 50% 0%; }
+            50%      { background-position: 50% 100%; }
+        }
+        @keyframes bgLoop {
+            0%   { background-position: 0% 0%; }
+            25%  { background-position: 100% 0%; }
+            50%  { background-position: 100% 100%; }
+            75%  { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        @keyframes bgBreathe {
+            0%, 100% { background-position: 25% 25%; }
+            50%      { background-position: 75% 75%; }
+        }
+        @keyframes bgDiagonal {
+            0%, 100% { background-position: 0% 100%; }
+            50%      { background-position: 100% 0%; }
         }
         .animated-bg {
             background-size: 200% 200%;
-            animation: gradientShift 4s ease infinite;
         }
     </style>
 </head>
@@ -50,74 +67,64 @@
             @php
                 $themes = [
                     [
-                        'key'      => 'soft-blush',
-                        'label'    => __('Soft Blush'),
-                        'bg'       => 'linear-gradient(135deg, #fce4ec, #f8bbd0, #fce4ec)',
-                        'animated' => false,
-                        'body_bg'  => '#fce4ec',
+                        'key'   => 'soft-blush',
+                        'label' => __('Soft Blush'),
+                        'bg'    => 'linear-gradient(135deg, #fce4ec, #f8bbd0, #fce4ec)',
+                        'anim'  => 'bgShiftX 9s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'midnight-garden',
-                        'label'    => __('Midnight Garden'),
-                        'bg'       => 'linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)',
-                        'animated' => true,
-                        'body_bg'  => '#1a1a2e',
+                        'key'   => 'midnight-garden',
+                        'label' => __('Midnight Garden'),
+                        'bg'    => 'linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)',
+                        'anim'  => 'bgLoop 18s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'golden-hour',
-                        'label'    => __('Golden Hour'),
-                        'bg'       => 'linear-gradient(135deg, #fff8e1, #ffe082, #ffcc02)',
-                        'animated' => false,
-                        'body_bg'  => '#fff8e1',
+                        'key'   => 'golden-hour',
+                        'label' => __('Golden Hour'),
+                        'bg'    => 'linear-gradient(135deg, #fff8e1, #ffe082, #ffcc02)',
+                        'anim'  => 'bgDiagonal 10s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'lavender-dream',
-                        'label'    => __('Lavender Dream'),
-                        'bg'       => 'linear-gradient(135deg, #ede7f6, #d1c4e9, #b39ddb)',
-                        'animated' => false,
-                        'body_bg'  => '#ede7f6',
+                        'key'   => 'lavender-dream',
+                        'label' => __('Lavender Dream'),
+                        'bg'    => 'linear-gradient(135deg, #ede7f6, #d1c4e9, #b39ddb)',
+                        'anim'  => 'bgBreathe 12s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'spring-meadow',
-                        'label'    => __('Spring Meadow'),
-                        'bg'       => 'linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7)',
-                        'animated' => true,
-                        'body_bg'  => '#e8f5e9',
+                        'key'   => 'spring-meadow',
+                        'label' => __('Spring Meadow'),
+                        'bg'    => 'linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7)',
+                        'anim'  => 'bgShiftY 13s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'starlit-night',
-                        'label'    => __('Starlit Night'),
-                        'bg'       => 'linear-gradient(135deg, #0d1b2a, #1b2838, #2d3a4a)',
-                        'animated' => true,
-                        'body_bg'  => '#0d1b2a',
+                        'key'   => 'starlit-night',
+                        'label' => __('Starlit Night'),
+                        'bg'    => 'linear-gradient(135deg, #0d1b2a, #1b2838, #2d3a4a)',
+                        'anim'  => 'bgLoop 20s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'rose-mist',
-                        'label'    => __('Rose Mist'),
-                        'bg'       => 'linear-gradient(135deg, #fce4ec, #f48fb1, #e91e8c)',
-                        'animated' => true,
-                        'body_bg'  => '#fce4ec',
+                        'key'   => 'rose-mist',
+                        'label' => __('Rose Mist'),
+                        'bg'    => 'linear-gradient(135deg, #fce4ec, #f48fb1, #e91e8c)',
+                        'anim'  => 'bgBreathe 11s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'ocean-breeze',
-                        'label'    => __('Ocean Breeze'),
-                        'bg'       => 'linear-gradient(135deg, #e0f7fa, #80deea, #26c6da)',
-                        'animated' => true,
-                        'body_bg'  => '#e0f7fa',
+                        'key'   => 'ocean-breeze',
+                        'label' => __('Ocean Breeze'),
+                        'bg'    => 'linear-gradient(135deg, #e0f7fa, #80deea, #26c6da)',
+                        'anim'  => 'bgShiftX 12s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'sunset-glow',
-                        'label'    => __('Sunset Glow'),
-                        'bg'       => 'linear-gradient(135deg, #fff3e0, #ffcc80, #ff8a65)',
-                        'animated' => false,
-                        'body_bg'  => '#fff3e0',
+                        'key'   => 'sunset-glow',
+                        'label' => __('Sunset Glow'),
+                        'bg'    => 'linear-gradient(135deg, #fff3e0, #ffcc80, #ff8a65)',
+                        'anim'  => 'bgDiagonal 9s ease-in-out infinite',
                     ],
                     [
-                        'key'      => 'cherry-blossom',
-                        'label'    => __('Cherry Blossom'),
-                        'bg'       => 'linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1)',
-                        'animated' => true,
-                        'body_bg'  => '#fce4ec',
+                        'key'   => 'cherry-blossom',
+                        'label' => __('Cherry Blossom'),
+                        'bg'    => 'linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1)',
+                        'anim'  => 'bgShiftX 10s ease-in-out infinite',
                     ],
                 ];
             @endphp
@@ -131,7 +138,6 @@
                                    hover:border-[#8b5cf6] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/40"
                             data-theme="{{ $theme['key'] }}"
                             data-bg="{{ $theme['bg'] }}"
-                            data-body="{{ $theme['body_bg'] }}"
                             data-label="{{ $theme['label'] }}"
                             aria-label="{{ __('Pilih tema') }} {{ $theme['label'] }}">
 
@@ -143,16 +149,13 @@
                             </svg>
                         </div>
 
-                        {{-- Swatch --}}
-                        <div class="theme-swatch {{ $theme['animated'] ? 'animated-bg' : '' }} overflow-hidden"
-                             style="background: {{ $theme['bg'] }};"></div>
+                        {{-- Swatch (animated) --}}
+                        <div class="theme-swatch animated-bg overflow-hidden"
+                             style="background: {{ $theme['bg'] }}; animation: {{ $theme['anim'] }};"></div>
 
                         {{-- Label --}}
                         <div class="pt-2 pb-0.5 text-center">
                             <p class="text-xs font-bold text-[#6d2857] leading-tight">{{ $theme['label'] }}</p>
-                            @if ($theme['animated'])
-                                <p class="text-[9px] text-[#8b5cf6] font-medium mt-0.5">{{ __('Animated ✨') }}</p>
-                            @endif
                         </div>
                     </button>
                 @endforeach
@@ -198,7 +201,6 @@
 
                 sessionStorage.setItem('gb_theme',       selected);
                 sessionStorage.setItem('gb_theme_bg',    card.dataset.bg);
-                sessionStorage.setItem('gb_theme_body',  card.dataset.body);
                 sessionStorage.setItem('gb_theme_label', card.dataset.label);
             });
         });

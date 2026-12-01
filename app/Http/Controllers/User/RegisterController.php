@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class RegisterController extends Controller
@@ -48,6 +49,13 @@ class RegisterController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+
+        // Kirim email verifikasi. Gagal kirim tidak boleh menghalangi registrasi.
+        try {
+            $user->sendEmailVerificationNotification();
+        } catch (\Throwable $mailErr) {
+            Log::warning('Email verifikasi gagal dikirim: '.$mailErr->getMessage());
+        }
 
         return redirect('/')->with('success', 'Registration successful! Welcome to Giftify Bloom.');
     }

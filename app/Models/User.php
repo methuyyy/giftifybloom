@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
@@ -32,6 +34,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'email_verified_at' => 'datetime',
             'is_verified' => 'boolean',
             'is_blocked' => 'boolean',
             'password' => 'hashed',
@@ -56,6 +59,22 @@ class User extends Authenticatable
     public function wishlists(): HasMany
     {
         return $this->hasMany(Wishlist::class);
+    }
+
+    /**
+     * Toko yang dimiliki admin (1 admin = 1 toko).
+     */
+    public function store(): HasOne
+    {
+        return $this->hasOne(Store::class, 'user_id');
+    }
+
+    /**
+     * ID toko milik user, null bila belum punya toko (mis. super admin).
+     */
+    public function storeId(): ?int
+    {
+        return $this->store?->id;
     }
 
     public function isSuperAdmin(): bool

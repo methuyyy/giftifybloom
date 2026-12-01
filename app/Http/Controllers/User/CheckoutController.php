@@ -9,8 +9,10 @@ use App\Models\CustomerAddress;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Payment;
+use App\Models\Promotion;
 use App\Models\UserAddress;
 use App\Services\CartService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -40,7 +42,9 @@ class CheckoutController extends Controller
 
         $subtotal = $this->cart->subtotal();
         $ongkir = 15000;
-        $total = $subtotal;
+        $promotion = $this->activeVoucher();
+        $diskon = $this->voucherDiscount((int) $subtotal, $promotion);
+        $total = max(0, $subtotal - $diskon);
         $catatan = $this->cart->catatan();
 
         // Ambil alamat tersimpan user dari halaman Akun
@@ -50,8 +54,57 @@ class CheckoutController extends Controller
             ->get();
 
         return view('user.checkout', compact(
-            'items', 'subtotal', 'ongkir', 'total', 'catatan', 'addresses'
+            'items', 'subtotal', 'ongkir', 'total', 'catatan', 'addresses', 'promotion', 'diskon'
         ));
+    }
+
+    // ── Voucher / kupon ───────────────────────────────────────────────
+    public function applyVoucher(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'kode_voucher' => ['required', 'string', 'max:50'],
+        ]);
+
+        $promotion = Promotion::active()
+            ->where('kode_voucher', $validated['kode_voucher'])
+            ->first();
+
+        if ($promotion === null) {
+            return back()->with('error', 'Kode voucher tidak valid atau sudah kedaluwarsa.');
+        }
+
+        session(['checkout_voucher' => $promotion->kode_voucher]);
+
+        return back()->with('success', 'Voucher "'.$promotion->kode_voucher.'" berhasil dipakai.');
+    }
+
+    public function removeVoucher(): RedirectResponse
+    {
+        session()->forget('checkout_voucher');
+
+        return back()->with('success', 'Voucher dihapus.');
+    }
+
+    /** Voucher aktif dari session, divalidasi ulang agar tidak basi. */
+    private function activeVoucher(): ?Promotion
+    {
+        $kode = session('checkout_voucher');
+
+        if (! $kode) {
+            return null;
+        }
+
+        return Promotion::active()->where('kode_voucher', $kode)->first();
+    }
+
+    /** Nominal diskon (persen dari subtotal). */
+    private function voucherDiscount(int $subtotal, ?Promotion $promotion): int
+    {
+        if ($promotion === null) {
+            return 0;
+        }
+
+        return (int) floor($subtotal * $promotion->diskon / 100);
     }
 
     // ── Submit order & dapatkan Snap Token ───────────────────────────
@@ -72,13 +125,16 @@ class CheckoutController extends Controller
 
         $items = $this->cart->items();
         $subtotal = $this->cart->subtotal();
+        $promotion = $this->activeVoucher();
+        $diskon = $this->voucherDiscount((int) $subtotal, $promotion);
         $ongkir = match ($request->shipping) {
             'delivery' => 15000,
             'kurir' => max(0, (int) $request->input('ongkir', 0)),
             default => 0,
         };
-        $orderTotal = (int) $subtotal + $ongkir;
-        $paymentTotal = $request->shipping === 'kurir' ? (int) $subtotal + $ongkir : (int) $subtotal;
+        $orderTotal = max(0, (int) $subtotal + $ongkir - $diskon);
+        $paymentBase = $request->shipping === 'kurir' ? (int) $subtotal + $ongkir : (int) $subtotal;
+        $paymentTotal = max(0, $paymentBase - $diskon);
         $paymentMethod = $request->payment_method ?? 'qris';
 
         if ($items->isEmpty()) {
@@ -113,7 +169,7 @@ class CheckoutController extends Controller
                 'address_id' => $address->id,
                 'subtotal' => (int) $subtotal,
                 'ongkir' => (int) $ongkir,
-                'diskon' => 0,
+                'diskon' => (int) $diskon,
                 'total' => (int) $orderTotal,
                 'status' => 'pending',
                 'status_pembayaran' => 'pending',
@@ -165,7 +221,7 @@ class CheckoutController extends Controller
             ];
 
             $snapToken = null;
-            if ($paymentMethod !== 'cod' && ! empty(config('midtrans.server_key'))) {
+            if ($paymentMethod !== 'cod' && $paymentTotal > 0 && ! empty(config('midtrans.server_key'))) {
                 try {
                     $snapToken = Snap::getSnapToken($params);
                 } catch (\Throwable $snapErr) {
@@ -188,6 +244,7 @@ class CheckoutController extends Controller
             ]);
 
             $this->cart->clear();
+            session()->forget('checkout_voucher');
             DB::commit();
 
             // Kirim email konfirmasi order ke user (jika punya email)

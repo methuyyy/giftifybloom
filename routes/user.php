@@ -6,12 +6,18 @@ use App\Http\Controllers\User\CartController;
 use App\Http\Controllers\User\CheckoutController;
 use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\DigitalBouquetController;
+use App\Http\Controllers\User\EmailVerificationController;
 use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\User\LoginController;
+use App\Http\Controllers\User\NotificationController;
+use App\Http\Controllers\User\OrderController;
+use App\Http\Controllers\User\PasswordResetController;
 use App\Http\Controllers\User\ProductController;
 use App\Http\Controllers\User\RegisterController;
 use App\Http\Controllers\User\ShopController;
+use App\Http\Controllers\User\StoreController;
 use App\Http\Controllers\User\WishlistController;
+use App\Models\BouquetFlower;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
@@ -35,11 +41,35 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [RegisterController::class, 'register'])->name('register.post');
 
-// ── Public pages ──────────────────────────────────────
+// ── Lupa / reset password ────────────────────────────
+Route::get('/forgot-password', [PasswordResetController::class, 'showLinkRequestForm'])->name('password.request');
+Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLinkEmail'])->name('password.email');
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
+
+// ── Verifikasi email ─────────────────────────────────
+Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware('signed')->name('verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
+        ->middleware('throttle:6,1')->name('verification.send');
+});
+
+// ── Public pages (pengunjung hanya bisa melihat tampilan) ─
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/shop', [ShopController::class, 'index'])->name('shop');
 Route::get('/about', fn () => view('user.about'))->name('about');
-Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+
+// Halaman publik profil toko (marketplace multi-toko)
+Route::get('/toko/{username}', [StoreController::class, 'show'])->name('store.show');
+
+// Halaman shop & form kontak hanya untuk pengguna yang sudah login
+Route::middleware('auth')->group(function () {
+    Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+    Route::get('/shop/digital', [ShopController::class, 'digitalFlowers'])->name('shop.digital');
+    Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+});
+
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 
 // ── Checkout (harus login, dilarang untuk admin) ──────────
@@ -48,6 +78,8 @@ Route::middleware(['auth', 'block.admin'])->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/payment/finish', [CheckoutController::class, 'finish'])->name('payment.finish');
     Route::post('/payment/sync', [CheckoutController::class, 'syncStatus'])->name('payment.sync');
+    Route::post('/checkout/voucher', [CheckoutController::class, 'applyVoucher'])->name('checkout.voucher.apply');
+    Route::delete('/checkout/voucher', [CheckoutController::class, 'removeVoucher'])->name('checkout.voucher.remove');
 });
 
 // ── Raja Ongkir shipping (bisa diakses publik, data tidak sensitif) ─────────
@@ -60,12 +92,21 @@ Route::prefix('shipping')->name('shipping.')->group(function () {
 Route::post('/payment/notification', [CheckoutController::class, 'notification'])
     ->name('payment.notification')
     ->withoutMiddleware([VerifyCsrfToken::class]);
-Route::get('/pick-flowers', fn () => view('user.pick-flowers'))->name('pick.flowers');
-Route::get('/pick-grocery', fn () => view('user.pick-grocery'))->name('pick.grocery');
-Route::get('/pick-card', fn () => view('user.pick-card'))->name('pick.card');
-Route::get('/pick-message', fn () => view('user.pick-message'))->name('pick.message');
-Route::get('/pick-theme', fn () => view('user.pick-theme'))->name('pick.theme');
-Route::get('/bouquet/preview', fn () => view('user.bouquet-preview'))->name('bouquet.preview');
+// ── Buket digital: hanya untuk pengguna yang sudah login ─
+Route::middleware('auth')->group(function () {
+    Route::get('/pick-flowers', fn () => view('user.pick-flowers', [
+        'flowers' => BouquetFlower::query()->active()->ordered()->get(),
+    ]))->name('pick.flowers');
+    Route::get('/pick-grocery', fn () => view('user.pick-grocery'))->name('pick.grocery');
+    Route::get('/pick-card', fn () => view('user.pick-card'))->name('pick.card');
+    Route::get('/pick-message', fn () => view('user.pick-message'))->name('pick.message');
+    Route::get('/pick-theme', fn () => view('user.pick-theme'))->name('pick.theme');
+    Route::get('/bouquet/preview', fn () => view('user.bouquet-preview', [
+        'flowerImages' => BouquetFlower::imageUrlMap(),
+    ]))->name('bouquet.preview');
+});
+
+// Halaman reveal buket tetap publik (dibuka penerima lewat link)
 Route::get('/bouquet/{slug}', [DigitalBouquetController::class, 'show'])->name('bouquet.show');
 
 // ── Auth required ─────────────────────────────────────
@@ -84,6 +125,14 @@ Route::middleware('auth')->group(function () {
 
     // Upload bukti bayar
     Route::post('/orders/{kodeOrder}/bukti-bayar', [AccountController::class, 'uploadBuktiBayar'])->name('account.bukti-bayar');
+
+    // Detail / pelacakan pesanan
+    Route::get('/orders/{kodeOrder}', [OrderController::class, 'show'])->name('orders.show');
+
+    // Notifikasi in-app
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 
     // Alamat pengiriman
     Route::post('/account/addresses', [AccountController::class, 'storeAddress'])->name('account.address.store');
@@ -105,5 +154,5 @@ Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear')
 Route::post('/cart/catatan', [CartController::class, 'saveCatatan'])->name('cart.catatan');
 
 // ── Product detail ────────────────────────────────────
-Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.detail');
+Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.detail')->middleware('auth');
 Route::post('/product/{id}/review', [ProductController::class, 'storeReview'])->name('product.review')->middleware('auth');

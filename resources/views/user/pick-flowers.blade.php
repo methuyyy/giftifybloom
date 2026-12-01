@@ -34,24 +34,15 @@
 
             <div id="flower-grid"
                  class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 mb-4 sm:mb-5 lg:mb-6 max-w-6xl mx-auto">
-                @foreach ([
-                    ['key' => 'rose',     'label' => __('Rose'),     'img' => 'mawar.png'],
-                    ['key' => 'lily',     'label' => __('Lily'),     'img' => 'lily.png'],
-                    ['key' => 'tulip',    'label' => __('Tulip'),    'img' => 'tulip.png'],
-                    ['key' => 'matahari', 'label' => __('Matahari'), 'img' => 'matahari.png'],
-                    ['key' => 'anyelir',  'label' => __('Anyelir'),  'img' => 'anyelir.png'],
-                    ['key' => 'hydrangea','label' => __('Hydrangea'),'img' => 'hydrangea.png'],
-                    ['key' => 'orchid',   'label' => __('Orchid'),   'img' => 'orchid.png'],
-                    ['key' => 'daisy',    'label' => __('Daisy'),    'img' => 'daisy.png'],
-                ] as $f)
+                @foreach ($flowers as $f)
                     <div
                         class="flower-card group relative w-full aspect-[4/3] sm:aspect-[5/4] rounded-2xl border-2 border-[#f5f0c0] bg-white cursor-pointer
                                flex flex-col items-center justify-center p-4 sm:p-5
                                hover:shadow-[0_8px_24px_rgba(91,33,182,0.18)] transition-all duration-300"
-                        data-flower="{{ $f['key'] }}"
+                        data-flower="{{ $f->key }}"
                         role="button"
                         tabindex="0"
-                        aria-label="{{ __('Pilih bunga') }} {{ $f['label'] }}"
+                        aria-label="{{ __('Pilih bunga') }} {{ $f->label }}"
                     >
                         <div
                             class="check-badge absolute top-2 right-2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#8b5cf6]
@@ -64,14 +55,14 @@
 
                         <div class="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 mb-3 sm:mb-4 flex items-center justify-center">
                             <img
-                                src="{{ asset('images/pickflower/' . $f['img']) }}"
-                                alt="{{ $f['label'] }}"
+                                src="{{ $f->imageUrl() }}"
+                                alt="{{ $f->label }}"
                                 class="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
                             />
                         </div>
 
                         <h3 class="text-base sm:text-lg font-bold text-[#6d2857]">
-                            {{ $f['label'] }}
+                            {{ __($f->label) }}
                         </h3>
                     </div>
                 @endforeach
@@ -99,6 +90,9 @@
                     {{ __('Next →') }}
                 </button>
             </div>
+
+        </div>
+    </section>
 
     <x-footer />
 
