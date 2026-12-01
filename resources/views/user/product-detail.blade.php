@@ -63,7 +63,7 @@
 
         {{-- Galeri --}}
         <div class="flex w-full flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
-            <div class="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#f5f5f5]">
+            <div class="relative aspect-square w-full overflow-hidden rounded-2xl">
                 @if ($mainImage)
                     <img id="main-img" src="{{ Storage::url($mainImage->url) }}" alt="{{ $product->nama }}"
                          class="h-full w-full object-cover"/>
@@ -317,7 +317,7 @@
                 @foreach ($related as $p)
                     @php $thumb = $p->images->firstWhere('urutan', 0) ?? $p->images->first(); @endphp
                     <a href="{{ route('product.detail', $p->id) }}" class="group flex flex-col">
-                        <div class="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#f5f5f5]">
+                        <div class="relative aspect-square w-full overflow-hidden rounded-2xl">
                             @if ($thumb)
                                 <img src="{{ Storage::url($thumb->url) }}" alt="{{ $p->nama }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"/>
                             @else

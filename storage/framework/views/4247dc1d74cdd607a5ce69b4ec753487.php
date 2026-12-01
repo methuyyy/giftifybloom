@@ -292,7 +292,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
                     <?php $__empty_1 = true; $__currentLoopData = $digitalFlowers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $flower): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
                         <a href="<?php echo e(route('pick.flowers')); ?>"
-                           class="group flex flex-col items-center text-center bg-white rounded-2xl
+                           class="group flex flex-col items-center text-center rounded-2xl
                                   border-2 border-[#e7e59d] hover:border-[#c4b5fd] hover:shadow-lg
                                   px-4 py-6 sm:px-5 sm:py-7 transition-all duration-300 hover:scale-[1.03]">
                             <div class="w-full flex-1 flex items-center justify-center mb-4"

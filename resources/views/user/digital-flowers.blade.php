@@ -46,7 +46,7 @@
         <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7 lg:gap-8">
             @forelse ($flowers as $flower)
                 <a href="{{ route('pick.flowers') }}"
-                   class="group flex flex-col items-center text-center bg-white rounded-2xl
+                   class="group flex flex-col items-center text-center rounded-2xl
                           border-2 border-[#e7e59d] hover:border-[#c4b5fd] hover:shadow-lg
                           px-4 py-6 sm:px-5 sm:py-7 transition-all duration-300 hover:scale-[1.03]">
                     <div class="w-full flex-1 flex items-center justify-center mb-4" style="min-height: 120px;">

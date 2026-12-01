@@ -146,7 +146,7 @@
             </a>
         <?php endif; ?>
 
-        <span class="section-label">Operasional Toko</span>
+        <span class="section-label">Kategori Produk</span>
 
         <a href="<?php echo e(route($isSuperAdmin ? 'super_admin.products.index' : 'admin.products.index')); ?>"
            class="nav-link <?php echo e($is($prefix.'.products.*') ? 'active' : ''); ?>">
@@ -161,16 +161,20 @@
         </a>
 
         <?php if(! $isSuperAdmin): ?>
-            <a href="<?php echo e(route('admin.bouquet-flowers.index')); ?>"
-               class="nav-link <?php echo e($is('admin.bouquet-flowers.*') ? 'active' : ''); ?>">
-                <span class="material-symbols-rounded">local_florist</span>
-                Bunga Buket
-            </a>
+            <span class="section-label">Pelanggan Baru</span>
 
             <a href="<?php echo e(route('admin.customers.index')); ?>"
                class="nav-link <?php echo e($is('admin.customers.*') ? 'active' : ''); ?>">
                 <span class="material-symbols-rounded">people</span>
                 Pelanggan
+            </a>
+
+            <span class="section-label">Digital Buket</span>
+
+            <a href="<?php echo e(route('admin.bouquet-flowers.index')); ?>"
+               class="nav-link <?php echo e($is('admin.bouquet-flowers.*') ? 'active' : ''); ?>">
+                <span class="material-symbols-rounded">local_florist</span>
+                Bunga Buket
             </a>
         <?php endif; ?>
 

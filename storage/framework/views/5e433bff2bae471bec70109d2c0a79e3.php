@@ -30,14 +30,20 @@ unset($__defined_vars, $__key, $__value); ?>
 
 <?php
     $icon = trim((string) $icon);
-    $isFa = $icon !== '' && preg_match('/^(?:fa[srlbd]?\s+)?fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/i', $icon);
+    $flowerSvg = \App\Support\FlowerIconLibrary::resolve($icon);
+    $isFa = $flowerSvg === null && $icon !== '' && preg_match('/^(?:fa[srlbd]?\s+)?fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/i', $icon);
     $faClass = $isFa ? (str_starts_with($icon, 'fa-') ? 'fas ' . $icon : $icon) : '';
     $style = "color: {$color}; font-size: {$size}; line-height: 1;";
+    $flowerStyle = $style . ' display: inline-flex; align-items: center; justify-content: center;';
 ?>
 
-<?php if($isFa): ?>
+<?php if($flowerSvg !== null): ?>
+    <span <?php echo e($attributes); ?> style="<?php echo e($flowerStyle); ?>" aria-hidden="true"><?php echo $flowerSvg; ?></span>
+<?php elseif($isFa): ?>
     <i <?php echo e($attributes->merge(['class' => $faClass])); ?> style="<?php echo e($style); ?>"></i>
+<?php elseif($icon !== ''): ?>
+    <span <?php echo e($attributes); ?> style="<?php echo e($style); ?>"><?php echo e($icon); ?></span>
 <?php else: ?>
-    <span <?php echo e($attributes); ?> style="<?php echo e($style); ?>"><?php echo e($icon !== '' ? $icon : '🌷'); ?></span>
+    <span <?php echo e($attributes); ?> style="<?php echo e($flowerStyle); ?>" aria-hidden="true"><?php echo \App\Support\FlowerIconLibrary::resolve('flr:flower'); ?></span>
 <?php endif; ?>
 <?php /**PATH C:\laragon\www\giftifybloom\resources\views/components/category-icon.blade.php ENDPATH**/ ?>

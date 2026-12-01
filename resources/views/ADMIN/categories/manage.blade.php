@@ -3,8 +3,18 @@
 
 @section('content')
 @php
+    // Ikon bunga & tanaman sebagai inline SVG (lihat App\Support\FlowerIconLibrary).
+    $flowerIcons = [];
+    foreach (\App\Support\FlowerIconLibrary::all() as $iconKey => $flowerIcon) {
+        $flowerIcons[] = [
+            'name' => \App\Support\FlowerIconLibrary::PREFIX.$iconKey,
+            'label' => $flowerIcon['label'],
+            'svg' => $flowerIcon['svg'],
+        ];
+    }
+
     // Pustaka ikon Font Awesome 6 Free Solid yang sudah diverifikasi tersedia.
-    $iconLibrary = [
+    $faIcons = [
         ['name' => 'fa-spa', 'label' => 'Bunga & spa'],
         ['name' => 'fa-leaf', 'label' => 'Daun'],
         ['name' => 'fa-seedling', 'label' => 'Tunas'],
@@ -72,6 +82,8 @@
         ['name' => 'fa-paw', 'label' => 'Cakar'],
         ['name' => 'fa-hat-wizard', 'label' => 'Topi'],
     ];
+
+    $iconLibrary = array_merge($flowerIcons, $faIcons);
     $oldFormMode = old('_form') === 'edit' ? 'edit' : 'create';
     $oldCategoryId = (int) old('_category_id', 0);
     $initialFormAction = $oldFormMode === 'edit' && $oldCategoryId > 0
@@ -299,9 +311,10 @@
                 <input type="hidden" name="_category_id" :value="formMode === 'edit' ? categoryId : ''">
 
                 <div class="flex items-center gap-4 rounded-2xl bg-violet-50/70 p-4">
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm ring-1 ring-violet-100">
-                        <span x-show="!isFaIcon" x-text="form.icon || '🌸'"></span>
-                        <i x-show="isFaIcon" class="fas text-xl text-violet-600" :class="faClass"></i>
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl text-violet-600 shadow-sm ring-1 ring-violet-100">
+                        <span x-show="selectedIconSvg" x-html="selectedIconSvg" class="inline-flex"></span>
+                        <i x-show="!selectedIconSvg && isFaIcon" class="fas text-xl text-violet-600" :class="faClass"></i>
+                        <span x-show="!selectedIconSvg && !isFaIcon" class="text-base text-slate-400" x-text="form.icon"></span>
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs font-medium text-violet-700">Pratinjau kategori</p>
@@ -367,7 +380,8 @@
                                     :aria-label="'Pilih ikon ' + icon.label"
                                     :aria-pressed="form.icon === icon.name"
                                 >
-                                    <i class="fas" :class="icon.name"></i>
+                                    <span x-show="icon.svg" x-html="icon.svg" class="inline-flex"></span>
+                                    <i x-show="!icon.svg" class="fas" :class="icon.name"></i>
                                 </button>
                             </template>
                             <template x-if="filteredIcons.length === 0">
@@ -436,12 +450,24 @@
             createAction: @js(route('admin.categories.store')),
             editActionTemplate: @js(route('admin.categories.update', ['category' => '__category__'])),
             icons: @js($iconLibrary),
+            defaultIconSvg: @js(\App\Support\FlowerIconLibrary::resolve('flr:flower')),
             iconSearch: '',
             form: {
                 nama: @js(old('nama', '')),
                 icon: @js(old('icon', 'fa-tag')),
                 deskripsi: @js(old('deskripsi', '')),
                 is_aktif: @js((bool) old('is_aktif', true)),
+            },
+            get selectedIconSvg() {
+                const value = (this.form.icon || '').trim();
+
+                if (value === '') {
+                    return this.defaultIconSvg;
+                }
+
+                const icon = this.icons.find((item) => item.name === value);
+
+                return icon && icon.svg ? icon.svg : '';
             },
             get faClass() {
                 const value = (this.form.icon || '').trim();

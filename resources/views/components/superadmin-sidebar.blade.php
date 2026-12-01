@@ -52,26 +52,8 @@
             <span>Kelola Admin</span>
         </a>
 
-        <a href="{{ route('super_admin.users.index') }}"
-           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-                  {{ request()->routeIs('super_admin.users.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold shadow-sm' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
-            <svg class="h-4 w-4 shrink-0 text-[#2563eb]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
-            </svg>
-            <span>Kelola User</span>
-        </a>
-
         {{-- Operasional Toko --}}
-        <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-4 mb-1">Operasional Toko</p>
-
-        <a href="{{ route('super_admin.products.index') }}"
-           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-                  {{ request()->routeIs('super_admin.products.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold shadow-sm' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
-            <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-            </svg>
-            Produk
-        </a>
+        <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-4 mb-1">Kategori Produk</p>
 
         <a href="{{ route('super_admin.categories.index') }}"
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
@@ -82,17 +64,47 @@
             Kategori
         </a>
 
+        <a href="{{ route('super_admin.products.index') }}"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  {{ request()->routeIs('super_admin.products.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold shadow-sm' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
+            <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            Produk
+        </a>
+
+        <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-4 mb-1">Pelanggan</p>
+
+        <a href="{{ route('super_admin.users.index') }}"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  {{ request()->routeIs('super_admin.users.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold shadow-sm' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
+            <svg class="h-4 w-4 shrink-0 text-[#2563eb]" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+            </svg>
+            <span>Pelanggan</span>
+        </a>
+
+        <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-4 mb-1">Digital Buket</p>
+
+        <a href="{{ route('super_admin.bouquet-flowers.index') }}"
+           class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                  {{ request()->routeIs('super_admin.bouquet-flowers.*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold shadow-sm' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
+            <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/>
+            </svg>
+            Bunga Buket
+        </a>
+
+        <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-4 mb-1">Pemesanan</p>
+
         <a href="{{ route('super_admin.orders') }}"
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
                   {{ request()->routeIs('super_admin.orders*') ? 'bg-[#ede9fe] text-[#6d2857] font-semibold shadow-sm' : 'text-[#8b7aa0] hover:bg-[#f3eeff] hover:text-[#6d2857]' }}">
             <svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
             </svg>
-            Pesanan
+            Daftar Pesanan
         </a>
-
-        {{-- Transaksi --}}
-        <p class="text-[10px] font-bold tracking-widest text-[#b3a7c2] uppercase px-4 mt-4 mb-1">Transaksi</p>
 
         <a href="{{ route('super_admin.payments') }}"
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
@@ -140,7 +152,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/>
             </svg>
-            Promosi
+            Promo &amp; Event
         </a>
 
         <a href="{{ route('super_admin.messages') }}"

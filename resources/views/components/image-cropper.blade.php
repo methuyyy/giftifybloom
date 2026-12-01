@@ -117,14 +117,16 @@
             height: TARGET,
             imageSmoothingEnabled: true,
             imageSmoothingQuality: 'high',
-            fillColor: '#ffffff',
+            fillColor: 'transparent',
         });
 
         canvas.toBlob(function (blob) {
             if (!blob) { close(null); return; }
-            const name = 'produk-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.jpg';
-            close(new File([blob], name, { type: 'image/jpeg' }));
-        }, 'image/jpeg', 0.92);
+            const mimeType = blob.type === 'image/webp' ? 'image/webp' : 'image/png';
+            const extension = mimeType === 'image/webp' ? 'webp' : 'png';
+            const name = 'produk-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.' + extension;
+            close(new File([blob], name, { type: mimeType }));
+        }, 'image/webp', 0.92);
     });
 
     btnSkip.addEventListener('click', function () { close(null); });

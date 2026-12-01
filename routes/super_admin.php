@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BouquetFlowerController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\MessageController;
@@ -31,6 +32,11 @@ Route::prefix('super-admin')
         Route::post('products/{product}/images/{image}/thumbnail', [ProductController::class, 'setThumbnail'])->name('products.images.thumbnail');
         Route::delete('products/{product}/images/{image}', [ProductController::class, 'destroyImage'])->name('products.images.destroy');
         Route::resource('categories', CategoryController::class)->except(['show']);
+
+        // Bunga Digital Bouquet
+        Route::resource('bouquet-flowers', BouquetFlowerController::class)
+            ->except(['show'])
+            ->parameters(['bouquet-flowers' => 'bouquetFlower']);
 
         Route::get('/orders', [OrderController::class, 'index'])->name('orders');
         Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
