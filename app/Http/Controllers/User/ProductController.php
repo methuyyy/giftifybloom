@@ -55,7 +55,7 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
-            'komentar' => ['required', 'string', 'min:3', 'max:500'],
+            'komentar' => ['required', 'string', 'min:10', 'max:500'],
         ]);
 
         $product = Product::active()->findOrFail($id);
@@ -73,6 +73,8 @@ class ProductController extends Controller
         $review->load('user');
 
         if ($request->expectsJson()) {
+            $verified = Review::where('product_id', $product->id)->where('is_verified', true);
+
             return response()->json([
                 'success' => true,
                 'message' => 'Terima kasih! Ulasan kamu sudah tersimpan.',
@@ -82,10 +84,12 @@ class ProductController extends Controller
                     'nama' => $review->user?->nama ?? $review->user?->username ?? 'Pelanggan',
                     'inisial' => strtoupper(mb_substr($review->user?->nama ?? $review->user?->username ?? 'P', 0, 1)),
                     'tanggal' => $review->created_at->format('d M Y'),
+                    'total' => $verified->count(),
+                    'average' => round((float) $verified->avg('rating'), 1),
                 ],
             ]);
         }
 
-        return back()->with('review_success', 'Terima kasih! Ulasan kamu sudah tersimpan.');
+        return back()->with('review_success', 'Ulasan berhasil dikirim dan sedang di tampilkan .');
     }
 }

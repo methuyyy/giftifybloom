@@ -186,12 +186,27 @@
                 </div>
             </div>
 
+            {{-- Price + Buy Now --}}
+            <div class="a4 w-full max-w-sm flex flex-col items-center gap-4">
+                <div class="w-full flex items-center justify-between rounded-2xl bg-white/85 backdrop-blur-sm px-5 py-3 shadow-sm">
+                    <span class="text-sm font-semibold text-[#6d4c5e]">{{ __('Total') }}</span>
+                    <span id="bouquet-price" class="text-lg font-bold text-[#8b5cf6] tabular-nums"></span>
+                </div>
+                <button type="button" onclick="buyNow()"
+                        class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full
+                               text-sm font-semibold text-white bg-[#8b5cf6] hover:bg-[#7c3aed]
+                               shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:-translate-y-0.5 transition-all">
+                    {{ __('Buy Now') }}
+                </button>
+            </div>
+
             {{-- CTA --}}
             <div class="a4 flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm">
                 <a href="{{ route('pick.flowers') }}"
                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
-                          text-sm font-semibold text-white bg-[#8b5cf6] hover:bg-[#7c3aed]
-                          shadow-[0_8px_20px_rgba(139,92,246,0.3)] hover:-translate-y-0.5 transition-all">
+                          text-sm font-semibold text-[#6d2857]
+                          bg-white/90 border-2 border-white/60 hover:bg-white
+                          shadow-md hover:-translate-y-0.5 transition-all">
                     {{ __('Create Another Bouquet') }}
                 </a>
                 <a href="{{ route('shop') }}"
@@ -454,6 +469,45 @@
             });
         }
         @endauth
+
+        /* Harga: Rp 4.000 / bunga, dibatasi maksimal Rp 25.000. */
+        var flowerCount = arr.length || 1;
+        var totalPrice  = Math.min(flowerCount * {{ \App\Models\DigitalBouquet::PRICE_PER_FLOWER }}, {{ \App\Models\DigitalBouquet::MAX_PRICE }});
+        var priceEl     = document.getElementById('bouquet-price');
+        if (priceEl) {
+            priceEl.textContent = 'Rp ' + totalPrice.toLocaleString('id-ID');
+        }
+
+        /* Tombol "Beli Sekarang": kirim data buket lalu langsung ke checkout. */
+        window.buyNow = function () {
+            var form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '{{ route('bouquet.buy') }}';
+            form.style.display = 'none';
+
+            function addField(name, value) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = (value === null || value === undefined) ? '' : value;
+                form.appendChild(input);
+            }
+
+            addField('_token', document.querySelector('meta[name="csrf-token"]').content);
+            addField('slug', sessionStorage.getItem('gb_bouquet_saved') || '');
+            addField('flower', flower);
+            arr.forEach(function (key) { addField('flowers[]', key); });
+            addField('flower_img', flowerMap[flower] || '');
+            addField('greenery', greenery);
+            addField('card_style', sessionStorage.getItem('gb_card_style') || '');
+            addField('theme', themeKey);
+            addField('recipient', recipient);
+            addField('message', message);
+            addField('sender', sender);
+
+            document.body.appendChild(form);
+            form.submit();
+        };
 
     })();
 

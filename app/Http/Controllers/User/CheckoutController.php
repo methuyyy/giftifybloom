@@ -34,13 +34,13 @@ class CheckoutController extends Controller
     // ── Halaman checkout ──────────────────────────────────────────────
     public function index()
     {
-        $items = $this->cart->items();
+        $items = $this->cart->checkoutItems();
 
         if ($items->isEmpty()) {
             return redirect()->route('cart')->with('error', 'Keranjang belanja Anda masih kosong. Silakan pilih produk terlebih dahulu.');
         }
 
-        $subtotal = $this->cart->subtotal();
+        $subtotal = $this->cart->checkoutSubtotal();
         $ongkir = 15000;
         $promotion = $this->activeVoucher();
         $diskon = $this->voucherDiscount((int) $subtotal, $promotion);
@@ -123,8 +123,8 @@ class CheckoutController extends Controller
             'payment_method' => 'nullable|string|in:qris,transfer,gopay,ovo,dana,shopeepay,cod',
         ]);
 
-        $items = $this->cart->items();
-        $subtotal = $this->cart->subtotal();
+        $items = $this->cart->checkoutItems();
+        $subtotal = $this->cart->checkoutSubtotal();
         $promotion = $this->activeVoucher();
         $diskon = $this->voucherDiscount((int) $subtotal, $promotion);
         $ongkir = match ($request->shipping) {
@@ -194,7 +194,7 @@ class CheckoutController extends Controller
             $user = Auth::user();
 
             $itemDetails = $items->map(fn ($i) => [
-                'id' => (string) $i['id'],
+                'id' => (string) ($i['id'] ?? 'digital-bouquet'),
                 'price' => (int) $i['price'],
                 'quantity' => (int) $i['qty'],
                 'name' => mb_substr($i['name'], 0, 50),

@@ -122,6 +122,70 @@ class DigitalBouquetControllerTest extends TestCase
         $this->get(route('shop.digital'))->assertRedirect(route('login'));
     }
 
+    public function test_buy_now_saves_the_bouquet_and_redirects_to_checkout(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('bouquet.buy'), [
+                'flower' => 'rose',
+                'flowers' => ['rose', 'lily', 'daisy'],
+            ])
+            ->assertRedirect(route('checkout'));
+
+        $bouquet = DigitalBouquet::query()->sole();
+
+        $this->assertSame(['rose', 'lily', 'daisy'], $bouquet->flowers);
+        $this->assertSame(3 * DigitalBouquet::PRICE_PER_FLOWER, $bouquet->price());
+
+        $this->assertSame($bouquet->price(), session('digital_bouquet_checkout')['price']);
+    }
+
+    public function test_buy_now_caps_the_bouquet_price_at_the_maximum(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('bouquet.buy'), [
+                'flower' => 'rose',
+                'flowers' => ['rose', 'lily', 'tulip', 'matahari', 'anyelir', 'hydrangea', 'orchid', 'daisy'],
+            ])
+            ->assertRedirect(route('checkout'));
+
+        $this->assertSame(DigitalBouquet::MAX_PRICE, DigitalBouquet::query()->sole()->price());
+    }
+
+    public function test_buy_now_reuses_the_bouquet_already_saved_in_the_gallery(): void
+    {
+        $user = User::factory()->create();
+
+        $existing = DigitalBouquet::create([
+            'user_id' => $user->id,
+            'slug' => 'saved-slug-1',
+            'flower' => 'rose',
+            'flowers' => ['rose'],
+            'flower_img' => '',
+            'share_url' => url('/bouquet/saved-slug-1'),
+        ]);
+
+        $this->actingAs($user)->post(route('bouquet.buy'), [
+            'slug' => 'saved-slug-1',
+            'flower' => 'rose',
+            'flowers' => ['rose', 'lily', 'daisy'],
+        ])->assertRedirect(route('checkout'));
+
+        $this->assertDatabaseCount('digital_bouquets', 1);
+        $this->assertSame(['rose', 'lily', 'daisy'], $existing->fresh()->flowers);
+    }
+
+    public function test_guests_cannot_buy_a_digital_bouquet(): void
+    {
+        $this->post(route('bouquet.buy'), [
+            'flower' => 'rose',
+            'flowers' => ['rose'],
+        ])->assertRedirect(route('login'));
+    }
+
     private function createFlower(string $key, string $label): BouquetFlower
     {
         return BouquetFlower::create([

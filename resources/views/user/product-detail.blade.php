@@ -304,6 +304,108 @@
     </div>
 </section>
 
+{{-- Ulasan --}}
+@php
+    $reviews       = $product->reviews;
+    $reviewCount   = $reviews->count();
+    $averageRating = $reviewCount > 0 ? round($reviews->avg('rating'), 1) : 0;
+    $distribution  = collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($star) => [$star => $reviews->where('rating', $star)->count()]);
+@endphp
+<section class="border-t border-[#f0f0f0]">
+    <div class="mx-auto w-full max-w-[1200px] px-6 py-16 sm:py-20 lg:px-8">
+        <h2 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#a1a1aa]">{{ __('Ulasan & Rating') }}</h2>
+
+        <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
+            {{-- Ringkasan rating --}}
+            <div class="flex flex-col gap-6">
+                <div class="rounded-2xl bg-[#faf5ff] px-6 py-7 text-center">
+                    <p id="rating-average" class="text-4xl font-bold text-[#3b1a4a]">{{ number_format($averageRating, 1) }}</p>
+                    <div class="mt-2 flex items-center justify-center gap-0.5 text-[15px] text-[#fbbf24]">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <i class="{{ $i <= round($averageRating) ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                        @endfor
+                    </div>
+                    <p id="rating-count" class="mt-2 text-[13px] text-[#71717a]">{{ $reviewCount }} {{ __('ulasan') }}</p>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    @foreach ($distribution as $star => $total)
+                        @php $percent = $reviewCount > 0 ? round(($total / $reviewCount) * 100) : 0; @endphp
+                        <div class="flex items-center gap-3">
+                            <span class="flex w-6 items-center gap-1 text-[12px] text-[#71717a]">{{ $star }}<i class="fa-solid fa-star text-[9px] text-[#fbbf24]"></i></span>
+                            <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#f0f0f0]">
+                                <div class="h-full rounded-full bg-[#8b5cf6]" style="width: {{ $percent }}%"></div>
+                            </div>
+                            <span class="w-8 text-right text-[12px] tabular-nums text-[#a1a1aa]">{{ $total }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- Form / daftar ulasan --}}
+            <div>
+                <form id="review-form" action="{{ route('product.review', $product->id) }}" method="POST" data-ajax data-ajax-reset
+                      class="rounded-2xl border border-[#f0f0f0] px-6 py-6">
+                    @csrf
+                    <p class="text-[14px] font-semibold text-[#3b1a4a]">{{ __('Beri rating produk ini') }}</p>
+
+                    <input type="hidden" name="rating" id="review-rating" value="0">
+                    <div id="rating-stars" class="mt-4 flex items-center gap-1">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <button type="button" class="rating-star text-2xl leading-none text-[#d4d4d4] transition-colors" data-value="{{ $i }}" aria-label="{{ $i }} {{ __('bintang') }}">
+                                <i class="fa-solid fa-star"></i>
+                            </button>
+                        @endfor
+                        <span id="rating-label" class="ml-2 text-[13px] text-[#71717a]">{{ __('Pilih rating') }}</span>
+                    </div>
+                    <p data-error-for="rating" class="mt-2 hidden text-[12px] text-[#e11d48]"></p>
+
+                    <textarea name="komentar" rows="4" required minlength="10" maxlength="500"
+                              placeholder="{{ __('Ceritakan pengalamanmu dengan produk ini...') }}"
+                              class="mt-4 w-full resize-none rounded-xl border border-[#e4e4e7] px-4 py-3 text-[14px] text-[#3b1a4a] placeholder-[#a1a1aa] focus:border-[#8b5cf6] focus:outline-none focus:ring-1 focus:ring-[#8b5cf6]"></textarea>
+                    <p data-error-for="komentar" class="mt-2 hidden text-[12px] text-[#e11d48]"></p>
+
+                    <button type="submit" class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#7c3aed]">
+                        {{ __('Kirim Ulasan') }}
+                    </button>
+                </form>
+
+                <div id="review-list" class="mt-10 flex flex-col divide-y divide-[#f0f0f0] border-t border-[#f0f0f0]">
+                    @forelse ($reviews as $review)
+                        <article class="flex gap-4 py-6">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f3e8ff] text-[15px] font-semibold text-[#8b5cf6]">
+                                {{ strtoupper(mb_substr($review->user?->nama ?? $review->user?->username ?? 'P', 0, 1)) }}
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-[14px] font-semibold text-[#3b1a4a]">{{ $review->user?->nama ?? $review->user?->username ?? __('Pelanggan') }}</p>
+                                        <div class="mt-0.5 flex items-center gap-0.5 text-[12px] text-[#fbbf24]">
+                                            @for ($i = 1; $i <= 5; $i++)
+                                                <i class="{{ $i <= $review->rating ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                                            @endfor
+                                        </div>
+                                    </div>
+                                    <time class="text-[12px] text-[#a1a1aa]">{{ $review->created_at->format('d M Y') }}</time>
+                                </div>
+                                <p class="mt-3 text-[14px] leading-relaxed text-[#52525b]">{{ $review->komentar }}</p>
+                                @if ($review->admin_reply)
+                                    <div class="mt-3 rounded-xl bg-[#faf5ff] px-4 py-3">
+                                        <p class="text-[12px] font-semibold text-[#8b5cf6]">{{ __('Balasan Toko') }}</p>
+                                        <p class="mt-1 text-[13px] leading-relaxed text-[#52525b]">{{ $review->admin_reply }}</p>
+                                    </div>
+                                @endif
+                            </div>
+                        </article>
+                    @empty
+                        <p id="no-reviews" class="py-10 text-center text-[14px] text-[#a1a1aa]">{{ __('Belum ada ulasan. Jadilah yang pertama!') }}</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 {{-- Produk Terkait --}}
 @if ($related->isNotEmpty())
     <section class="border-t border-[#f0f0f0]">
@@ -425,6 +527,107 @@ function setMainImg(url, btn) {
             window.GiftifyToast('{{ __("Gagal memperbarui wishlist.") }}', 'error');
         })
         .finally(function () { btn.disabled = false; });
+    });
+})();
+</script>
+
+<script>
+/* ── Ulasan: pemilih bintang + tambah ulasan tanpa reload ──── */
+(function () {
+    var stars = document.querySelectorAll('.rating-star');
+    var form  = document.getElementById('review-form');
+    if (!stars.length || !form) { return; }
+
+    var input = document.getElementById('review-rating');
+    var label = document.getElementById('rating-label');
+    var wrap  = document.getElementById('rating-stars');
+    var labels = { 1: '{{ __("Sangat buruk") }}', 2: '{{ __("Buruk") }}', 3: '{{ __("Cukup") }}', 4: '{{ __("Bagus") }}', 5: '{{ __("Sangat bagus") }}' };
+
+    function paint(value) {
+        stars.forEach(function (star) {
+            var on = Number(star.dataset.value) <= value;
+            star.classList.toggle('text-[#fbbf24]', on);
+            star.classList.toggle('text-[#d4d4d4]', !on);
+        });
+    }
+
+    stars.forEach(function (star) {
+        star.addEventListener('mouseenter', function () { paint(Number(star.dataset.value)); });
+        star.addEventListener('click', function () {
+            var value = Number(star.dataset.value);
+            input.value = value;
+            paint(value);
+            if (label) { label.textContent = labels[value] || ''; }
+        });
+    });
+    if (wrap) { wrap.addEventListener('mouseleave', function () { paint(Number(input.value) || 0); }); }
+
+    form.addEventListener('ajax:success', function (event) {
+        var review = event.detail && event.detail.data && event.detail.data.review;
+        if (!review) { return; }
+
+        input.value = 0;
+        paint(0);
+        if (label) { label.textContent = '{{ __("Pilih rating") }}'; }
+
+        var list  = document.getElementById('review-list');
+        var empty = document.getElementById('no-reviews');
+        if (empty) { empty.remove(); }
+        if (!list) { return; }
+
+        var article = document.createElement('article');
+        article.className = 'flex gap-4 py-6';
+
+        var avatar = document.createElement('div');
+        avatar.className = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f3e8ff] text-[15px] font-semibold text-[#8b5cf6]';
+        avatar.textContent = review.inisial;
+
+        var body = document.createElement('div');
+        body.className = 'flex-1';
+
+        var head = document.createElement('div');
+        head.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        var nameWrap = document.createElement('div');
+        var name = document.createElement('p');
+        name.className = 'text-[14px] font-semibold text-[#3b1a4a]';
+        name.textContent = review.nama;
+
+        var starsEl = document.createElement('div');
+        starsEl.className = 'mt-0.5 flex items-center gap-0.5 text-[12px] text-[#fbbf24]';
+        for (var i = 1; i <= 5; i++) {
+            var ic = document.createElement('i');
+            ic.className = (i <= review.rating ? 'fa-solid' : 'fa-regular') + ' fa-star';
+            starsEl.appendChild(ic);
+        }
+        nameWrap.appendChild(name);
+        nameWrap.appendChild(starsEl);
+
+        var time = document.createElement('time');
+        time.className = 'text-[12px] text-[#a1a1aa]';
+        time.textContent = review.tanggal;
+
+        head.appendChild(nameWrap);
+        head.appendChild(time);
+
+        var text = document.createElement('p');
+        text.className = 'mt-3 text-[14px] leading-relaxed text-[#52525b]';
+        text.textContent = review.komentar;
+
+        body.appendChild(head);
+        body.appendChild(text);
+        article.appendChild(avatar);
+        article.appendChild(body);
+        list.insertBefore(article, list.firstChild);
+
+        var countEl = document.getElementById('rating-count');
+        if (countEl && review.total !== undefined) {
+            countEl.textContent = review.total + ' {{ __("ulasan") }}';
+        }
+        var avgEl = document.getElementById('rating-average');
+        if (avgEl && review.average !== undefined) {
+            avgEl.textContent = Number(review.average).toFixed(1);
+        }
     });
 })();
 </script>

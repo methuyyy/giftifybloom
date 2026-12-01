@@ -86,7 +86,7 @@ class CartService
         }
     }
 
-    /** Kosongkan seluruh cart */
+    /** Kosongkan seluruh cart (termasuk digital bouquet yang menunggu checkout) */
     public function clear(): void
     {
         if (Auth::check()) {
@@ -95,6 +95,8 @@ class CartService
         } else {
             Session::forget('cart');
         }
+
+        $this->clearDigitalBouquet();
     }
 
     /** Update catatan di cart (hanya auth) */
@@ -133,6 +135,48 @@ class CartService
     public function subtotal(): float
     {
         return $this->items()->sum(fn ($i) => $i['price'] * $i['qty']);
+    }
+
+    /**
+     * Simpan digital bouquet sebagai item yang menunggu checkout.
+     * Disimpan di session (bukan tabel cart_items) karena bukan produk toko.
+     */
+    public function setDigitalBouquet(array $item): void
+    {
+        Session::put('digital_bouquet_checkout', $item);
+    }
+
+    /** Item digital bouquet yang sedang menunggu checkout (jika ada). */
+    public function digitalBouquetItem(): ?array
+    {
+        $item = Session::get('digital_bouquet_checkout');
+
+        return is_array($item) ? $item : null;
+    }
+
+    /** Hapus digital bouquet dari sesi checkout. */
+    public function clearDigitalBouquet(): void
+    {
+        Session::forget('digital_bouquet_checkout');
+    }
+
+    /** Item untuk halaman checkout: produk keranjang + digital bouquet (bila ada). */
+    public function checkoutItems(): Collection
+    {
+        $items = $this->items();
+
+        $digital = $this->digitalBouquetItem();
+        if ($digital !== null) {
+            $items = $items->push($digital);
+        }
+
+        return $items->values();
+    }
+
+    /** Subtotal untuk halaman checkout (termasuk digital bouquet). */
+    public function checkoutSubtotal(): float
+    {
+        return $this->checkoutItems()->sum(fn ($i) => $i['price'] * $i['qty']);
     }
 
     /** Catatan aktif */

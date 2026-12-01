@@ -121,6 +121,7 @@ Route::middleware('auth')->group(function () {
     // Digital bouquet gallery
     Route::get('/bouquet-gallery', [DigitalBouquetController::class, 'index'])->name('bouquet.gallery');
     Route::post('/bouquet', [DigitalBouquetController::class, 'save'])->name('bouquet.save');
+    Route::post('/bouquet/buy', [DigitalBouquetController::class, 'buy'])->name('bouquet.buy')->middleware('block.admin');
     Route::delete('/bouquet/{slug}', [DigitalBouquetController::class, 'destroy'])->name('bouquet.destroy');
 
     // Upload bukti bayar
