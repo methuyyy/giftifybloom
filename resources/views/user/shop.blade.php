@@ -130,26 +130,14 @@
                                      border-2 shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:shadow-md
                                      {{ ! $activeCategory ? 'ring-4 ring-[#f0b4cd] scale-110 shadow-md' : '' }}"
                               style="background-color: #f5f3ff; border-color: #c4b5fd;">
-                            <span class="text-2xl sm:text-3xl leading-none select-none">🛍️</span>
+                            <svg class="h-7 w-7 text-[#8b5cf6]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 8.25h16.5l-1.5 12h-13.5l-1.5-12Z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 8.25v-3a3.75 3.75 0 0 1 7.5 0v3"/>
+                            </svg>
                         </span>
                         <span class="text-[10px] sm:text-xs font-semibold text-center leading-tight max-w-[72px]
                                      {{ ! $activeCategory ? 'text-[#8b5cf6] font-bold' : 'text-[#6d2857]' }}">
                             {{ __('Semua') }}
-                        </span>
-                    </a>
-
-                    {{-- Bunga digital (katalog admin) --}}
-                    <a href="{{ route('shop.digital') }}"
-                       class="group flex flex-col items-center gap-2 shrink-0">
-                        <span class="w-16 h-16 sm:h-[72px] sm:w-[72px] rounded-full flex items-center justify-center
-                                     border-2 shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:shadow-md
-                                     {{ request()->routeIs('shop.digital') ? 'ring-4 ring-[#f0b4cd] scale-110 shadow-md' : '' }}"
-                              style="background-color: #fdf2f8; border-color: #f9a8d4;">
-                            <span class="text-2xl sm:text-3xl leading-none select-none">💐</span>
-                        </span>
-                        <span class="text-[10px] sm:text-xs font-semibold text-center leading-tight max-w-[72px]
-                                     {{ request()->routeIs('shop.digital') ? 'text-[#8b5cf6] font-bold' : 'text-[#6d2857]' }}">
-                            {{ __('Digital') }}
                         </span>
                     </a>
 

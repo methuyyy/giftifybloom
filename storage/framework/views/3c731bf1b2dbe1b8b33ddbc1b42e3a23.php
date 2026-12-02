@@ -117,36 +117,13 @@
     
     <nav class="flex-1 px-3 py-2 overflow-y-auto sidebar-scrollbar">
 
-        <span class="section-label" style="margin-top:8px;">Utama</span>
+        <span class="section-label" style="margin-top:8px;">Menu Utama</span>
 
         <a href="<?php echo e(route($isSuperAdmin ? 'super_admin.dashboard' : 'admin.dashboard')); ?>"
            class="nav-link <?php echo e($is($prefix.'.dashboard') ? 'active' : ''); ?>">
             <span class="material-symbols-rounded">space_dashboard</span>
             Dashboard
         </a>
-
-        
-        <?php if($isSuperAdmin): ?>
-            <div style="display:flex; align-items:center; justify-content:space-between; padding:0 14px; margin-top:20px; margin-bottom:4px;">
-                <span style="font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7c3aed;">Manajemen Akun</span>
-                <span style="font-size:8.5px; font-weight:800; padding:1px 6px; border-radius:6px;
-                             background:#ede9fe; color:#7c3aed; border:1px solid #ddd6fe; letter-spacing:.06em;">SUPER</span>
-            </div>
-
-            <a href="<?php echo e(route('super_admin.admins.index')); ?>"
-               class="nav-link <?php echo e($is('super_admin.admins.*') ? 'active' : ''); ?>">
-                <span class="material-symbols-rounded">admin_panel_settings</span>
-                Kelola Admin
-            </a>
-
-            <a href="<?php echo e(route('super_admin.users.index')); ?>"
-               class="nav-link <?php echo e($is('super_admin.users.*') ? 'active' : ''); ?>">
-                <span class="material-symbols-rounded">group</span>
-                Kelola User
-            </a>
-        <?php endif; ?>
-
-        <span class="section-label">Kategori Produk</span>
 
         <a href="<?php echo e(route($isSuperAdmin ? 'super_admin.products.index' : 'admin.products.index')); ?>"
            class="nav-link <?php echo e($is($prefix.'.products.*') ? 'active' : ''); ?>">
@@ -161,15 +138,11 @@
         </a>
 
         <?php if(! $isSuperAdmin): ?>
-            <span class="section-label">Pelanggan Baru</span>
-
             <a href="<?php echo e(route('admin.customers.index')); ?>"
                class="nav-link <?php echo e($is('admin.customers.*') ? 'active' : ''); ?>">
                 <span class="material-symbols-rounded">people</span>
                 Pelanggan
             </a>
-
-            <span class="section-label">Digital Buket</span>
 
             <a href="<?php echo e(route('admin.bouquet-flowers.index')); ?>"
                class="nav-link <?php echo e($is('admin.bouquet-flowers.*') ? 'active' : ''); ?>">
@@ -178,15 +151,28 @@
             </a>
         <?php endif; ?>
 
-        <span class="section-label">Pemesanan</span>
-
         <a href="<?php echo e(route($isSuperAdmin ? 'super_admin.orders' : 'admin.orders')); ?>"
            class="nav-link <?php echo e($is($prefix.'.orders*') ? 'active' : ''); ?>">
             <span class="material-symbols-rounded">receipt_long</span>
             Daftar Pesanan
         </a>
 
-        <span class="section-label">Interaksi &amp; Sistem</span>
+        <span class="section-label">Lainnya</span>
+
+        
+        <?php if($isSuperAdmin): ?>
+            <a href="<?php echo e(route('super_admin.admins.index')); ?>"
+               class="nav-link <?php echo e($is('super_admin.admins.*') ? 'active' : ''); ?>">
+                <span class="material-symbols-rounded">admin_panel_settings</span>
+                Kelola Admin
+            </a>
+
+            <a href="<?php echo e(route('super_admin.users.index')); ?>"
+               class="nav-link <?php echo e($is('super_admin.users.*') ? 'active' : ''); ?>">
+                <span class="material-symbols-rounded">group</span>
+                Kelola User
+            </a>
+        <?php endif; ?>
 
         <a href="<?php echo e(route($isSuperAdmin ? 'super_admin.reviews' : 'admin.reviews')); ?>"
            class="nav-link <?php echo e($is($prefix.'.reviews') ? 'active' : ''); ?>">

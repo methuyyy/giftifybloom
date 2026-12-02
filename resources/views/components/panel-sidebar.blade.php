@@ -115,36 +115,13 @@
     {{-- Navigation --}}
     <nav class="flex-1 px-3 py-2 overflow-y-auto sidebar-scrollbar">
 
-        <span class="section-label" style="margin-top:8px;">Utama</span>
+        <span class="section-label" style="margin-top:8px;">Menu Utama</span>
 
         <a href="{{ route($isSuperAdmin ? 'super_admin.dashboard' : 'admin.dashboard') }}"
            class="nav-link {{ $is($prefix.'.dashboard') ? 'active' : '' }}">
             <span class="material-symbols-rounded">space_dashboard</span>
             Dashboard
         </a>
-
-        {{-- Manajemen Akun — Super Admin only --}}
-        @if ($isSuperAdmin)
-            <div style="display:flex; align-items:center; justify-content:space-between; padding:0 14px; margin-top:20px; margin-bottom:4px;">
-                <span style="font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7c3aed;">Manajemen Akun</span>
-                <span style="font-size:8.5px; font-weight:800; padding:1px 6px; border-radius:6px;
-                             background:#ede9fe; color:#7c3aed; border:1px solid #ddd6fe; letter-spacing:.06em;">SUPER</span>
-            </div>
-
-            <a href="{{ route('super_admin.admins.index') }}"
-               class="nav-link {{ $is('super_admin.admins.*') ? 'active' : '' }}">
-                <span class="material-symbols-rounded">admin_panel_settings</span>
-                Kelola Admin
-            </a>
-
-            <a href="{{ route('super_admin.users.index') }}"
-               class="nav-link {{ $is('super_admin.users.*') ? 'active' : '' }}">
-                <span class="material-symbols-rounded">group</span>
-                Kelola User
-            </a>
-        @endif
-
-        <span class="section-label">Kategori Produk</span>
 
         <a href="{{ route($isSuperAdmin ? 'super_admin.products.index' : 'admin.products.index') }}"
            class="nav-link {{ $is($prefix.'.products.*') ? 'active' : '' }}">
@@ -159,15 +136,11 @@
         </a>
 
         @if (! $isSuperAdmin)
-            <span class="section-label">Pelanggan Baru</span>
-
             <a href="{{ route('admin.customers.index') }}"
                class="nav-link {{ $is('admin.customers.*') ? 'active' : '' }}">
                 <span class="material-symbols-rounded">people</span>
                 Pelanggan
             </a>
-
-            <span class="section-label">Digital Buket</span>
 
             <a href="{{ route('admin.bouquet-flowers.index') }}"
                class="nav-link {{ $is('admin.bouquet-flowers.*') ? 'active' : '' }}">
@@ -176,15 +149,28 @@
             </a>
         @endif
 
-        <span class="section-label">Pemesanan</span>
-
         <a href="{{ route($isSuperAdmin ? 'super_admin.orders' : 'admin.orders') }}"
            class="nav-link {{ $is($prefix.'.orders*') ? 'active' : '' }}">
             <span class="material-symbols-rounded">receipt_long</span>
             Daftar Pesanan
         </a>
 
-        <span class="section-label">Interaksi &amp; Sistem</span>
+        <span class="section-label">Lainnya</span>
+
+        {{-- Manajemen Akun — Super Admin only --}}
+        @if ($isSuperAdmin)
+            <a href="{{ route('super_admin.admins.index') }}"
+               class="nav-link {{ $is('super_admin.admins.*') ? 'active' : '' }}">
+                <span class="material-symbols-rounded">admin_panel_settings</span>
+                Kelola Admin
+            </a>
+
+            <a href="{{ route('super_admin.users.index') }}"
+               class="nav-link {{ $is('super_admin.users.*') ? 'active' : '' }}">
+                <span class="material-symbols-rounded">group</span>
+                Kelola User
+            </a>
+        @endif
 
         <a href="{{ route($isSuperAdmin ? 'super_admin.reviews' : 'admin.reviews') }}"
            class="nav-link {{ $is($prefix.'.reviews') ? 'active' : '' }}">

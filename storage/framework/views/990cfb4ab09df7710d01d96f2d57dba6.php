@@ -263,4 +263,4 @@
 
 <?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('SUPER_ADMIN.layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\giftifybloom\resources\views/SUPER_ADMIN/users/index.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('SUPER_ADMIN.layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\giftifybloom\resources\views\SUPER_ADMIN\users\index.blade.php ENDPATH**/ ?>
